@@ -70,7 +70,7 @@ jobs:
         run: |
           mkdir -p logs
           python -m autoyt.thumb_job 2>&1 | tee -a logs/thumbs.log || true
-          git add -A thumbnails || true
+          git add -A thumbnails logs/thumbs.log || true
           git commit -qm "thumbnails" || true
       - name: Refresh channel context for the next script
         if: always()
