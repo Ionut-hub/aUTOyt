@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/aUTOyt/aUTOyt/autoyt/thumb_job.py", line 11, in <module>
+    from . import config, thumbs
+  File "/home/runner/work/aUTOyt/aUTOyt/autoyt/thumbs.py", line 5, in <module>
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+ModuleNotFoundError: No module named 'PIL'
