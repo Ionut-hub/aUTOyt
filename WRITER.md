@@ -29,6 +29,13 @@ Titles: curiosity-driven, honest (no misleading clickbait), under 70 characters,
 Description: 2-3 engaging paragraphs plus 3-5 hashtags at the end. NO chapters, NO timestamps, NO sources/credits list.
 Tags: 15-25 relevant search tags.
 
+Animated graphics (long video only): give 8-12 per video, at most 2 per section, placed in the section where the narration mentions them. They appear as elegant animated cards between the pictures:
+- "map": zoom from a wide view to the place. Fill "place" (2-4 words), "lat"/"lon" (accurate decimal degrees!), "zoom_span" (degrees of longitude visible at the end: 1-3 for a town/island, 5-10 for a region, 20-40 for a country), "title" a short subtitle (e.g. "60 miles off the California coast"). Use 2-3 maps per video.
+- "date": a key year or date in "value" ("1835", "24 August 79 AD") with a 3-7 word "title".
+- "stat": a striking number in "value" (digits only, e.g. "18", "2.5", "300000"), unit in "suffix" ("years", "people", "miles"), and a 3-7 word "title". Only well-established numbers.
+- "timeline": 3-5 "events" ({year, label} with labels of 2-5 words), plus a short "title". Use 1 per video.
+Unused fields: empty strings, 0, or []. Keep all on-screen words short; the long video has NO other text.
+
 Visual queries: for every section give 6-10 short English search queries for PUBLIC-DOMAIN IMAGES on Wikimedia Commons (they are shown full screen with slow cinematic pans). Good queries name concrete, photographable or painted subjects that Commons really has: places ("Pompeii ruins", "Mount Vesuvius"), historical artworks ("Vesuvius eruption painting"), historical photos, maps, artefacts, landscapes, skies, oceans, ships. 1-3 words each works best. Avoid abstract moods ("sadness") and modern brands.
 
 Long video: 2400-2900 words in total, 10-16 sections of ~150-300 words.
@@ -85,11 +92,81 @@ Avoid graphic violence, present-day politics, and anything defamatory about livi
       "items": {
        "type": "string"
       }
+     },
+     "graphics": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "map",
+          "date",
+          "stat",
+          "timeline"
+         ]
+        },
+        "title": {
+         "type": "string"
+        },
+        "value": {
+         "type": "string"
+        },
+        "suffix": {
+         "type": "string"
+        },
+        "place": {
+         "type": "string"
+        },
+        "lat": {
+         "type": "number"
+        },
+        "lon": {
+         "type": "number"
+        },
+        "zoom_span": {
+         "type": "number"
+        },
+        "events": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "year": {
+            "type": "string"
+           },
+           "label": {
+            "type": "string"
+           }
+          },
+          "required": [
+           "year",
+           "label"
+          ],
+          "additionalProperties": false
+         }
+        }
+       },
+       "required": [
+        "type",
+        "title",
+        "value",
+        "suffix",
+        "place",
+        "lat",
+        "lon",
+        "zoom_span",
+        "events"
+       ],
+       "additionalProperties": false
+      }
      }
     },
     "required": [
      "narration",
-     "visual_queries"
+     "visual_queries",
+     "graphics"
     ],
     "additionalProperties": false
    }

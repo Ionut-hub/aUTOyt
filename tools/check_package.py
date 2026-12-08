@@ -22,6 +22,22 @@ if not 90 <= sw <= 145:
 for i, s in enumerate(p.get("sections", [])):
     if len(s.get("visual_queries", [])) < 5:
         errs.append(f"section {i}: need 6-10 visual_queries")
+gr = [g for s in p.get("sections", []) for g in s.get("graphics", [])]
+if not 6 <= len(gr) <= 14:
+    errs.append(f"{len(gr)} graphics, need 8-12")
+for g in gr:
+    t = g.get("type")
+    if t not in ("map", "date", "stat", "timeline"):
+        errs.append(f"bad graphic type {t}")
+    if t == "map" and not (g.get("place") and -90 <= float(g.get("lat", 0)) <= 90 and
+                           -180 <= float(g.get("lon", 0)) <= 180 and (g.get("lat") or g.get("lon"))):
+        errs.append(f"map needs place + lat/lon: {g}")
+    if t == "timeline" and not 3 <= len(g.get("events", [])) <= 5:
+        errs.append("timeline needs 3-5 events")
+    if t in ("date", "stat") and not g.get("value"):
+        errs.append(f"{t} needs value")
+if not any(g.get("type") == "map" for g in gr):
+    errs.append("add at least one map")
 if len(p.get("title", "")) > 70:
     errs.append("title over 70 chars")
 if p.get("music_mood") not in SCHEMA["properties"]["music_mood"]["enum"]:

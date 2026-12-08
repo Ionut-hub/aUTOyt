@@ -40,7 +40,11 @@ def _still(src, frames, w, h, out, fade_in=False, fade_out=False):
          "-crf", str(config.X264_CRF), "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", str(config.FPS), out])
 
 
-def _shot(src, src_dur, frames, w, h, out, fade_in=False, fade_out=False, crf=None, preset=None, kind="video"):
+def _shot(src, src_dur, frames, w, h, out, fade_in=False, fade_out=False, crf=None, preset=None, kind="video",
+          spec=None, bg=None):
+    if kind == "graphic":
+        from . import graphics
+        return graphics.render(spec, frames, w, h, out, bg)
     if kind == "image":
         return _still(src, frames, w, h, out, fade_in, fade_out)
     secs = frames / config.FPS
@@ -73,12 +77,22 @@ def build_track(segments, w, h, work, tag, shot_len):
                 raise RuntimeError("no visuals at all")
             ci = 0
             first = True
+            used_graphics = set()
             while total_frames_done < target_end:
                 remaining = target_end - total_frames_done
                 c = clips[ci % len(clips)]
                 ci += 1
+                if c.get("kind") == "graphic":
+                    if id(c) in used_graphics or remaining < 5 * config.FPS:
+                        if all(x.get("kind") == "graphic" for x in clips):
+                            c = {"path": None, "duration": 0.0, "kind": "graphic", "spec": {"type": "date", "value": "", "title": ""}}
+                        else:
+                            continue
+                    used_graphics.add(id(c))
                 want = random.uniform(shot_len * 0.75, shot_len * 1.3)
-                if c.get("kind") != "image":
+                if c.get("kind") == "graphic":
+                    want = 7.0 if c["spec"].get("type") in ("map", "timeline") else 5.5
+                elif c.get("kind") != "image":
                     want = min(want, max(2.0, c["duration"] - 0.6))
                 frames = int(want * config.FPS)
                 if remaining - frames < int(2.0 * config.FPS):  # don't leave a tiny last shot
@@ -86,7 +100,7 @@ def build_track(segments, w, h, work, tag, shot_len):
                 out = os.path.join(work, f"{tag}_{idx:04d}.mp4")
                 _shot(c["path"], c["duration"], frames, w, h, out,
                       fade_in=first and si == 0, fade_out=(frames == remaining and si == len(segments) - 1),
-                      kind=c.get("kind", "video"))
+                      kind=c.get("kind", "video"), spec=c.get("spec"), bg=c.get("bg"))
                 lf.write(f"file '{os.path.abspath(out)}'\n")
                 total_frames_done += frames
                 idx += 1

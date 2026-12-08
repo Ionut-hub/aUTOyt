@@ -49,6 +49,11 @@ def make_long(pkg, work, footage: Footage):
         raise RuntimeError("No footage found (check PEXELS_API_KEY)")
     if not segments[0]["clips"]:
         segments[0]["clips"] = next(s["clips"] for s in segments if s["clips"])
+    # animated maps / dates / statistics / timelines go right after the first picture of their section
+    for sec, seg in zip(pkg["sections"], segments):
+        bg = next((c["path"] for c in seg["clips"] if c.get("kind") == "image"), None)
+        for k, g in enumerate((sec.get("graphics") or [])[:2]):
+            seg["clips"].insert(min(1 + 2 * k, len(seg["clips"])), {"path": None, "duration": 0.0, "kind": "graphic", "spec": g, "bg": bg})
     video = render.build_track(segments, config.LONG_W, config.LONG_H, work, "long", config.CLIP_SECONDS)
 
     music = sound.music_track(pkg["music_mood"], work)
@@ -137,7 +142,11 @@ def main():
     thumb = os.path.join(work, "thumb.jpg")
     photo = Footage(os.path.join(work, "cache_land"), "landscape").photo(pkg["thumbnail_query"],
                                                                          os.path.join(work, "thumb_src.jpg"))
-    render.thumbnail(photo or segments[0]["clips"][0]["path"], thumb, is_video=photo is None)
+    first_pic = next((c["path"] for seg in segments for c in seg["clips"] if c.get("path")), None)
+    if photo or first_pic:
+        render.thumbnail(photo or first_pic, thumb, is_video=photo is None)
+    else:
+        thumb = None
 
     if args.no_upload:
         log.info("Rendered: %s, %s (no upload)", long_mp4, short_mp4)
