@@ -1,25 +1,23 @@
-name: aUTOyt - daily documentaries
+name: aUTOyt - render and upload
 
-# Renders ~2.5 hours before publish time; the videos are uploaded as "scheduled"
-# so they go live exactly at 05:00 and 17:00 Europe/Rome (summer & winter time handled in code).
+# A scheduled Claude session writes packages/queue/<date>-<slot>.json and pushes it (no API key needed).
+# This workflow renders the long video + Short and uploads them scheduled for 05:00 / 17:00 Europe/Rome.
 on:
-  schedule:
-    - cron: "30 0 * * *"    # 01:30/02:30 Rome -> publishes 05:00
-    - cron: "30 12 * * *"   # 13:30/14:30 Rome -> publishes 17:00
+  push:
+    branches: [main]
+    paths: ["packages/queue/*.json"]
   workflow_dispatch:
     inputs:
-      slot:
-        description: "morning (05:00) or evening (17:00)"
-        default: "evening"
-        type: choice
-        options: [morning, evening]
       now:
         description: "Publish immediately (test)"
         type: boolean
         default: false
 
+permissions:
+  contents: write
+
 concurrency:
-  group: autoyt-${{ github.event.schedule || inputs.slot }}
+  group: autoyt
   cancel-in-progress: false
 
 jobs:
@@ -35,9 +33,8 @@ jobs:
       - name: Install ffmpeg + fonts
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - run: pip install -r requirements.txt
-      - name: Make videos and upload
+      - name: Render and upload every queued package
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -45,18 +42,34 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: |
-          SLOT="${{ inputs.slot }}"
-          if [ "${{ github.event.schedule }}" = "30 0 * * *" ]; then SLOT=morning; fi
-          if [ "${{ github.event.schedule }}" = "30 12 * * *" ]; then SLOT=evening; fi
           EXTRA=""
           if [ "${{ inputs.now }}" = "true" ]; then EXTRA="--now"; fi
-          python -m autoyt.main --slot "$SLOT" $EXTRA
+          git config user.name "aUTOyt bot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in $(ls packages/queue/*.json 2>/dev/null | sort); do
+            echo "::group::$f"
+            rm -rf work
+            python -m autoyt.main --package "$f" $EXTRA
+            git mv "$f" packages/done/
+            git commit -qm "done: $(basename $f)"
+            echo "::endgroup::"
+          done
+      - name: Refresh channel context for the next script
+        if: always()
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python -m autoyt.context data/context.json || true
+          git add data/context.json packages || true
+          git commit -qm "context update" || true
+          git pull --rebase -q || true
+          git push -q || true
       - name: Keep the files if something failed
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: debug-${{ github.run_id }}
-          path: |
-            work/package.json
-            work/*.ass
+          path: work/package.json
           retention-days: 5

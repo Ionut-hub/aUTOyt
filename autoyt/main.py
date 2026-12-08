@@ -113,6 +113,10 @@ def main():
 
     if args.package:
         pkg = json.load(open(args.package))
+        if args.slot == "auto" and pkg.get("slot") in config.PUBLISH_HOURS:
+            slot = pkg["slot"]
+            when = None if args.now else publish_time(slot)
+            log.info("Slot from package: %s, publish at %s", slot, when or "now")
     else:
         from .writer import write_package
         top = yt.my_top_videos()
