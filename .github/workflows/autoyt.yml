@@ -5,7 +5,7 @@ name: aUTOyt - render and upload
 on:
   push:
     branches: [main]
-    paths: ["packages/queue/*.json"]
+    paths: ["packages/queue/*.json", "thumbnails/requests/*.json"]
   workflow_dispatch:
     inputs:
       now:
@@ -61,6 +61,17 @@ jobs:
             git commit -qm "done: $(basename $f)"
             echo "::endgroup::"
           done
+      - name: Thumbnails for already published videos
+        if: always()
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          mkdir -p logs
+          python -m autoyt.thumb_job 2>&1 | tee -a logs/thumbs.log || true
+          git add -A thumbnails || true
+          git commit -qm "thumbnails" || true
       - name: Refresh channel context for the next script
         if: always()
         env:
@@ -69,7 +80,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           python -m autoyt.context data/context.json || true
-          git add data packages || true
+          git add data packages thumbnails || true
           git commit -qm "context update" || true
           git pull --rebase -q || true
           git push -q || true

@@ -205,11 +205,27 @@ class YouTube:
         vid = resp["id"]
         log.info("Uploaded https://youtu.be/%s  status=%s", vid, status)
         if thumbnail:
-            try:
-                self.yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(thumbnail)).execute()
-            except HttpError as e:
-                log.warning("Custom thumbnail not set (channel must be phone-verified): %s", e)
+            self.thumbnail_status = self.set_thumbnail(vid, thumbnail)
         return vid
+
+    def set_thumbnail(self, vid: str, path: str) -> str:
+        for attempt in range(3):
+            try:
+                self.yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(path, mimetype="image/jpeg")).execute()
+                log.info("Thumbnail set for %s", vid)
+                return "ok"
+            except HttpError as e:
+                msg = f"HTTP {e.resp.status}: {e._get_reason() if hasattr(e, '_get_reason') else e}"
+                log.warning("Thumbnail failed for %s: %s", vid, msg)
+                if e.resp.status in (500, 502, 503, 504):
+                    time.sleep(5 * (attempt + 1))
+                    continue
+                return msg
+            except (OSError, httplib2.HttpLib2Error) as e:
+                log.warning("Thumbnail connection error: %s", e)
+                self.__init__()
+                time.sleep(5)
+        return "failed after retries"
 
     def comment(self, video_id: str, text: str):
         try:

@@ -26,6 +26,10 @@ The Short (vertical, max 55 seconds, ~120-140 words):
 - Tell the core idea / most surprising part, but leave the ending open.
 - Then say the full documentary is on our channel, and ask them to like and subscribe.
 
+Thumbnails: "thumbnail_query" = the most dramatic, recognisable picture to search on Wikimedia Commons \
+(1-3 words). "thumbnail_texts" = exactly 3 DIFFERENT hooks for an A/B/C test, 2-4 words each, big-bold-text \
+style, complementing (not repeating) the title, e.g. "18 YEARS ALONE", "LEFT BEHIND", "THE LAST OF HER PEOPLE".
+
 Titles: curiosity-driven, honest (no misleading clickbait), under 70 characters, strong keyword early.
 Description: 2-3 engaging paragraphs plus 3-5 hashtags at the end. NO chapters, NO timestamps, NO sources/credits list.
 Tags: 15-25 relevant search tags.
@@ -76,6 +80,7 @@ SCHEMA = {
         "tags": {"type": "array", "items": {"type": "string"}},
         "music_mood": {"type": "string", "enum": ["mysterious", "epic", "melancholic", "calm", "tense", "uplifting"]},
         "thumbnail_query": {"type": "string"},
+        "thumbnail_texts": {"type": "array", "items": {"type": "string"}},
         "sections": {
             "type": "array",
             "items": {
@@ -102,7 +107,7 @@ SCHEMA = {
         },
     },
     "required": ["topic", "why_this_topic", "title", "description", "tags", "music_mood",
-                 "thumbnail_query", "sections", "short"],
+                 "thumbnail_query", "thumbnail_texts", "sections", "short"],
     "additionalProperties": False,
 }
 

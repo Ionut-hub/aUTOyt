@@ -38,6 +38,9 @@ for g in gr:
         errs.append(f"{t} needs value")
 if not any(g.get("type") == "map" for g in gr):
     errs.append("add at least one map")
+tt = p.get("thumbnail_texts", [])
+if len(tt) != 3 or any(not 1 <= len(t.split()) <= 5 for t in tt):
+    errs.append("thumbnail_texts: exactly 3 hooks of 2-4 words")
 if len(p.get("title", "")) > 70:
     errs.append("title over 70 chars")
 if p.get("music_mood") not in SCHEMA["properties"]["music_mood"]["enum"]:

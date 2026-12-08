@@ -25,6 +25,8 @@ The Short (vertical, max 55 seconds, ~120-140 words):
 - Tell the core idea / most surprising part, but leave the ending open.
 - Then say the full documentary is on our channel, and ask them to like and subscribe.
 
+Thumbnails: "thumbnail_query" = the most dramatic, recognisable picture to search on Wikimedia Commons (1-3 words). "thumbnail_texts" = exactly 3 DIFFERENT hooks for an A/B/C test, 2-4 words each, big-bold-text style, complementing (not repeating) the title, e.g. "18 YEARS ALONE", "LEFT BEHIND", "THE LAST OF HER PEOPLE".
+
 Titles: curiosity-driven, honest (no misleading clickbait), under 70 characters, strong keyword early.
 Description: 2-3 engaging paragraphs plus 3-5 hashtags at the end. NO chapters, NO timestamps, NO sources/credits list.
 Tags: 15-25 relevant search tags.
@@ -78,6 +80,12 @@ Avoid graphic violence, present-day politics, and anything defamatory about livi
   },
   "thumbnail_query": {
    "type": "string"
+  },
+  "thumbnail_texts": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
   },
   "sections": {
    "type": "array",
@@ -207,9 +215,19 @@ Avoid graphic violence, present-day politics, and anything defamatory about livi
   "tags",
   "music_mood",
   "thumbnail_query",
+  "thumbnail_texts",
   "sections",
   "short"
  ],
  "additionalProperties": false
 }
 ```
+
+## Report to ion (always include)
+- From data/last_upload.json: title, long + Short links, publish time.
+- Thumbnail: say whether variant A was uploaded (`thumbnail_uploaded` == "ok"); if not, quote the reason simply.
+- A/B test: YouTube's "Test & compare" (up to 3 thumbnails) cannot be started through the API. Give ion the 3
+  variant links from `thumbnail_variants_for_ab_test` and remind him: YouTube Studio -> the video -> Thumbnail ->
+  "Test & compare" -> upload B and C next to A. Never skip the thumbnails.
+- If a published video has no thumbnail, create `thumbnails/requests/<videoId>.json` with
+  {"package": "<packages/done/...json>", "texts": [3 hooks]} and push: the workflow makes and uploads them.

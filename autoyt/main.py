@@ -95,6 +95,55 @@ def make_short(pkg, work, footage: Footage):
     return render.mux(video, audio, os.path.join(work, "short_final.mp4"), subtitles=ass)
 
 
+def make_thumbnails(pkg, segments, work):
+    """3 thumbnail variants (A uploaded; A/B/C saved for YouTube 'Test & compare')."""
+    from . import thumbs
+    src = Footage(os.path.join(work, "cache_land"), "landscape")
+    cands = []
+    q = pkg.get("thumbnail_query")
+    if q:
+        p = src.photo(q, os.path.join(work, "thumb_src.jpg"))
+        if p:
+            cands.append(p)
+    pics = [c["path"] for seg in segments for c in seg["clips"] if c.get("kind") == "image" and c.get("path")]
+    if not pics:  # video footage: grab frames
+        for k, seg in enumerate(segments[:3]):
+            for c in seg["clips"][:1]:
+                if c.get("path"):
+                    out = os.path.join(work, f"frame{k}.jpg")
+                    try:
+                        render.run(["ffmpeg", "-y", "-v", "error", "-ss", "2", "-i", c["path"], "-frames:v", "1", out])
+                        pics.append(out)
+                    except RuntimeError:
+                        pass
+    # biggest pictures first: they look sharpest
+    try:
+        from PIL import Image
+        pics.sort(key=lambda p: -Image.open(p).size[0])
+    except Exception:
+        pass
+    cands += pics[:6]
+    texts = pkg.get("thumbnail_texts") or [pkg["title"].split(":")[0]]
+    try:
+        return thumbs.make_variants(cands, texts, os.path.join(work, "thumbs"))
+    except Exception as e:
+        log.warning("Thumbnail creation failed: %s", e)
+        return []
+
+
+def save_thumbnails(variants, video_id):
+    if not variants:
+        return []
+    d = os.path.join("thumbnails", video_id)
+    os.makedirs(d, exist_ok=True)
+    out = []
+    for v in variants:
+        dst = os.path.join(d, os.path.basename(v))
+        shutil.copy(v, dst)
+        out.append(dst)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slot", choices=["morning", "evening", "auto"], default="auto")
@@ -139,14 +188,8 @@ def main():
     long_mp4, segments = make_long(pkg, work, Footage(os.path.join(work, "cache_land"), "landscape"))
     short_mp4 = make_short(pkg, work, Footage(os.path.join(work, "cache_port"), "portrait"))
 
-    thumb = os.path.join(work, "thumb.jpg")
-    photo = Footage(os.path.join(work, "cache_land"), "landscape").photo(pkg["thumbnail_query"],
-                                                                         os.path.join(work, "thumb_src.jpg"))
-    first_pic = next((c["path"] for seg in segments for c in seg["clips"] if c.get("path")), None)
-    if photo or first_pic:
-        render.thumbnail(photo or first_pic, thumb, is_video=photo is None)
-    else:
-        thumb = None
+    variants = make_thumbnails(pkg, segments, work)
+    thumb = variants[0] if variants else None
 
     if args.no_upload:
         log.info("Rendered: %s, %s (no upload)", long_mp4, short_mp4)
@@ -161,9 +204,13 @@ def main():
     short_id = yt.upload(short_mp4, short_title, short_desc, pkg["tags"], short_when)
     log.info("Done. Long: %s  Short: https://youtu.be/%s", link, short_id)
 
+    saved = save_thumbnails(variants, long_id)
+    repo = "https://github.com/Ionut-hub/aUTOyt/blob/main/"
     os.makedirs("data", exist_ok=True)
     with open("data/last_upload.json", "w") as f:
         json.dump({"title": pkg["title"], "long": link, "short": f"https://youtube.com/shorts/{short_id}",
+                   "thumbnail_uploaded": getattr(yt, "thumbnail_status", "no thumbnail"),
+                   "thumbnail_variants_for_ab_test": [repo + p for p in saved],
                    "publish_at": when.isoformat() if when else "now",
                    "uploaded_at": dt.datetime.now(tz).isoformat()}, f, indent=1)
     with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a") as f:
