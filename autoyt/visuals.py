@@ -117,6 +117,9 @@ class StillImages:
     """No-key image source: public-domain / CC0 images from Wikimedia Commons, Openverse as backup.
     Rendered with slow cinematic pans (Ken Burns), the classic documentary look."""
 
+    BLOCK = ["missile", "launch", "navy", "naval air", "aircraft", "weapon", "rocket", "sailors", "uss ",
+             "military", "soldier", "airman", "marines", "test range", "logo", "diagram", "chart", "screenshot",
+             "selfie", "poster", "flag of", "coat of arms", "seal of", "signature"]
     UA = "aUTOyt/1.0 (automated documentary renderer; https://github.com/Ionut-hub/aUTOyt)"
 
     def __init__(self, cache_dir: str, orientation: str):
@@ -152,6 +155,10 @@ class StillImages:
             w, h = ii.get("width", 0), ii.get("height", 0)
             if w < self.min_w or h < self.min_h or w / max(h, 1) > 3 or h / max(w, 1) > 2:
                 continue
+            title = (p.get("title") or "").lower()
+            desc = ((ii.get("extmetadata") or {}).get("ImageDescription") or {}).get("value", "").lower()
+            if any(b in title or b in desc[:400] for b in self.BLOCK) and not any(b in query.lower() for b in self.BLOCK):
+                continue  # e.g. Navy missile tests when we asked for an island
             out.append({"id": ii.get("url"), "url": ii.get("thumburl") or ii.get("url")})
         return out
 

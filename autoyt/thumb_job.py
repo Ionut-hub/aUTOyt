@@ -29,9 +29,10 @@ def main():
         work = os.path.join(config.WORK_DIR, "thumbjob_" + vid)
         src = StillImages(os.path.join(work, "cache"), "landscape")
         cands = []
-        queries = [req.get("query") or pkg.get("thumbnail_query", "")]
-        for sec in pkg.get("sections", [])[:4]:
-            queries += sec.get("visual_queries", [])[:1]
+        queries = req.get("queries") or [req.get("query") or pkg.get("thumbnail_query", "")]
+        if not req.get("queries"):
+            for sec in pkg.get("sections", [])[:4]:
+                queries += sec.get("visual_queries", [])[:1]
         for q in queries:
             if not q:
                 continue
