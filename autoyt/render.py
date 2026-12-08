@@ -68,7 +68,9 @@ def build_track(segments, w, h, work, tag, shot_len):
         for si, seg in enumerate(segments):
             t_cursor += seg["seconds"]
             target_end = round(t_cursor * config.FPS)
-            clips = seg["clips"] or segments[si - 1]["clips"]
+            clips = seg["clips"] or next((x["clips"] for x in segments[si::-1] + segments if x["clips"]), None)
+            if not clips:
+                raise RuntimeError("no visuals at all")
             ci = 0
             first = True
             while total_frames_done < target_end:

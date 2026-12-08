@@ -35,8 +35,8 @@ FPS = 30
 CLIP_SECONDS = 6.0 if PEXELS_API_KEY else 8.0  # average shot length (stills hold a bit longer)
 SHORT_CLIP_SECONDS = 3.5 if PEXELS_API_KEY else 4.0  # faster cuts in the Short
 MUSIC_DB = -24            # background music level under the voice
-X264_PRESET = os.environ.get("X264_PRESET", "medium")
-X264_CRF = os.environ.get("X264_CRF", "19")
+X264_PRESET = os.environ.get("X264_PRESET", "veryfast")
+X264_CRF = os.environ.get("X264_CRF", "20")
 
 WORK_DIR = os.environ.get("WORK_DIR", "work")
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets")
