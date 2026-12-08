@@ -62,7 +62,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           python -m autoyt.context data/context.json || true
-          git add data/context.json packages || true
+          git add data packages || true
           git commit -qm "context update" || true
           git pull --rebase -q || true
           git push -q || true

@@ -121,6 +121,8 @@ def main():
             slot = pkg["slot"]
             when = None if args.now else publish_time(slot)
             log.info("Slot from package: %s, publish at %s", slot, when or "now")
+        if pkg.get("publish_now"):
+            when = None
     else:
         from .writer import write_package
         top = yt.my_top_videos()
@@ -150,6 +152,11 @@ def main():
     short_id = yt.upload(short_mp4, short_title, short_desc, pkg["tags"], short_when)
     log.info("Done. Long: %s  Short: https://youtu.be/%s", link, short_id)
 
+    os.makedirs("data", exist_ok=True)
+    with open("data/last_upload.json", "w") as f:
+        json.dump({"title": pkg["title"], "long": link, "short": f"https://youtube.com/shorts/{short_id}",
+                   "publish_at": when.isoformat() if when else "now",
+                   "uploaded_at": dt.datetime.now(tz).isoformat()}, f, indent=1)
     with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a") as f:
         f.write(f"### {pkg['title']}\n- Long: {link}\n- Short: https://youtube.com/shorts/{short_id}\n"
                 f"- Publish: {when or 'now'}\n- Why: {pkg['why_this_topic']}\n")

@@ -85,6 +85,43 @@ class YouTube:
                         "subs_gained": int(subs)})
         return out
 
+    def channel_stats(self) -> dict:
+        st = self.yt.channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
+        out = {k: int(v) for k, v in st.items() if isinstance(v, str) and v.isdigit()}
+        end = dt.date.today()
+        for days in (7, 28):
+            try:
+                r = self.ya.reports().query(
+                    ids="channel==MINE", startDate=(end - dt.timedelta(days=days)).isoformat(),
+                    endDate=end.isoformat(),
+                    metrics="views,estimatedMinutesWatched,averageViewDuration,subscribersGained,likes",
+                ).execute()
+                row = (r.get("rows") or [[0, 0, 0, 0, 0]])[0]
+                out[f"last_{days}d"] = dict(zip(["views", "minutes_watched", "avg_view_duration_s",
+                                                 "subs_gained", "likes"], [int(x) for x in row]))
+            except HttpError as e:
+                log.warning("Analytics %sd failed: %s", days, e)
+        return out
+
+    def recent_video_stats(self, n=20) -> list[dict]:
+        r = self.yt.playlistItems().list(part="contentDetails", playlistId=self.uploads_playlist,
+                                         maxResults=n).execute()
+        ids = [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        if not ids:
+            return []
+        out = []
+        for it in self.yt.videos().list(part="snippet,statistics,status,contentDetails",
+                                        id=",".join(ids)).execute()["items"]:
+            s = it["statistics"]
+            out.append({"id": it["id"], "title": it["snippet"]["title"],
+                        "published": it["snippet"]["publishedAt"],
+                        "status": it["status"]["privacyStatus"],
+                        "scheduled_for": it["status"].get("publishAt"),
+                        "duration": it["contentDetails"]["duration"],
+                        "views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)),
+                        "comments": int(s.get("commentCount", 0))})
+        return out
+
     def trending(self, region="US", per_category=15) -> list[dict]:
         """Trending videos in categories that fit documentaries/stories."""
         out = []

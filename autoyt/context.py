@@ -11,7 +11,9 @@ def main(out="data/context.json"):
     ctx = {"updated": dt.datetime.utcnow().isoformat() + "Z",
            "top_videos_90d": yt.my_top_videos(),
            "trending": yt.trending(),
-           "past_titles": yt.my_recent_titles()}
+           "past_titles": yt.my_recent_titles(),
+           "channel": yt.channel_stats(),
+           "recent_videos": yt.recent_video_stats()}
     with open(out, "w") as f:
         json.dump(ctx, f, indent=1, ensure_ascii=False)
 
