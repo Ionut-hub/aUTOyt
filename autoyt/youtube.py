@@ -3,6 +3,8 @@ import datetime as dt
 import logging
 import time
 
+import httplib2
+
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
@@ -176,7 +178,8 @@ class YouTube:
             # No age restriction and no paid promotion are YouTube's defaults:
             # we simply never set contentRating.ytRating or paid product placement.
         }
-        media = MediaFileUpload(path, chunksize=16 * 1024 * 1024, resumable=True, mimetype="video/mp4")
+        self.__init__()  # fresh connection + token: the old one may be stale after a long render
+        media = MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
         req = self.yt.videos().insert(part="snippet,status", body=body, media_body=media,
                                       notifySubscribers=True)
         resp, retries = None, 0
@@ -188,6 +191,14 @@ class YouTube:
             except HttpError as e:
                 if e.resp.status in (500, 502, 503, 504) and retries < 8:
                     retries += 1
+                    time.sleep(2 ** retries)
+                    continue
+                raise
+            except (OSError, httplib2.HttpLib2Error) as e:
+                # stale keep-alive socket after a long render, timeouts, resets: resumable upload continues
+                if retries < 8:
+                    retries += 1
+                    log.warning("Upload connection error (%s), retry %d", e, retries)
                     time.sleep(2 ** retries)
                     continue
                 raise
