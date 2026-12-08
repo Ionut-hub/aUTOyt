@@ -9,7 +9,7 @@ Ce face sistemul, singur, de 2 ori pe zi:
 6. Video lung fără text pe ecran. Short vertical cu subtitrări mari, care spune că video-ul complet e pe canal și cere like și subscribe.
 7. Urcă ambele pe YouTube cu setările tale, programate să apară exact la **05:00** și **17:00** ora Italiei.
 
-Ai nevoie de 4 lucruri: un cont GitHub (aici rulează), o cheie Anthropic (Claude), o cheie Pexels și acces la YouTube.
+**Actualizare:** nu mai ai nevoie de cheie Anthropic și nici de Pexels. Scenariile le scrie Claude printr-o sarcină programată (01:41 și 13:41), iar imaginile sunt istorice, din domeniul public (Wikimedia Commons), animate cu mișcare lentă de cameră. Pașii 1 și 2 de mai jos sunt opționali. Secretele obligatorii în GitHub: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 
 ---
 

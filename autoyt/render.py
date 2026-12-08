@@ -18,7 +18,31 @@ def run(cmd):
         raise RuntimeError(f"ffmpeg failed: {' '.join(cmd)[:300]}\n{p.stderr[-2000:]}")
 
 
-def _shot(src, src_dur, frames, w, h, out, fade_in=False, fade_out=False, crf=None, preset=None):
+def _still(src, frames, w, h, out, fade_in=False, fade_out=False):
+    """Slow Ken Burns pan across a still image."""
+    secs = frames / config.FPS
+    over = 1.22
+    W2, H2 = int(w * over) // 2 * 2, int(h * over) // 2 * 2
+    d = max(secs, 0.1)
+    p = f"(t/{d:.3f})"
+    moves = [(f"(iw-{w})*{p}", f"(ih-{h})/2"), (f"(iw-{w})*(1-{p})", f"(ih-{h})/2"),
+             (f"(iw-{w})/2", f"(ih-{h})*{p}"), (f"(iw-{w})*{p}", f"(ih-{h})*(1-{p})"),
+             (f"(iw-{w})*(1-{p})", f"(ih-{h})*{p}")]
+    x, y = random.choice(moves)
+    vf = [f"scale={W2}:{H2}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W2}:{H2}",
+          f"crop={w}:{h}:x='{x}':y='{y}'", "setsar=1", GRADE, "format=yuv420p"]
+    if fade_in:
+        vf.append("fade=t=in:st=0:d=0.6")
+    if fade_out:
+        vf.append(f"fade=t=out:st={max(0, secs - 0.6):.3f}:d=0.6")
+    run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-framerate", str(config.FPS), "-i", src,
+         "-vf", ",".join(vf), "-frames:v", str(frames), "-c:v", "libx264", "-preset", config.X264_PRESET,
+         "-crf", str(config.X264_CRF), "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", str(config.FPS), out])
+
+
+def _shot(src, src_dur, frames, w, h, out, fade_in=False, fade_out=False, crf=None, preset=None, kind="video"):
+    if kind == "image":
+        return _still(src, frames, w, h, out, fade_in, fade_out)
     secs = frames / config.FPS
     start = 0.0
     if src_dur > secs + 1.0:
@@ -52,13 +76,15 @@ def build_track(segments, w, h, work, tag, shot_len):
                 c = clips[ci % len(clips)]
                 ci += 1
                 want = random.uniform(shot_len * 0.75, shot_len * 1.3)
-                want = min(want, max(2.0, c["duration"] - 0.6))
+                if c.get("kind") != "image":
+                    want = min(want, max(2.0, c["duration"] - 0.6))
                 frames = int(want * config.FPS)
                 if remaining - frames < int(2.0 * config.FPS):  # don't leave a tiny last shot
                     frames = remaining
                 out = os.path.join(work, f"{tag}_{idx:04d}.mp4")
                 _shot(c["path"], c["duration"], frames, w, h, out,
-                      fade_in=first and si == 0, fade_out=(frames == remaining and si == len(segments) - 1))
+                      fade_in=first and si == 0, fade_out=(frames == remaining and si == len(segments) - 1),
+                      kind=c.get("kind", "video"))
                 lf.write(f"file '{os.path.abspath(out)}'\n")
                 total_frames_done += frames
                 idx += 1
@@ -153,6 +179,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 
 def thumbnail(src_image_or_video, out_jpg, is_video=False):
+    if src_image_or_video.endswith(".img"):
+        is_video = False
     if is_video:
         tmp = out_jpg + ".png"
         run(["ffmpeg", "-y", "-v", "error", "-ss", "2", "-i", src_image_or_video, "-frames:v", "1", tmp])

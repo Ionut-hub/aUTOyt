@@ -111,3 +111,113 @@ class Footage:
         except requests.RequestException as e:
             log.warning("Photo failed: %s", e)
             return None
+
+
+class StillImages:
+    """No-key image source: public-domain / CC0 images from Wikimedia Commons, Openverse as backup.
+    Rendered with slow cinematic pans (Ken Burns), the classic documentary look."""
+
+    UA = "aUTOyt/1.0 (automated documentary renderer; https://github.com/Ionut-hub/aUTOyt)"
+
+    def __init__(self, cache_dir: str, orientation: str):
+        self.cache = cache_dir
+        os.makedirs(cache_dir, exist_ok=True)
+        self.orientation = orientation
+        self.used: set[str] = set()
+        self.s = requests.Session()
+        self.s.headers["User-Agent"] = self.UA
+        self.min_w = 1400 if orientation == "landscape" else 1000
+        self.min_h = 900
+
+    def _commons(self, query: str) -> list[dict]:
+        try:
+            r = self.s.get("https://commons.wikimedia.org/w/api.php", params={
+                "action": "query", "format": "json", "generator": "search",
+                "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 40,
+                "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 2560,
+            }, timeout=40)
+            r.raise_for_status()
+            pages = (r.json().get("query") or {}).get("pages", {})
+        except (requests.RequestException, ValueError) as e:
+            log.warning("Commons search failed for %r: %s", query, e)
+            return []
+        out = []
+        for p in sorted(pages.values(), key=lambda p: p.get("index", 999)):
+            ii = (p.get("imageinfo") or [{}])[0]
+            if ii.get("mime") not in ("image/jpeg", "image/png", "image/webp"):
+                continue
+            lic = ((ii.get("extmetadata") or {}).get("License") or {}).get("value", "").lower()
+            if not (lic.startswith("pd") or lic.startswith("cc0") or lic == "public domain"):
+                continue
+            w, h = ii.get("width", 0), ii.get("height", 0)
+            if w < self.min_w or h < self.min_h or w / max(h, 1) > 3 or h / max(w, 1) > 2:
+                continue
+            out.append({"id": ii.get("url"), "url": ii.get("thumburl") or ii.get("url")})
+        return out
+
+    def _openverse(self, query: str) -> list[dict]:
+        try:
+            r = self.s.get("https://api.openverse.org/v1/images/", params={
+                "q": query, "license": "cc0,pdm", "page_size": 20, "mature": "false",
+            }, timeout=40)
+            r.raise_for_status()
+            res = r.json().get("results", [])
+        except (requests.RequestException, ValueError) as e:
+            log.warning("Openverse search failed for %r: %s", query, e)
+            return []
+        return [{"id": x["url"], "url": x["url"]} for x in res
+                if (x.get("width") or 0) >= self.min_w and (x.get("height") or 0) >= self.min_h]
+
+    def _search(self, query: str) -> list[dict]:
+        res = self._commons(query)
+        if len(res) < 3:
+            res += self._openverse(query)
+            time.sleep(1.5)  # be gentle with the anonymous Openverse limit
+        return [x for x in res if x["id"] not in self.used]
+
+    def _download(self, url: str) -> str | None:
+        path = os.path.join(self.cache, hashlib.md5(url.encode()).hexdigest() + ".img")
+        if os.path.exists(path):
+            return path
+        try:
+            r = self.s.get(url, timeout=90)
+            r.raise_for_status()
+            if len(r.content) < 20000:
+                return None
+            with open(path, "wb") as f:
+                f.write(r.content)
+            return path
+        except requests.RequestException as e:
+            log.warning("Image download failed: %s", e)
+            return None
+
+    def clips(self, queries: list[str], count: int) -> list[dict]:
+        backups = ["landscape painting", "night sky stars", "old map", "ocean storm painting",
+                   "ancient ruins", "mountain landscape", "forest", "historic photograph city"]
+        pools: dict[str, list] = {}
+        out, qi, tries = [], 0, 0
+        qs = list(queries) or backups
+        while len(out) < count and tries < count * 5:
+            tries += 1
+            q = qs[qi % len(qs)]
+            qi += 1
+            if q not in pools:
+                pools[q] = self._search(q)
+            pool = [x for x in pools[q] if x["id"] not in self.used]
+            if not pool:
+                if qi > len(qs) * 3:  # every query exhausted: widen with generic backups
+                    qs.append(random.choice(backups))
+                continue
+            x = pool[0]
+            self.used.add(x["id"])
+            p = self._download(x["url"])
+            if p:
+                out.append({"path": p, "duration": 0.0, "kind": "image"})
+        return out
+
+    def photo(self, query: str, out_path: str) -> str | None:
+        for x in self._search(query)[:3]:
+            p = self._download(x["url"])
+            if p:
+                return p
+        return None

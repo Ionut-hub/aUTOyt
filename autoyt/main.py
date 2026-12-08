@@ -9,7 +9,11 @@ import shutil
 from zoneinfo import ZoneInfo
 
 from . import config, render, sound, tts
-from .visuals import Footage
+from .visuals import Footage as _Pexels, StillImages
+
+
+def Footage(cache_dir, orientation):
+    return _Pexels(cache_dir, orientation) if config.PEXELS_API_KEY else StillImages(cache_dir, orientation)
 
 log = logging.getLogger("autoyt")
 

@@ -30,9 +30,11 @@ Titles: curiosity-driven, honest (no misleading clickbait), under 70 characters,
 Description: 2-3 engaging paragraphs plus 3-5 hashtags at the end. NO chapters, NO timestamps, NO sources/credits list.
 Tags: 15-25 relevant search tags.
 
-Visual queries: for every section give 6-10 short English search queries for stock FOOTAGE on Pexels \
-(concrete, filmable things: "foggy forest aerial", "old ship at sea", "candle in dark room", "desert storm"). \
-Never name specific real people or brands in visual queries; prefer moods, places, objects, landscapes, textures."""
+Visual queries: for every section give 6-10 short English search queries for PUBLIC-DOMAIN IMAGES on \
+Wikimedia Commons (they are shown full screen with slow cinematic pans). Good queries name concrete, \
+photographable or painted subjects that Commons really has: places ("Pompeii ruins", "Mount Vesuvius"), \
+historical artworks ("Vesuvius eruption painting"), historical photos, maps, artefacts, landscapes, \
+skies, oceans, ships. 1-3 words each works best. Avoid abstract moods ("sadness") and modern brands."""
 
 SCHEMA = {
     "type": "object",
