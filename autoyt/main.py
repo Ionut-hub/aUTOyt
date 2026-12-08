@@ -1,0 +1,153 @@
+"""One full run: pick topic -> write -> voice -> footage -> render long + Short -> upload (scheduled)."""
+import argparse
+import datetime as dt
+import json
+import logging
+import math
+import os
+import shutil
+from zoneinfo import ZoneInfo
+
+from . import config, render, sound, tts
+from .visuals import Footage
+
+log = logging.getLogger("autoyt")
+
+
+def publish_time(slot: str, now: dt.datetime | None = None) -> dt.datetime:
+    tz = ZoneInfo(config.TIMEZONE)
+    now = (now or dt.datetime.now(tz)).astimezone(tz)
+    t = now.replace(hour=config.PUBLISH_HOURS[slot], minute=0, second=0, microsecond=0)
+    if t <= now + dt.timedelta(minutes=30):
+        t += dt.timedelta(days=1)
+    return t
+
+
+def make_long(pkg, work, footage: Footage):
+    parts = []
+    for i, sec in enumerate(pkg["sections"]):
+        mp3 = os.path.join(work, f"sec_{i:02d}.mp3")
+        tts.speak(sec["narration"], mp3)
+        parts.append(mp3)
+    narration = os.path.join(work, "narration.wav")
+    lead_in = 1.5
+    lens = render.join_narration(parts, 0.8, narration)
+    lens[0] += lead_in
+    total = sum(lens) + 2.5  # tail for the music fade
+    lens[-1] += 2.5
+    log.info("Long narration: %.1f min", total / 60)
+
+    segments = []
+    for sec, secs in zip(pkg["sections"], lens):
+        n = max(2, math.ceil(secs / config.CLIP_SECONDS))
+        segments.append({"clips": footage.clips(sec["visual_queries"], n), "seconds": secs})
+    if not any(s["clips"] for s in segments):
+        raise RuntimeError("No footage found (check PEXELS_API_KEY)")
+    if not segments[0]["clips"]:
+        segments[0]["clips"] = next(s["clips"] for s in segments if s["clips"])
+    video = render.build_track(segments, config.LONG_W, config.LONG_H, work, "long", config.CLIP_SECONDS)
+
+    music = sound.music_track(pkg["music_mood"], work)
+    sfx = [(sound.impact(os.path.join(work, "impact.wav")), 0.0, -6)]
+    t = 0.0
+    for k, secs in enumerate(lens[:-1]):
+        t += secs
+        sfx.append((sound.whoosh(os.path.join(work, f"whoosh{k}.wav"), seed=k), max(0, t - 0.7), -14))
+    audio = os.path.join(work, "long_audio.m4a")
+    render.mix_audio(narration, music, sfx, total, audio, config.MUSIC_DB, lead_in=lead_in)
+    out = render.mux(video, audio, os.path.join(work, "long_final.mp4"))
+    return out, segments
+
+
+def make_short(pkg, work, footage: Footage):
+    s = pkg["short"]
+    mp3 = os.path.join(work, "short.mp3")
+    words = tts.speak(s["narration"], mp3)
+    dur = tts.duration(mp3)
+    if dur > 58:  # keep it a true Short
+        speed = min(1.15, dur / 57)
+        sped = os.path.join(work, "short_fast.mp3")
+        render.run(["ffmpeg", "-y", "-v", "error", "-i", mp3, "-filter:a", f"atempo={speed:.3f}", sped])
+        mp3, dur = sped, tts.duration(sped)
+        words = [{**w, "start": w["start"] / speed, "end": w["end"] / speed} for w in words]
+    lead_in = 0.3
+    total = min(59.5, dur + lead_in + 0.8)
+    n = max(4, math.ceil(total / config.SHORT_CLIP_SECONDS))
+    clips = footage.clips(s["visual_queries"], n)
+    if not clips:
+        raise RuntimeError("No vertical footage found")
+    video = render.build_track([{"clips": clips, "seconds": total}], config.SHORT_W, config.SHORT_H,
+                               work, "short", config.SHORT_CLIP_SECONDS)
+    music = sound.music_track(pkg["music_mood"], work)
+    sfx = [(sound.whoosh(os.path.join(work, "s_whoosh.wav"), 0.8, seed=99), 0.0, -10)]
+    audio = os.path.join(work, "short_audio.m4a")
+    render.mix_audio(mp3, music, sfx, total, audio, config.MUSIC_DB + 5, lead_in=lead_in)
+    ass = render.captions_ass(words, os.path.join(work, "short.ass"), offset=lead_in) if words else None
+    return render.mux(video, audio, os.path.join(work, "short_final.mp4"), subtitles=ass)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slot", choices=["morning", "evening", "auto"], default="auto")
+    ap.add_argument("--now", action="store_true", help="publish immediately instead of scheduling")
+    ap.add_argument("--no-upload", action="store_true", help="render only (test)")
+    ap.add_argument("--package", help="use an existing package.json instead of asking Claude")
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
+    tz = ZoneInfo(config.TIMEZONE)
+    slot = args.slot
+    if slot == "auto":
+        h = dt.datetime.now(tz).hour
+        slot = "morning" if (h >= 17 + 0 or h < 5) else "evening"
+    when = None if args.now else publish_time(slot)
+    log.info("Slot %s, publish at %s", slot, when or "now")
+
+    work = config.WORK_DIR
+    os.makedirs(work, exist_ok=True)
+
+    yt = None
+    if not args.no_upload or not args.package:
+        from .youtube import YouTube
+        yt = YouTube()
+
+    if args.package:
+        pkg = json.load(open(args.package))
+    else:
+        from .writer import write_package
+        top = yt.my_top_videos()
+        trend = yt.trending()
+        past = yt.my_recent_titles()
+        pkg = write_package(top, trend, past, slot)
+    json.dump(pkg, open(os.path.join(work, "package.json"), "w"), indent=2)
+
+    long_mp4, segments = make_long(pkg, work, Footage(os.path.join(work, "cache_land"), "landscape"))
+    short_mp4 = make_short(pkg, work, Footage(os.path.join(work, "cache_port"), "portrait"))
+
+    thumb = os.path.join(work, "thumb.jpg")
+    photo = Footage(os.path.join(work, "cache_land"), "landscape").photo(pkg["thumbnail_query"],
+                                                                         os.path.join(work, "thumb_src.jpg"))
+    render.thumbnail(photo or segments[0]["clips"][0]["path"], thumb, is_video=photo is None)
+
+    if args.no_upload:
+        log.info("Rendered: %s, %s (no upload)", long_mp4, short_mp4)
+        return
+
+    long_id = yt.upload(long_mp4, pkg["title"], pkg["description"], pkg["tags"], when, thumb)
+    link = f"https://youtu.be/{long_id}"
+    s = pkg["short"]
+    short_desc = f"Watch the full documentary: {link}\n\n{s['description']}"
+    short_title = s["title"] if "#shorts" in s["title"].lower() else (s["title"][:90] + " #shorts")
+    short_when = when + dt.timedelta(minutes=5) if when else None
+    short_id = yt.upload(short_mp4, short_title, short_desc, pkg["tags"], short_when)
+    log.info("Done. Long: %s  Short: https://youtu.be/%s", link, short_id)
+
+    with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a") as f:
+        f.write(f"### {pkg['title']}\n- Long: {link}\n- Short: https://youtube.com/shorts/{short_id}\n"
+                f"- Publish: {when or 'now'}\n- Why: {pkg['why_this_topic']}\n")
+    shutil.rmtree(os.path.join(work, "cache_land"), ignore_errors=True)
+    shutil.rmtree(os.path.join(work, "cache_port"), ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

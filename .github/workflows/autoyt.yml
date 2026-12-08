@@ -1,0 +1,62 @@
+name: aUTOyt - daily documentaries
+
+# Renders ~2.5 hours before publish time; the videos are uploaded as "scheduled"
+# so they go live exactly at 05:00 and 17:00 Europe/Rome (summer & winter time handled in code).
+on:
+  schedule:
+    - cron: "30 0 * * *"    # 01:30/02:30 Rome -> publishes 05:00
+    - cron: "30 12 * * *"   # 13:30/14:30 Rome -> publishes 17:00
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "morning (05:00) or evening (17:00)"
+        default: "evening"
+        type: choice
+        options: [morning, evening]
+      now:
+        description: "Publish immediately (test)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: autoyt-${{ github.event.schedule || inputs.slot }}
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg + fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - name: Make videos and upload
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          SLOT="${{ inputs.slot }}"
+          if [ "${{ github.event.schedule }}" = "30 0 * * *" ]; then SLOT=morning; fi
+          if [ "${{ github.event.schedule }}" = "30 12 * * *" ]; then SLOT=evening; fi
+          EXTRA=""
+          if [ "${{ inputs.now }}" = "true" ]; then EXTRA="--now"; fi
+          python -m autoyt.main --slot "$SLOT" $EXTRA
+      - name: Keep the files if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-${{ github.run_id }}
+          path: |
+            work/package.json
+            work/*.ass
+          retention-days: 5
