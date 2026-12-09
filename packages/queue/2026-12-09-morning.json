@@ -1,0 +1,392 @@
+{
+ "slot": "morning",
+ "topic": "Ada Blackjack, the Iñupiat woman who was the only survivor of the 1921-1923 Wrangel Island expedition",
+ "why_this_topic": "Channel data is still tiny (16 views total). Our strongest recent signals are historical survival/true stories (Lone Woman of San Nicolas, Pompeii had the best retention). Ada Blackjack is a well-documented, emotional survival story in the same lane, with a new setting (the Arctic).",
+ "title": "Ada Blackjack: The Woman Who Survived Wrangel Island Alone",
+ "description": "In 1921, a young Iñupiat mother named Ada Blackjack joined four young explorers on Wrangel Island, a remote Arctic island off the coast of Siberia. She went for one reason: to earn enough money to care for her sick little boy. Two years later, when a rescue ship finally broke through the ice, she was the only one left alive.\n\nThis is the true story of the Wrangel Island expedition: the bold plan to claim an Arctic island, the relief ship that never arrived, the three men who walked out across the frozen sea and vanished, and the quiet woman who taught herself to hunt, trap and survive alone among the polar bears.\n\nA story of courage, grief and a mother's love at the top of the world.\n\n#AdaBlackjack #TrueStory #SurvivalStory #Arctic #Documentary",
+ "tags": [
+  "Ada Blackjack",
+  "Wrangel Island",
+  "Wrangel Island expedition",
+  "survival story",
+  "true survival story",
+  "Arctic survival",
+  "female Robinson Crusoe",
+  "Vilhjalmur Stefansson",
+  "Arctic exploration",
+  "polar expedition",
+  "history documentary",
+  "true story documentary",
+  "Alaska history",
+  "Inupiat history",
+  "survived alone",
+  "stranded on an island",
+  "Arctic history",
+  "women in history",
+  "1920s history",
+  "polar bears",
+  "documentary"
+ ],
+ "music_mood": "melancholic",
+ "thumbnail_query": "Ada Blackjack",
+ "thumbnail_texts": [
+  "THE ONLY SURVIVOR",
+  "ALONE IN THE ARCTIC",
+  "SHE NEVER HUNTED"
+ ],
+ "sections": [
+  {
+   "narration": "In the summer of 1923, a small ship pushed its way through the broken ice of the Arctic Ocean toward a lonely island off the coast of Siberia. The crew expected the worst. Two years earlier, five people had been left there with supplies for a few months. No one had heard from them since. As the ship drew close, the men on deck saw a single figure on the shore. It was not one of the four young explorers. It was a small, quiet woman from Alaska, with a cat at her feet and a rifle in her hands. Behind her stood a tent that she had not entered in weeks, because of what lay inside it. Her name was Ada Blackjack. She had never wanted to be a hero, and she had never wanted to go to that island at all. Yet somehow, she was the only one still standing. Tonight, we follow her story from the beginning. Why five people were sent to one of the most remote places on Earth. What happened to the men who walked away across the frozen sea. And how a young mother who was afraid of guns and afraid of polar bears survived alone at the top of the world.",
+   "visual_queries": [
+    "Wrangel Island",
+    "Arctic sea ice",
+    "Arctic Ocean ice",
+    "ship in ice",
+    "Ada Blackjack",
+    "Arctic coast",
+    "polar night",
+    "Chukchi Sea"
+   ],
+   "graphics": [
+    {
+     "type": "date",
+     "title": "The rescue ship arrives",
+     "value": "20 August 1923",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "Ada Blackjack was born in 1898 in a small settlement called Spruce Creek, in western Alaska. She was Iñupiat, and her family lived in a world that was changing fast. Gold had been found near Nome, and thousands of strangers had poured into the region with their tents, their ships and their dreams of fortune. When Ada was still a child, her father died, and she was sent to a mission school in Nome. There she learned to read and write in English, to cook, to sew, and to pray. What she did not learn, unlike many people in her culture, was how to hunt or how to survive on the open land. She married young, to a man named Jack Blackjack. The marriage was hard and it did not last. Of the children she had, only one survived, a little boy named Bennett. And Bennett was sick. He suffered from tuberculosis, and Ada, alone and with almost no money, could not afford the care he needed. For a time she had to place him in a children's home, a decision that broke her heart. More than anything in the world, she wanted to earn enough to bring her son back and make him well. That longing is the key to everything that followed.",
+   "visual_queries": [
+    "Nome Alaska",
+    "Nome 1900",
+    "Nome gold rush",
+    "Seward Peninsula",
+    "Inupiat",
+    "Alaska Native family",
+    "mission school Alaska",
+    "Bering Sea"
+   ],
+   "graphics": [
+    {
+     "type": "map",
+     "title": "On the shore of the Bering Sea",
+     "value": "",
+     "suffix": "",
+     "place": "Nome, Alaska",
+     "lat": 64.5,
+     "lon": -165.41,
+     "zoom_span": 6,
+     "events": []
+    },
+    {
+     "type": "date",
+     "title": "Ada Blackjack is born",
+     "value": "1898",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "In 1921, a famous Arctic explorer named Vilhjalmur Stefansson had a bold idea. Stefansson believed that the far north was not a frozen wasteland but a land of plenty, where a skilled person could live off seals, birds and caribou. He called it the friendly Arctic. He also had his eye on Wrangel Island, a rugged piece of tundra and mountains in the Arctic Ocean, north of the Siberian coast. Stefansson thought it could become important one day, perhaps for future air routes, and he wanted to claim it for Britain and Canada before anyone else did. His plan was simple. He would send a small team to live on the island, raise a flag, and stay. But Stefansson himself would not go. Instead, he recruited four young men. The leader was Allan Crawford, a Canadian who was only twenty years old. With him went three Americans: Lorne Knight, a big, cheerful outdoorsman, Milton Galle, a teenager who had worked as Stefansson's secretary, and Fred Maurer, the only one with real experience of Wrangel Island. Years before, Maurer had survived a terrible shipwreck in those same waters and had been stranded on that very island, waiting for rescue. He knew exactly how cruel the place could be.",
+   "visual_queries": [
+    "Vilhjalmur Stefansson",
+    "Arctic explorer",
+    "Wrangel Island tundra",
+    "Wrangel Island mountains",
+    "Arctic tundra",
+    "Karluk ship",
+    "Union Jack flag",
+    "polar expedition"
+   ],
+   "graphics": [
+    {
+     "type": "map",
+     "title": "Between Siberia and the North Pole",
+     "value": "",
+     "suffix": "",
+     "place": "Wrangel Island",
+     "lat": 71.25,
+     "lon": -179.4,
+     "zoom_span": 8,
+     "events": []
+    },
+    {
+     "type": "stat",
+     "title": "People on the expedition",
+     "value": "5",
+     "suffix": "people",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "The men wanted Inuit families to come with them, people who could hunt, sew warm clothing and help them live the way Stefansson imagined. In Nome, they found almost no one willing to go. Only one person agreed. It was Ada. She was twenty-three years old, and she was promised fifty dollars a month to cook and sew skin clothing for the team. For a woman in her situation, that was a fortune, enough to change her son's life. She was told that other families would join later. They never did. In September 1921, a small ship called the Silver Wave carried the five of them north. They landed on the shore of Wrangel Island, unloaded their supplies, and raised a flag. Then the ship turned and sailed away, leaving them alone on the edge of the frozen sea. They had enough food for about six months. The rest, they believed, they would hunt. Ada was terrified. She was the only woman, among four strangers, on an island she did not know. She had heard stories about the wild animals there, and she was deeply afraid of the polar bears. In those first months she was often homesick and tearful, and the men did not always understand her. But she kept working, stitching boots and parkas against the coming dark.",
+   "visual_queries": [
+    "schooner",
+    "Arctic ship",
+    "Wrangel Island coast",
+    "Arctic beach",
+    "flag on ice",
+    "sewing furs",
+    "fur parka",
+    "Arctic tent"
+   ],
+   "graphics": [
+    {
+     "type": "date",
+     "title": "Landing on Wrangel Island",
+     "value": "September 1921",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "That first winter on Wrangel Island was hard, but the team survived it. The sun disappeared for weeks. Blizzards howled across the tundra, and temperatures fell far below freezing. The men hunted seals at the edge of the ice and shot birds when they returned in spring. Slowly, a kind of routine settled over the little camp. Ada sewed and cooked. The young men kept diaries, studied the land, and dreamed of the ship that would arrive the next summer with fresh supplies. In the summer of 1922, they watched the horizon every day. A relief ship had indeed been sent, a vessel called the Teddy Bear. But that year the ice around Wrangel Island did not break up the way it usually did. The ship fought its way north, and then it was forced to turn back. On the island, no one knew this. They only knew that the summer was ending, the sea was freezing again, and no ship had come. Now they faced a second Arctic winter with far less food than they needed. The game they had counted on seemed to vanish. Seals were hard to find. Their supplies shrank week by week, and the long darkness closed around them once more.",
+   "visual_queries": [
+    "Arctic winter",
+    "blizzard tundra",
+    "seal on ice",
+    "Arctic sea ice summer",
+    "pack ice",
+    "ship in pack ice",
+    "Arctic horizon",
+    "Arctic night sky"
+   ],
+   "graphics": []
+  },
+  {
+   "narration": "By the end of 1922, the camp was in serious trouble. The men were thin and exhausted. And Lorne Knight, the strongest of them all, was getting sick. His gums bled, his legs ached and swelled, and he grew weaker every day. It was scurvy, the ancient disease of sailors and explorers, caused by a lack of vitamin C. In January 1923, the leaders made a desperate decision. Crawford, Maurer and Galle would walk south across the frozen sea toward the coast of Siberia. From there, they hoped to reach a settlement and send word to the outside world that the expedition needed rescue. It was a journey of extraordinary danger, across shifting ice, open water and pressure ridges, in the darkest and coldest part of the year. Knight was too ill to go. Someone had to stay and care for him. That someone was Ada. On a bitter winter day, the three young men pulled their sled out onto the ice and disappeared into the white distance. Ada and Knight watched them go. Nobody knows exactly what happened to them after that. They were never seen again. No trace of them has ever been found. They simply vanished into the Arctic.",
+   "visual_queries": [
+    "sea ice Siberia",
+    "dog sled",
+    "Arctic sled",
+    "pressure ridge",
+    "frozen sea",
+    "Chukotka coast",
+    "Arctic expedition sled",
+    "snow storm"
+   ],
+   "graphics": [
+    {
+     "type": "date",
+     "title": "Three men walk onto the ice",
+     "value": "January 1923",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    },
+    {
+     "type": "map",
+     "title": "The frozen sea toward Siberia",
+     "value": "",
+     "suffix": "",
+     "place": "Long Strait",
+     "lat": 70.3,
+     "lon": 179.0,
+     "zoom_span": 12,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "Now there were two people left on Wrangel Island. One of them could barely move. For the next five months, Ada Blackjack became Lorne Knight's nurse, cook, hunter and only companion. She had never been trained to hunt. She did not like guns. But there was no one else. So she learned. She set traps for Arctic foxes and checked them in the snow. She went out with a rifle and practised until she could shoot. She chopped ice for water, gathered driftwood, and kept the stove going in the tiny shelter. Knight, once so strong and good humoured, grew more and more ill. In his pain and frustration, he was sometimes harsh with her, and Ada recorded her hurt in her own diary. Yet she kept caring for him, day after day, trying everything she could to keep him alive. Knight's own diary, which survived, would later show how much she did for him in those months, and how completely he depended on her. But scurvy is relentless without the right food, and spring came too slowly. In June 1923, Lorne Knight died in his sleeping bag in the tent. Ada Blackjack was now completely alone.",
+   "visual_queries": [
+    "Arctic fox",
+    "fox trap",
+    "rifle antique",
+    "driftwood beach",
+    "Arctic camp stove",
+    "old diary",
+    "Arctic tent snow",
+    "Arctic spring"
+   ],
+   "graphics": [
+    {
+     "type": "stat",
+     "title": "Months nursing Lorne Knight",
+     "value": "5",
+     "suffix": "months",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "Think about where she was in that moment. An island in the Arctic Ocean, nearly ninety miles of ice and water from the nearest shore. No radio. No way to call for help. No idea whether the three men had made it, or whether anyone in the world knew she was still alive. Ada did not have the strength to bury Knight in the frozen ground, and she could not bring herself to leave him unprotected. So she left him in his sleeping bag inside the tent, and she built a barrier of boxes and supplies around him to keep animals away. Then she moved into the storehouse and began to live on her own. Her only companion was the expedition's cat, a little creature named Vic, who had come with them from Nome. Ada fed Vic, talked to Vic, and kept her close. It is hard to imagine a lonelier place for a human being. But what Ada did next is the reason her name is still remembered a century later. Instead of giving up, she decided she was going to live. She was going to see her son again. And to do that, she would have to become everything she had once feared she could never be.",
+   "visual_queries": [
+    "Arctic island",
+    "storehouse wooden",
+    "cat",
+    "domestic cat",
+    "Arctic landscape lonely",
+    "tundra summer",
+    "Arctic sunset",
+    "Wrangel Island coast"
+   ],
+   "graphics": [
+    {
+     "type": "stat",
+     "title": "Alone with only a cat",
+     "value": "2",
+     "suffix": "months",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "Through the summer of 1923, Ada Blackjack taught herself to survive. She trapped foxes and shot birds. She climbed up to watch the sea for ships, and kept an eye out for polar bears, which roamed the shore and terrified her. She built a high platform from which she could look out across the land and see danger coming. She is said to have fashioned a small boat frame from driftwood and stretched canvas across it, so she could reach waters she could not otherwise reach. She sewed, she mended, she cooked what she caught. She even learned to use the expedition's camera, and some of the photographs she took of herself survive to this day, a small, determined woman standing alone in the vast Arctic light. In her diary she wrote prayers, worries and plain notes about her days. She wrote about Bennett. She wrote about wanting to go home. Once, she saw a polar bear and its cub near the camp, and by her own account she fired a shot to frighten them off. The bears moved away, and Ada stayed alive. Day by day, the woman who had arrived on the island afraid of almost everything was becoming the most capable survivor that place had ever seen.",
+   "visual_queries": [
+    "polar bear",
+    "polar bear cub",
+    "Arctic driftwood",
+    "canvas boat",
+    "old camera",
+    "Arctic birds",
+    "eider duck",
+    "Arctic summer light"
+   ],
+   "graphics": []
+  },
+  {
+   "narration": "On the twentieth of August 1923, a ship called the Donaldson finally reached Wrangel Island. It had been sent by Stefansson under the command of a man named Harold Noice. The crew came ashore expecting to find five survivors, or none at all. Instead, they found Ada. She had kept her camp in order. She had food stored, foxes trapped, and her diary carefully written. She told them about Knight, and she told them that the three other men had left across the ice months before. The rescuers searched the island, but the truth soon became clear. Of the five people who had landed in 1921, only Ada had survived. Among the things found on the island was a final note from Knight's papers, and Ada's own diary of her months alone. The ship had also brought a new group of settlers, an American named Charles Wells and a group of Inuit families, to continue the claim to the island. Ada, at last, climbed aboard a ship heading home. She had been on Wrangel Island for nearly two years. She left behind the graves of her companions, both the one she had watched over and the three she would never be able to mourn properly.",
+   "visual_queries": [
+    "steamship Arctic",
+    "rescue ship",
+    "Arctic harbor",
+    "ship ice floe",
+    "Wrangel Island",
+    "old photograph ship",
+    "Arctic shore",
+    "Inuit settlers"
+   ],
+   "graphics": [
+    {
+     "type": "timeline",
+     "title": "Ada's ordeal on Wrangel Island",
+     "value": "",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": [
+      {
+       "year": "1921",
+       "label": "Expedition lands"
+      },
+      {
+       "year": "1922",
+       "label": "Relief ship turned back"
+      },
+      {
+       "year": "1923",
+       "label": "Three men vanish"
+      },
+      {
+       "year": "1923",
+       "label": "Ada is rescued"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "narration": "When Ada returned to Nome, the newspapers went wild. They called her the female Robinson Crusoe. Her story was printed across America and beyond. But fame was not kind to her. Some people, including Harold Noice for a time, suggested that she had not done enough to save Knight, a claim that hurt her deeply. Ada did not argue in public. She was shy, she was grieving, and she simply wanted to be left alone. Then something remarkable happened. Lorne Knight's own father read his son's diary, and the diary told the truth. It showed how hard Ada had worked, how faithfully she had cared for his son, and how she had stayed with him to the end. Knight's family defended her and thanked her, and the accusations faded. The money Ada earned was far less than the story was worth to others, but it was enough for the thing that mattered most. She brought Bennett back and took him south to Seattle for treatment. As for Wrangel Island, Stefansson's dream of claiming it never came true. In 1924, a Soviet ship arrived and removed the new settlers, and the island has belonged to Russia ever since. All that sacrifice, and the flag came down.",
+   "visual_queries": [
+    "newspaper 1923",
+    "old newspaper",
+    "Seattle 1920s",
+    "Nome harbor",
+    "Soviet ship",
+    "Wrangel Island Russia",
+    "Arctic flag",
+    "1920s photograph"
+   ],
+   "graphics": [
+    {
+     "type": "date",
+     "title": "The Soviet flag rises over the island",
+     "value": "1924",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "Ada Blackjack spent the rest of her life far from the spotlight. She married again and had another son, Billy, who later worked hard to make sure his mother's courage was not forgotten. She lived quietly in Alaska, often in difficult circumstances, and rarely spoke about the island. When she did, she spoke simply, without boasting. She had not set out to be brave. She had set out to earn a wage for her sick child, and when everything went wrong, she did what had to be done. Ada Blackjack died in 1983, in Palmer, Alaska, at the age of eighty-five. Today, Wrangel Island is a protected nature reserve, home to polar bears, walruses and snow geese, and very few people ever set foot on it. But her story still travels. It reminds us that the heroes of the far north were not only the famous explorers with their maps and their flags. Sometimes the strongest person in the story is the one nobody expected, the quiet woman sewing boots in the corner, who simply refused to give up. If Ada's story moved you, please give this video a like, and subscribe to the channel for more true stories like this one. Thank you for watching, and I'll see you in the next story.",
+   "visual_queries": [
+    "Palmer Alaska",
+    "Alaska mountains",
+    "Wrangel Island reserve",
+    "walrus",
+    "snow geese",
+    "polar bear Wrangel",
+    "Arctic sunrise",
+    "Alaska landscape"
+   ],
+   "graphics": [
+    {
+     "type": "date",
+     "title": "Ada Blackjack dies, aged 85",
+     "value": "1983",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  }
+ ],
+ "short": {
+  "title": "She Was the Only One Who Came Back #shorts",
+  "description": "In 1921 five people were left on an Arctic island. Only one came home: Ada Blackjack. Watch the full documentary on our channel. #shorts #truestory #survival #arctic #history",
+  "narration": "One woman. One frozen island. And she was the only one who came home. In 1921, Ada Blackjack, a young mother from Alaska, joined four young explorers on Wrangel Island, in the Arctic Ocean, to earn money for her sick son. The rescue ship never came. Three of the men walked out across the frozen sea to find help, and vanished forever. The fourth fell ill, and Ada nursed him until he died. Then she was completely alone, with nothing but a cat, a rifle, and polar bears on the shore. She had never hunted in her life. What she did next is unbelievable. The full documentary is on our channel right now. Like this video and subscribe for more true stories.",
+  "visual_queries": [
+   "Ada Blackjack",
+   "Wrangel Island",
+   "Arctic sea ice",
+   "polar bear",
+   "Arctic tent",
+   "frozen sea",
+   "Arctic fox",
+   "rescue ship ice"
+  ]
+ }
+}
