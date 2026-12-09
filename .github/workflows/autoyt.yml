@@ -33,6 +33,16 @@ jobs:
       - name: Install ffmpeg + fonts
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Chromium for illustrated scenes (cloud video kit)
+        run: npm install -g playwright@1 && npx playwright install --with-deps chromium
+      - name: Cache Kokoro voice model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1.0
       - name: Render and upload every queued package
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
@@ -46,8 +56,10 @@ jobs:
           if [ "${{ inputs.now }}" = "true" ]; then EXTRA="--now"; fi
           git config user.name "aUTOyt bot"
           git config user.email "actions@users.noreply.github.com"
+          git pull --rebase -q || true   # pick up what an earlier run finished while this one waited
           for f in $(ls packages/queue/*.json 2>/dev/null | sort); do
             echo "::group::$f"
+            if [ -f "packages/done/$(basename $f)" ]; then git rm -q "$f"; git commit -qm "skip already done: $(basename $f)"; continue; fi
             rm -rf work
             mkdir -p logs
             set -o pipefail
