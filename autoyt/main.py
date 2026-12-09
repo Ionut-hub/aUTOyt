@@ -184,7 +184,7 @@ def main():
         past = yt.my_recent_titles()
         pkg = write_package(top, trend, past, slot)
     json.dump(pkg, open(os.path.join(work, "package.json"), "w"), indent=2)
-    if pkg.get("publish_at") and not args.now:
+    if pkg.get("publish_at") and not args.now and not pkg.get("publish_now"):
         when = dt.datetime.fromisoformat(pkg["publish_at"])
         if when < dt.datetime.now(tz) + dt.timedelta(minutes=25):
             when = None  # slot already passed while rendering: publish right away

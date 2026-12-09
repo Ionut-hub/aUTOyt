@@ -2111,5 +2111,6 @@
   ]
  },
  "publish_at": "2026-12-09T17:00:00+01:00",
- "replace_slot_video": true
+ "replace_slot_video": true,
+ "publish_now": true
 }
