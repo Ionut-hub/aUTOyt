@@ -1,7 +1,13 @@
 {
- "title": "Left Alone on an Island for 18 Years: The Lone Woman of San Nicolas",
- "long": "https://youtu.be/qF_Kx4R_Mow",
- "short": "https://youtube.com/shorts/qXohlhYNX1Y",
- "publish_at": "now",
- "uploaded_at": "2026-12-08T19:13:09.757431+01:00"
+ "title": "Ada Blackjack: The Woman Who Survived Wrangel Island Alone",
+ "long": "https://youtu.be/YqjkaDC0Ma8",
+ "short": "https://youtube.com/shorts/mPPGjIx5wnk",
+ "thumbnail_uploaded": "ok",
+ "thumbnail_variants_for_ab_test": [
+  "https://github.com/Ionut-hub/aUTOyt/blob/main/thumbnails/YqjkaDC0Ma8/thumb_A.jpg",
+  "https://github.com/Ionut-hub/aUTOyt/blob/main/thumbnails/YqjkaDC0Ma8/thumb_B.jpg",
+  "https://github.com/Ionut-hub/aUTOyt/blob/main/thumbnails/YqjkaDC0Ma8/thumb_C.jpg"
+ ],
+ "publish_at": "2026-12-09T05:00:00+01:00",
+ "uploaded_at": "2026-12-09T02:28:53.527681+01:00"
 }
