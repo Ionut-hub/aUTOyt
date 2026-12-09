@@ -1,23 +1,88 @@
-2026-12-08 16:49:51,481 INFO autoyt: Slot morning, publish at 2026-12-09 05:00:00+01:00
-2026-12-08 16:49:52,081 INFO autoyt.youtube: Channel: TheHiddenPast (UCZG-ig29aQwaYxFSgetwoaQ)
-2026-12-08 16:49:52,081 INFO autoyt: Slot from package: evening, publish at 2026-12-09 17:00:00+01:00
-2026-12-08 16:53:04,546 INFO autoyt: Long narration: 18.3 min
-2026-12-08 16:55:30,242 WARNING autoyt.visuals: Image download failed: 422 Client Error: Unprocessable Entity for url: https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/3840px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail
+  [10.3]   5.8s For a moment, she later said, they thought she might be a wa
+2026-12-09 13:33:00,004 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [10.4]   6.0s Juliane spoke to them in Spanish, and told them who she was,
+2026-12-09 13:33:02,916 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [10.5]   2.0s They had heard about the crash on the radio.
+  [10.6]   8.9s They cleaned her wounds as well as they could, gave her some
+  [10.7]   2.9s From there she was flown to a hospital in Pucallpa.
+  [10.8]   1.5s Her father rushed to her side.
+  [10.9]   6.0s It was the first time anyone knew for sure that someone from
+2026-12-09 13:33:13,912 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [10.10]   5.2s Eleven days after she fell from the sky, Juliane Koepcke had
+  [11.0]   3.2s With her help, the searchers were able to find the crash sit
+2026-12-09 13:33:18,208 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [11.1]   2.1s What they discovered there was heartbreaking.
+2026-12-09 13:33:19,475 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [11.2]   9.9s Investigators believed that a number of other passengers had
+2026-12-09 13:33:24,097 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [11.3]   4.4s Juliane was the only one of the ninety-two people on board w
+  [11.4]   2.6s Her mother's body was found several weeks later.
+  [11.5]   1.5s The world called it a miracle.
+  [11.6]   3.3s Journalists wanted her story, and films were made about it.
+2026-12-09 13:33:30,627 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [11.7]   2.9s For a long time, Juliane avoided the spotlight.
+  [11.8]   6.7s She had nightmares, she was afraid of storms, and she carrie
+2026-12-09 13:33:35,485 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [11.9]   1.4s She did not have an answer.
+2026-12-09 13:33:36,451 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [11.10]   1.6s What she did have was a direction.
+  [11.11]   5.4s She went to Germany, studied biology, just as her parents ha
+  [11.12]   4.4s She became a specialist in bats, and later returned to Peru 
+2026-12-09 13:33:42,385 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [11.13]   7.5s In 1998, the filmmaker Werner Herzog brought her back to the
+  [11.14]   6.7s Herzog himself had almost been on that same flight, years ea
+  [12.0]   7.2s Today, Juliane Koepcke, now known by her married name Julian
+  [12.1]   3.1s Panguana is no longer a small hut by a river.
+  [12.2]  11.6s It has grown into a protected nature reserve, a place where 
+  [12.3]   2.5s She has spoken of how much she owes to the jungle.
+2026-12-09 13:34:02,155 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [12.4]   1.9s It did not save her by being kind.
+  [12.5]   1.9s It saved her because she understood it.
+  [12.6]   7.3s Because her parents had taught her not to fear it blindly, b
+2026-12-09 13:34:07,947 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [12.7]   5.4s In 2011 she published a memoir, called When I Fell From the 
+2026-12-09 13:34:10,597 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [12.8]   7.8s In it, and in many interviews, she has been honest that she 
+2026-12-09 13:34:14,307 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [12.9]   2.9s Survival, for her, was not the end of a story.
+2026-12-09 13:34:15,936 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [12.10]   2.9s It was the start of a lifelong responsibility.
+  [13.0]   4.8s So what can we learn from a seventeen year old girl walking 
+  [13.1]   2.5s Perhaps that knowledge can be a kind of courage.
+  [13.2]   3.0s Juliane was not stronger than everyone else on that plane.
+  [13.3]   1.7s She was not braver by nature.
+  [13.4]   1.7s But she knew a few simple things.
+  [13.5]   1.0s Follow the water.
+2026-12-09 13:34:26,040 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [13.6]   0.9s Do not panic.
+2026-12-09 13:34:26,781 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [13.7]   1.6s Do not eat what you do not know.
+  [13.8]   0.8s Keep going.
+  [13.9]   6.9s Those words, spoken to a child in a quiet house by a jungle 
+  [13.10]   2.7s And perhaps there is something in it for all of us, too.
+  [13.11]   4.7s The lessons we give to the people we love may travel further
+2026-12-09 13:34:35,853 WARNING phonemizer: words count mismatch on 100.0% of the lines (1/1)
+  [13.12]   6.3s On Christmas Eve, in 1971, a mother and a daughter boarded a
+  [13.13]   1.4s Only the daughter arrived.
+  [13.14]   6.6s But in a sense, her parents walked with her the whole way, i
+  [13.15]   2.5s Thank you so much for spending this time with me.
+  [13.16]   8.2s If this story moved you, please give the video a like, and s
+2026-12-09 13:34:48,649 INFO autoyt.kit: Long narration: 15.6 min
+............................................................................. rendered 77
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/aUTOyt/aUTOyt/autoyt/main.py", line 168, in <module>
+  File "/home/runner/work/aUTOyt/aUTOyt/autoyt/main.py", line 245, in <module>
     main()
-  File "/home/runner/work/aUTOyt/aUTOyt/autoyt/main.py", line 146, in main
-    long_id = yt.upload(long_mp4, pkg["title"], pkg["description"], pkg["tags"], when, thumb)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/aUTOyt/aUTOyt/autoyt/youtube.py", line 185, in upload
-    st, resp = req.next_chunk()
-               ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/aUTOyt/aUTOyt/autoyt/main.py", line 217, in main
+    yt.unschedule(vid)
+  File "/home/runner/work/aUTOyt/aUTOyt/autoyt/youtube.py", line 214, in unschedule
+    cur = self.yt.videos().list(part="status", id=vid).execute()["items"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/_helpers.py", line 130, in positional_wrapper
     return wrapped(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1087, in next_chunk
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 1003, in execute
     resp, content = _retry_request(
                     ^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/googleapiclient/http.py", line 222, in _retry_request
