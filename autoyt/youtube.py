@@ -152,7 +152,7 @@ class YouTube:
 
     # ---------------------------------------------------------------- upload
     def upload(self, path, title, description, tags, publish_at: dt.datetime | None,
-               thumbnail: str | None = None) -> str:
+               thumbnail: str | None = None, private: bool = False) -> str:
         status = {
             "selfDeclaredMadeForKids": False,      # Audience: No, it's not made for kids
             "containsSyntheticMedia": True,        # Altered / synthetic content: Yes
@@ -165,6 +165,9 @@ class YouTube:
             status["publishAt"] = publish_at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
         else:
             status["privacyStatus"] = "public"
+        if private:  # held back for review: publish.py makes it public
+            status.pop("publishAt", None)
+            status["privacyStatus"] = "private"
         body = {
             "snippet": {
                 "title": title[:100],
@@ -208,6 +211,19 @@ class YouTube:
             self.thumbnail_status = self.set_thumbnail(vid, thumbnail)
         return vid
 
+    def make_public(self, vid: str) -> str:
+        cur = self.yt.videos().list(part="status", id=vid).execute()["items"]
+        if not cur:
+            return "not found"
+        if cur[0]["status"].get("privacyStatus") == "public":
+            return "already public"
+        body = {"id": vid, "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
+                                      "containsSyntheticMedia": True, "embeddable": True,
+                                      "publicStatsViewable": True, "license": "youtube"}}
+        self.yt.videos().update(part="status", body=body).execute()
+        log.info("Published https://youtu.be/%s", vid)
+        return "public"
+
     def unschedule(self, vid: str):
         """Take a scheduled (not yet public) video out of the schedule: it stays private, nothing is deleted."""
         try:
@@ -219,7 +235,7 @@ class YouTube:
             if st.get("privacyStatus") == "public":
                 log.warning("unschedule: %s is already public, left as is", vid)
                 return
-            body = {"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+            body = {"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
                                           "embeddable": True, "publicStatsViewable": True, "license": "youtube"}}
             self.yt.videos().update(part="status", body=body).execute()
             log.info("Unscheduled %s (kept private)", vid)

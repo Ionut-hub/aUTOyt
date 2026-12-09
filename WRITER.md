@@ -5,10 +5,16 @@ You are writing the content for ONE run of the channel. The GitHub workflow rend
 ## Steps
 1. Read `data/context.json`: `top_videos_90d` (our best videos), `trending` (YouTube trends), `past_titles` (never repeat these stories).
 2. Choose ONE topic. If `top_videos_90d` has real traction (more than ~100 views total), stay in the spirit of what works; otherwise follow the trends that fit our niche (documentaries and true stories). Ignore non-English or off-niche trends.
-3. Write the package JSON following the rules and schema below, plus a field `"slot"`: `"morning"` when the current Europe/Rome hour is between 17:00 and 04:59, otherwise `"evening"`.
-4. Save it as `packages/queue/YYYY-MM-DD-<slot>.json` (date in Europe/Rome).
+3. Write the package JSON following the rules and schema below, plus these fields:
+   `"slot": "main"`, `"engine": "kit"`, `"review": true`, and `"kit"` (illustrated scenes, see "Cloud video kit" below).
+   The channel posts ONE long video + ONE Short every 2 days. `"review": true` means: GitHub renders, runs the
+   automatic technical check and repairs, uploads both videos PRIVATE, and you then watch them (step 7).
+4. Save it as `packages/queue/YYYY-MM-DD-main.json` (date in Europe/Rome).
 5. Run `python3 tools/check_package.py packages/queue/<file>.json` and fix until it prints OK (word counts matter: the long narration must be 2400-2900 words).
-6. Commit and push to `main` with message `queue: <title>`. The push starts the render + upload workflow automatically.
+6. Commit and push to `main` with message `queue: <title>`. The push starts the render + check + upload workflow automatically
+   (about 60-80 minutes).
+7. Watch the result (see "Review" at the end) as soon as `review/<YYYY-MM-DD-main>/info.json` appears on main, then push
+   `review/<YYYY-MM-DD-main>/verdict.json`. "publish" makes both videos public right away.
 
 ## Writing rules
 You are the head writer of a successful faceless English-language YouTube channel that publishes narrated documentaries and true stories (history, mysteries, survival, science, remarkable people, lost places).
@@ -222,6 +228,49 @@ Avoid graphic violence, present-day politics, and anything defamatory about livi
  "additionalProperties": false
 }
 ```
+
+## Cloud video kit (`"engine": "kit"`)
+Pictures are illustrated scenes drawn by `autoyt/kit/svgkit.js` (flat layered silhouettes with atmospheric light,
+Ken Burns motion, rain/lightning/dust effects, ambience sounds). `visual_queries` and `thumbnail_query` are still
+required by the schema but not used. Give:
+```
+"kit": {
+  "scenes": [[scene, ...], ...],   // one list per section, 4-8 scenes each (a scene shows for ~9-12 s)
+  "short_scenes": [scene x 6-12],  // vertical, the Short's story in order
+  "thumb_scenes": [scene x 3]      // A: subject on the RIGHT (text goes left), B: subject LEFT, C: subject top/middle
+}
+```
+A scene is either a landscape or a special:
+- landscape: `{"sky": day|dawn|dusk|night|storm|overcast|green, "layers": [back...front], "props": [...],
+  "floor": true (big foreground leaves), "rays": true (sun rays), "horizon": 0.62, "sunx": 0.68, "moon": false,
+  "lightning": false, "rain": true, "clouds": false}`
+  layers: mountains, hills, jungle, junglenear, river, stream, city, ground (2-3 layers, back to front).
+- special: `{"special": cabin (plane interior, falling luggage) | window (plane window, two people) | book (memoir on
+  a desk) | fall (seen from above: a row of seats over the canopy, "angle") | portrait (two silhouettes, mother and
+  child) | canopytop (forest seen from above), "sky": ...}`
+- props (x, y = 0-1 position, y is where it stands; size = fraction of the short side):
+  plane {angle, broken, fire}, figure {pose: walk|wade|sit|lie|stand|man|woman, rim: false}, seats {angle, girl},
+  birds/vultures/bats {n}, hut {light}, boat, caiman, hospital, building, tower, bolt, fire, heli, searchlight.
+- optional on any scene: "move": in|out|left|right|up|down, "fx": [rain, flash, dust, fireflies],
+  "amb": [rain, thunder, jungle, wind] (sound), "seed": number (another variation of the same scene).
+Pick scenes that show what the narration says at that moment; vary sky/time of day, move and composition; avoid
+the same composition twice in a row. If the story is not in a jungle, use mountains/hills/city/ground/river layers
+and props that fit; never fake a real photo or a real person's face. A worked example is the Juliane Koepcke
+package in `packages/done/2026-12-09-evening-kit.json`.
+
+## Review (step 7)
+`review/<name>/` holds: `long_sheet_*.jpg` (a frame every 15 s, time in yellow), `short_sheet_*.jpg` (every 3 s),
+`info.json` (links, length, `audio_levels_long` loudness per 30 s, thumbnails), `qa_report.json` (automatic
+check: problems found and how many repair attempts), `*_subtitles.txt`, and the thumbnails in `thumbnails/<longId>/`.
+Look at every sheet and thumbnail. Check: pictures match the story and are not empty, broken, black or blurry;
+subtitles readable and matching the narration; LIKE/SUBSCRIBE card at the end; audio levels steady (no long drop
+below -40 dB, peaks under 1.0); Short is vertical and under 60 s; thumbnail text readable.
+- All good -> `{"decision": "publish", "notes": "<one line>"}`.
+- Something ruins it -> fix it yourself: edit the package (other scenes/seeds, wording), save it as
+  `packages/queue/<same date>-main-fix.json` with `"review": true`, push, and write
+  `{"decision": "hold", "notes": "<why>"}` for the broken one. Then review the new render the same way.
+- If nobody writes a verdict within 3 hours, the hourly publish workflow publishes anyway (only when the
+  automatic check passed), so the channel never stalls.
 
 ## Report to ion (always include)
 - From data/last_upload.json: title, long + Short links, publish time.
