@@ -208,6 +208,24 @@ class YouTube:
             self.thumbnail_status = self.set_thumbnail(vid, thumbnail)
         return vid
 
+    def unschedule(self, vid: str):
+        """Take a scheduled (not yet public) video out of the schedule: it stays private, nothing is deleted."""
+        try:
+            cur = self.yt.videos().list(part="status", id=vid).execute()["items"]
+            if not cur:
+                log.warning("unschedule: %s not found", vid)
+                return
+            st = cur[0]["status"]
+            if st.get("privacyStatus") == "public":
+                log.warning("unschedule: %s is already public, left as is", vid)
+                return
+            body = {"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                                          "embeddable": True, "publicStatsViewable": True, "license": "youtube"}}
+            self.yt.videos().update(part="status", body=body).execute()
+            log.info("Unscheduled %s (kept private)", vid)
+        except HttpError as e:
+            log.warning("unschedule %s failed: %s", vid, e)
+
     def set_thumbnail(self, vid: str, path: str) -> str:
         for attempt in range(3):
             try:

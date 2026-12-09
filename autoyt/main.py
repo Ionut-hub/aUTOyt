@@ -184,17 +184,37 @@ def main():
         past = yt.my_recent_titles()
         pkg = write_package(top, trend, past, slot)
     json.dump(pkg, open(os.path.join(work, "package.json"), "w"), indent=2)
+    if pkg.get("publish_at") and not args.now:
+        when = dt.datetime.fromisoformat(pkg["publish_at"])
+        if when < dt.datetime.now(tz) + dt.timedelta(minutes=25):
+            when = None  # slot already passed while rendering: publish right away
+        log.info("Publish time from package: %s", when or "now")
 
-    long_mp4, segments = make_long(pkg, work, Footage(os.path.join(work, "cache_land"), "landscape"))
-    short_mp4 = make_short(pkg, work, Footage(os.path.join(work, "cache_port"), "portrait"))
-
-    variants = make_thumbnails(pkg, segments, work)
+    if pkg.get("engine") == "kit":
+        # cloud video kit: Kokoro voice, illustrated scenes, subtitles (see autoyt/kit/)
+        from .kit import build as kit
+        variants = kit.make_thumbnails(pkg, work)
+        short_mp4 = kit.make_short(pkg, work)
+        long_mp4, _ = kit.make_long(pkg, work)
+    else:
+        long_mp4, segments = make_long(pkg, work, Footage(os.path.join(work, "cache_land"), "landscape"))
+        short_mp4 = make_short(pkg, work, Footage(os.path.join(work, "cache_port"), "portrait"))
+        variants = make_thumbnails(pkg, segments, work)
     thumb = variants[0] if variants else None
 
     if args.no_upload:
         log.info("Rendered: %s, %s (no upload)", long_mp4, short_mp4)
         return
 
+    unsched = list(pkg.get("unschedule") or [])
+    if pkg.get("replace_slot_video") and os.path.exists("data/last_upload.json"):
+        # replace the video already scheduled for the same slot (it stays private, nothing is deleted)
+        last = json.load(open("data/last_upload.json"))
+        if last.get("publish_at") == pkg.get("publish_at"):
+            unsched += [last["long"].rsplit("/", 1)[-1], last["short"].rsplit("/", 1)[-1]]
+            pkg["replaced"] = {"title": last.get("title"), "long": last.get("long"), "short": last.get("short")}
+    for vid in unsched:
+        yt.unschedule(vid)
     long_id = yt.upload(long_mp4, pkg["title"], pkg["description"], pkg["tags"], when, thumb)
     link = f"https://youtu.be/{long_id}"
     s = pkg["short"]
@@ -212,6 +232,7 @@ def main():
                    "thumbnail_uploaded": getattr(yt, "thumbnail_status", "no thumbnail"),
                    "thumbnail_variants_for_ab_test": [repo + p for p in saved],
                    "publish_at": when.isoformat() if when else "now",
+                   "replaced_and_kept_private": pkg.get("replaced"),
                    "uploaded_at": dt.datetime.now(tz).isoformat()}, f, indent=1)
     with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a") as f:
         f.write(f"### {pkg['title']}\n- Long: {link}\n- Short: https://youtube.com/shorts/{short_id}\n"
