@@ -193,9 +193,13 @@ def main():
     if pkg.get("engine") == "kit":
         # cloud video kit: Kokoro voice, illustrated scenes, subtitles (see autoyt/kit/)
         from .kit import build as kit
-        variants = kit.make_thumbnails(pkg, work)
-        short_mp4 = kit.make_short(pkg, work)
-        long_mp4, _ = kit.make_long(pkg, work)
+        if pkg.get("review"):
+            # technical check + automatic repair (black/frozen/silent/blurry/blank parts are re-rendered)
+            long_mp4, short_mp4, variants, qa_report = kit.make_checked(pkg, work)
+        else:
+            variants = kit.make_thumbnails(pkg, work)
+            short_mp4 = kit.make_short(pkg, work)
+            long_mp4, _ = kit.make_long(pkg, work)
     else:
         long_mp4, segments = make_long(pkg, work, Footage(os.path.join(work, "cache_land"), "landscape"))
         short_mp4 = make_short(pkg, work, Footage(os.path.join(work, "cache_port"), "portrait"))
@@ -215,23 +219,27 @@ def main():
             pkg["replaced"] = {"title": last.get("title"), "long": last.get("long"), "short": last.get("short")}
     for vid in unsched:
         yt.unschedule(vid)
-    long_id = yt.upload(long_mp4, pkg["title"], pkg["description"], pkg["tags"], when, thumb)
+    review = bool(pkg.get("review"))  # upload private; a Claude session watches it, then publish.py makes it public
+    long_id = yt.upload(long_mp4, pkg["title"], pkg["description"], pkg["tags"], when, thumb, private=review)
     link = f"https://youtu.be/{long_id}"
     s = pkg["short"]
     short_desc = f"Watch the full documentary: {link}\n\n{s['description']}"
     short_title = s["title"] if "#shorts" in s["title"].lower() else (s["title"][:90] + " #shorts")
     short_when = when + dt.timedelta(minutes=5) if when else None
-    short_id = yt.upload(short_mp4, short_title, short_desc, pkg["tags"], short_when)
+    short_id = yt.upload(short_mp4, short_title, short_desc, pkg["tags"], short_when, private=review)
     log.info("Done. Long: %s  Short: https://youtu.be/%s", link, short_id)
 
     saved = save_thumbnails(variants, long_id)
+    if review:
+        from .kit import review as rv
+        rv.save_review(pkg, work, long_mp4, short_mp4, long_id, short_id, saved, args.package)
     repo = "https://github.com/Ionut-hub/aUTOyt/blob/main/"
     os.makedirs("data", exist_ok=True)
     with open("data/last_upload.json", "w") as f:
         json.dump({"title": pkg["title"], "long": link, "short": f"https://youtube.com/shorts/{short_id}",
                    "thumbnail_uploaded": getattr(yt, "thumbnail_status", "no thumbnail"),
                    "thumbnail_variants_for_ab_test": [repo + p for p in saved],
-                   "publish_at": when.isoformat() if when else "now",
+                   "publish_at": "after review" if review else (when.isoformat() if when else "now"),
                    "replaced_and_kept_private": pkg.get("replaced"),
                    "uploaded_at": dt.datetime.now(tz).isoformat()}, f, indent=1)
     with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a") as f:
