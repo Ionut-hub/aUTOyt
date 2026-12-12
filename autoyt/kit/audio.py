@@ -107,7 +107,7 @@ def ambience(shots, total, out_wav, seed=1):
             f = os.path.join(os.path.dirname(out_wav), f"sfx_{kind}.wav")
             (sound.whoosh(f, 0.9, seed=7) if kind == "whoosh" else sound.impact(f))
             x, _ = sf.read(f)
-            cache[kind] = (x.mean(1) if x.ndim > 1 else x) * (0.55 if kind == "whoosh" else 0.9)
+            cache[kind] = (x.mean(1) if x.ndim > 1 else x) * (0.4 if kind == "whoosh" else 0.9)
         x = cache[kind]
         i = max(0, int((s["start"] - (0.45 if kind == "whoosh" else 0.0)) * SR))
         m = min(len(x), n - i)

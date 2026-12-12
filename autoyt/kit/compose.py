@@ -162,6 +162,10 @@ def _render_chunk(args):
                           "-threads", "2", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     k = 0
     # long video: soft dark gradient behind the captions so they stay readable on bright pictures
+    # soft vignette on every frame (the cinematic look of documentary channels)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    rr = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2)
+    vign = (1 - 0.28 * np.clip((rr - 0.55) / 0.85, 0, 1) ** 1.6)[:, :, None].astype(np.float32)
     shade = None
     if ass and not short:
         g = np.ones((H, 1, 1), np.float32)
@@ -186,9 +190,14 @@ def _render_chunk(args):
                 fr = cv2.addWeighted(pf, 1 - ease(dt / xf), fr, ease(dt / xf), 0)
             elif prev.img is not None or prev.cap is not None:
                 prev.close()
+        fr = fr * vign
         if shade is not None:
-            fr = (fr * shade).astype(np.uint8)
+            fr = fr * shade
+        fr = fr.astype(np.uint8)
         fr = np.clip(fr.astype(np.int16) + grain[f % 6], 0, 255).astype(np.uint8)
+        if cur.d.get("flash_in") and 0 <= t - cur.start < 0.18:
+            a = 1 - (t - cur.start) / 0.18
+            fr = cv2.addWeighted(fr, 1 - 0.55 * a, np.full_like(fr, 255), 0.55 * a, 0)
         if ov is not None:
             fr = _overlay(fr, ov, t, ov_t[0], ov_t[1], W, H, short)
         p.stdin.write(fr.tobytes())

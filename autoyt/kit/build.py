@@ -273,8 +273,9 @@ def make_short(pkg, work, with_shots=False):
                       "move": sc.get("move", ["in", "out"][k % 2]),
                       "fx": sc.get("fx") if (sc.get("ai") or sc.get("photo")) else sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
                       "amb": sc.get("amb") if (sc.get("ai") or sc.get("photo")) else sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"]),
-                      "focus": sc.get("focus", [0.5, 0.5]), "seed": 100 + k, "xf": 0.3,
-                      "sfx": "impact" if k == 0 else None, "say": sc.get("say", "")})
+                      "focus": sc.get("focus", [0.5, 0.5]), "seed": 100 + k, "xf": 0.18, "punch": k > 0,
+                      "flash_in": bool(sc.get("flash")),
+                      "sfx": "impact" if k == 0 else "whoosh", "say": sc.get("say", "")})
     _render_scenes(items, os.path.join(sw, "scenes"))
     ashots = shots
     hook = pkg["short"].get("hook_text") or ""
