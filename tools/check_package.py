@@ -13,6 +13,8 @@ except ImportError:  # the anthropic package is not needed just to check a packa
 
 p = json.load(open(sys.argv[1]))
 errs = []
+if p.get("review") is not True:
+    errs.append('"review": true is required: every video is uploaded private, watched, then published')
 if p.get("short_only"):
     # stand-alone Short: needs short, kit.short_scenes, long_link, tags
     for k in ("short", "kit", "long_link", "tags", "music_mood"):

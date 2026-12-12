@@ -279,9 +279,11 @@ and props that fit; never fake a real photo or a real person's face. A worked ex
 package in `packages/done/2026-12-09-evening-kit.json`.
 
 ## Stand-alone Short (a Short for a video already on the channel)
-`{"short_only": true, "slot": "main", "engine": "kit", "publish_now": true, "review": false, "long_link": "https://youtu.be/<id>",
+`{"short_only": true, "slot": "main", "engine": "kit", "review": true, "long_link": "https://youtu.be/<id>",
 "title", "music_mood", "tags", "short": {title, hook_text, description, narration, visual_queries}, "kit": {"short_scenes": [...]}}`
-Save as `packages/queue/<date>-short-<name>.json`; check_package must print OK. Render it locally first and look at it:
+Save as `packages/queue/<date>-short-<name>.json`; check_package must print OK. It is uploaded PRIVATE with
+review/<name>/ (short sheets every 2 s); watch it like any video and push verdict.json. NOTHING is ever published
+without a review. Render it locally first and look at it:
 `python3 -c "import json,sys; sys.path.insert(0,'.'); from autoyt.kit import build; build.make_checked(json.load(open('<file>')), '/tmp/w', kinds=('short',))"`
 (needs `pip install -r requirements.txt`; Chromium/Playwright are preinstalled in Claude sessions).
 
@@ -289,7 +291,9 @@ Save as `packages/queue/<date>-short-<name>.json`; check_package must print OK. 
 `review/<name>/` holds: `long_sheet_*.jpg` (a frame every 15 s, time in yellow), `short_sheet_*.jpg` (every 3 s),
 `info.json` (links, length, `audio_levels_long` loudness per 30 s, thumbnails), `qa_report.json` (automatic
 check: problems found and how many repair attempts), `*_subtitles.txt`, and the thumbnails in `thumbnails/<longId>/`.
-Look at every sheet and thumbnail. Check: pictures match the story and are not empty, broken, black or blurry;
+Look at every sheet and thumbnail, frame by frame. Check (rule from ion: check ALL errors before posting anything):
+captions never cover a face/figure or run off screen; every picture matches the words spoken at that moment; no
+broken/odd drawings (stick-like limbs, floating objects, figures cut by the frame edge); no picture under 1.5 s; pictures match the story and are not empty, broken, black or blurry;
 subtitles readable and matching the narration; LIKE/SUBSCRIBE card at the end; audio levels steady (no long drop
 below -40 dB, peaks under 1.0); Short is vertical and under 60 s; thumbnail text readable.
 - All good -> `{"decision": "publish", "notes": "<one line>"}`.

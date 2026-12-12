@@ -200,8 +200,12 @@ def main():
         s = pkg["short"]
         short_desc = f"Watch the full documentary: {pkg['long_link']}\n\n{s['description']}"
         short_title = s["title"] if "#shorts" in s["title"].lower() else (s["title"][:90] + " #shorts")
-        short_id = yt.upload(short_mp4, short_title, short_desc, pkg.get("tags", []), when,
-                             private=bool(pkg.get("review")))
+        review = pkg.get("review", True)  # always private first: a Claude session watches it, then it goes public
+        short_id = yt.upload(short_mp4, short_title, short_desc, pkg.get("tags", []), None if review else when,
+                             private=review)
+        if review:
+            from .kit import review as rv
+            rv.save_review(pkg, work, None, short_mp4, None, short_id, [], args.package)
         os.makedirs("data", exist_ok=True)
         json.dump({"title": short_title, "short": f"https://youtube.com/shorts/{short_id}", "long": pkg["long_link"],
                    "qa": qa_report, "publish_at": when.isoformat() if when else "now",

@@ -70,9 +70,9 @@ def save_review(pkg, work, long_mp4, short_mp4, long_id, short_id, thumbs, packa
     name = os.path.splitext(os.path.basename(package_path or "package.json"))[0]
     d = os.path.join("review", name)
     os.makedirs(d, exist_ok=True)
-    lf, ldur = _frames(long_mp4, 15.0)
-    sf, sdur = _frames(short_mp4, 3.0)
-    long_sheets = _sheets(lf, (480, 270), 4, 4, os.path.join(d, "long_sheet"))
+    lf, ldur = _frames(long_mp4, 15.0) if long_mp4 else ([], 0.0)
+    sf, sdur = _frames(short_mp4, 2.0)
+    long_sheets = _sheets(lf, (480, 270), 4, 4, os.path.join(d, "long_sheet")) if lf else []
     short_sheets = _sheets(sf, (270, 480), 6, 2, os.path.join(d, "short_sheet"))
     for f in ("long.ass", "short/short.ass"):
         src = os.path.join(work, f)
@@ -84,11 +84,12 @@ def save_review(pkg, work, long_mp4, short_mp4, long_id, short_id, thumbs, packa
         shutil.copy(qa, os.path.join(d, "qa_report.json"))
     info = {
         "title": pkg["title"], "short_title": pkg["short"]["title"],
-        "long": f"https://youtu.be/{long_id}", "short": f"https://youtube.com/shorts/{short_id}",
+        "long": f"https://youtu.be/{long_id}" if long_id else pkg.get("long_link"),
+        "short": f"https://youtube.com/shorts/{short_id}", "short_only": not long_id,
         "long_id": long_id, "short_id": short_id,
         "long_minutes": round(ldur / 60, 2), "short_seconds": round(sdur, 1),
         "thumbnails": thumbs, "long_sheets": long_sheets, "short_sheets": short_sheets,
-        "audio_levels_long": _audio_levels(long_mp4), "audio_levels_short": _audio_levels(short_mp4, 10.0),
+        "audio_levels_long": _audio_levels(long_mp4) if long_mp4 else [], "audio_levels_short": _audio_levels(short_mp4, 10.0),
         "package": package_path, "status": "waiting_for_review",
         "uploaded_at": dt.datetime.now(dt.timezone.utc).isoformat(),
     }

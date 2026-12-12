@@ -32,7 +32,7 @@ def main():
             info["status"] = "held"
         elif verdict and verdict.get("decision") == "publish" or (not verdict and age_h >= FALLBACK_HOURS):
             yt = yt or YouTube()
-            res = [yt.make_public(info["long_id"]), yt.make_public(info["short_id"])]
+            res = [yt.make_public(v) for v in (info.get("long_id"), info["short_id"]) if v]
             info["status"] = "published" if verdict else "published_without_review"
             info["published_at"] = now.isoformat()
             info["publish_result"] = res
