@@ -1,0 +1,212 @@
+{
+ "title": "The Night Enemies Stopped the War: The Christmas Truce of 1914",
+ "short_title": "The Night Enemies Sang Together #shorts",
+ "long": "https://youtu.be/cge3BGyyFz0",
+ "short": "https://youtube.com/shorts/6E3-JeOO2ow",
+ "long_id": "cge3BGyyFz0",
+ "short_id": "6E3-JeOO2ow",
+ "long_minutes": 15.28,
+ "short_seconds": 41.0,
+ "thumbnails": [
+  "thumbnails/cge3BGyyFz0/thumb_A.jpg",
+  "thumbnails/cge3BGyyFz0/thumb_B.jpg",
+  "thumbnails/cge3BGyyFz0/thumb_C.jpg"
+ ],
+ "long_sheets": [
+  "review/2026-12-12-main/long_sheet_01.jpg",
+  "review/2026-12-12-main/long_sheet_02.jpg",
+  "review/2026-12-12-main/long_sheet_03.jpg",
+  "review/2026-12-12-main/long_sheet_04.jpg"
+ ],
+ "short_sheets": [
+  "review/2026-12-12-main/short_sheet_01.jpg",
+  "review/2026-12-12-main/short_sheet_02.jpg"
+ ],
+ "audio_levels_long": [
+  {
+   "from": "0:00",
+   "rms_db": -17.4,
+   "peak": 0.843
+  },
+  {
+   "from": "0:30",
+   "rms_db": -17.4,
+   "peak": 0.85
+  },
+  {
+   "from": "1:00",
+   "rms_db": -17.6,
+   "peak": 0.843
+  },
+  {
+   "from": "1:30",
+   "rms_db": -17.4,
+   "peak": 0.835
+  },
+  {
+   "from": "2:00",
+   "rms_db": -17.4,
+   "peak": 0.841
+  },
+  {
+   "from": "2:30",
+   "rms_db": -17.8,
+   "peak": 0.848
+  },
+  {
+   "from": "3:00",
+   "rms_db": -17.3,
+   "peak": 0.856
+  },
+  {
+   "from": "3:30",
+   "rms_db": -17.7,
+   "peak": 0.84
+  },
+  {
+   "from": "4:00",
+   "rms_db": -17.3,
+   "peak": 0.842
+  },
+  {
+   "from": "4:30",
+   "rms_db": -17.6,
+   "peak": 0.845
+  },
+  {
+   "from": "5:00",
+   "rms_db": -17.5,
+   "peak": 0.842
+  },
+  {
+   "from": "5:30",
+   "rms_db": -17.5,
+   "peak": 0.834
+  },
+  {
+   "from": "6:00",
+   "rms_db": -18.0,
+   "peak": 0.849
+  },
+  {
+   "from": "6:30",
+   "rms_db": -17.5,
+   "peak": 0.839
+  },
+  {
+   "from": "7:00",
+   "rms_db": -17.6,
+   "peak": 0.853
+  },
+  {
+   "from": "7:30",
+   "rms_db": -17.5,
+   "peak": 0.856
+  },
+  {
+   "from": "8:00",
+   "rms_db": -17.4,
+   "peak": 0.846
+  },
+  {
+   "from": "8:30",
+   "rms_db": -17.4,
+   "peak": 0.855
+  },
+  {
+   "from": "9:00",
+   "rms_db": -17.6,
+   "peak": 0.843
+  },
+  {
+   "from": "9:30",
+   "rms_db": -17.5,
+   "peak": 0.844
+  },
+  {
+   "from": "10:00",
+   "rms_db": -17.7,
+   "peak": 0.871
+  },
+  {
+   "from": "10:30",
+   "rms_db": -17.5,
+   "peak": 0.848
+  },
+  {
+   "from": "11:00",
+   "rms_db": -17.8,
+   "peak": 0.853
+  },
+  {
+   "from": "11:30",
+   "rms_db": -17.4,
+   "peak": 0.853
+  },
+  {
+   "from": "12:00",
+   "rms_db": -17.3,
+   "peak": 0.84
+  },
+  {
+   "from": "12:30",
+   "rms_db": -17.8,
+   "peak": 0.844
+  },
+  {
+   "from": "13:00",
+   "rms_db": -17.3,
+   "peak": 0.84
+  },
+  {
+   "from": "13:30",
+   "rms_db": -17.8,
+   "peak": 0.851
+  },
+  {
+   "from": "14:00",
+   "rms_db": -17.8,
+   "peak": 0.866
+  },
+  {
+   "from": "14:30",
+   "rms_db": -17.5,
+   "peak": 0.828
+  },
+  {
+   "from": "15:00",
+   "rms_db": -18.6,
+   "peak": 0.841
+  }
+ ],
+ "audio_levels_short": [
+  {
+   "from": "0:00",
+   "rms_db": -17.0,
+   "peak": 0.834
+  },
+  {
+   "from": "0:10",
+   "rms_db": -17.4,
+   "peak": 0.814
+  },
+  {
+   "from": "0:20",
+   "rms_db": -17.3,
+   "peak": 0.824
+  },
+  {
+   "from": "0:30",
+   "rms_db": -17.5,
+   "peak": 0.847
+  },
+  {
+   "from": "0:40",
+   "rms_db": -29.3,
+   "peak": 0.136
+  }
+ ],
+ "package": "packages/queue/2026-12-12-main.json",
+ "status": "waiting_for_review",
+ "uploaded_at": "2026-12-12T09:44:48.019302+00:00"
+}
