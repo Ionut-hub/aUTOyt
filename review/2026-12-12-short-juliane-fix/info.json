@@ -1,0 +1,48 @@
+{
+ "title": "11 Days Alone in the Amazon at 17 #shorts",
+ "short_title": "11 Days Alone in the Amazon at 17 #shorts",
+ "long": "https://youtu.be/u4E5xGllEpc",
+ "short": "https://youtube.com/shorts/3YmugAs4ncQ",
+ "short_only": true,
+ "long_id": null,
+ "short_id": "3YmugAs4ncQ",
+ "long_minutes": 0.0,
+ "short_seconds": 42.8,
+ "thumbnails": [],
+ "long_sheets": [],
+ "short_sheets": [
+  "review/2026-12-12-short-juliane-fix/short_sheet_01.jpg",
+  "review/2026-12-12-short-juliane-fix/short_sheet_02.jpg"
+ ],
+ "audio_levels_long": [],
+ "audio_levels_short": [
+  {
+   "from": "0:00",
+   "rms_db": -17.6,
+   "peak": 0.812
+  },
+  {
+   "from": "0:10",
+   "rms_db": -17.5,
+   "peak": 0.847
+  },
+  {
+   "from": "0:20",
+   "rms_db": -17.5,
+   "peak": 0.855
+  },
+  {
+   "from": "0:30",
+   "rms_db": -17.6,
+   "peak": 0.861
+  },
+  {
+   "from": "0:40",
+   "rms_db": -21.8,
+   "peak": 0.653
+  }
+ ],
+ "package": "packages/queue/2026-12-12-short-juliane-fix.json",
+ "status": "waiting_for_review",
+ "uploaded_at": "2026-12-12T10:12:23.982013+00:00"
+}
