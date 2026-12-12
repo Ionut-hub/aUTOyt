@@ -78,6 +78,7 @@ jobs:
             fi
             git mv "$f" packages/done/
             git commit -qm "done: $(basename $f)"
+            git pull --rebase -q && git push -q || true   # review files reach the Claude session right away
             echo "::endgroup::"
           done
       - name: Save AI pictures (also when the render failed)
