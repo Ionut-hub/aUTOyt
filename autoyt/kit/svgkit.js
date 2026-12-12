@@ -408,7 +408,7 @@ function soldier(x, y, h, pose, color) {
                  sit: `<path d="M-14 -32 L18 -30 L18 -22 L-14 -24 Z"/><path d="M12 -30 L18 0 L12 0 L8 -26 Z"/>` };
   const arms = { stand: `<path d="M-10 -78 L-16 -46 L-12 -45 L-6 -74 Z"/><path d="M8 -78 L18 -50 L14 -48 L4 -74 Z"/><rect x="16" y="-118" width="2.6" height="88" transform="rotate(8 17 -74)"/>`,
                  walk: `<path d="M-10 -78 L-18 -50 L-14 -48 L-6 -74 Z"/><path d="M8 -78 L18 -52 L14 -50 L4 -74 Z"/><rect x="-24" y="-96" width="2.6" height="70" transform="rotate(-25 -22 -62)"/>`,
-                 wave: `<path d="M-10 -78 L-24 -108 L-20 -110 L-6 -76 Z"/><path d="M8 -78 L14 -48 L10 -47 L4 -74 Z"/><circle cx="-24" cy="-111" r="3.5"/>`,
+                 wave: `<path d="M-10 -78 L-24 -108 L-20 -110 L-6 -76 Z"/><path d="M8 -78 L14 -48 L10 -47 L4 -74 Z"/><path d="M-27 -108 L-28 -118 L-25.5 -118 L-25 -111 L-24 -120 L-21.5 -120 L-22 -110 L-20 -117 L-17.6 -116 L-19 -106 L-16 -110 L-14.5 -108.5 L-19 -101 Z"/>`,
                  sit: `<path d="M-8 -78 L10 -56 L8 -52 L-10 -72 Z"/>` };
   if (pose === 'sit') return `<g transform="translate(${x} ${y}) scale(${s})" fill="${color}"><path d="M-9 -65 Q0 -80 9 -65 Z"/><ellipse cx="0" cy="-65" rx="15" ry="2.6"/><circle cx="0" cy="-58" r="7"/><path d="M-10 -50 L8 -50 Q14 -30 12 -18 L-12 -18 Q-14 -30 -10 -50 Z"/><path d="M-10 -20 L22 -22 L22 -14 L-10 -10 Z"/><path d="M14 -22 L24 0 L18 0 L10 -18 Z"/><path d="M2 -46 L16 -28 L12 -26 L-2 -42 Z"/><rect x="-22" y="-80" width="2.6" height="80" transform="rotate(-12 -21 -40)"/></g>`;
   let g = `<g transform="translate(${x} ${y}) scale(${s})" fill="${color}">${body}${(legs[pose] || legs.stand)}${(arms[pose] || arms.stand)}</g>`;

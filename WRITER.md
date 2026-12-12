@@ -269,7 +269,7 @@ A scene is either a landscape or a special:
   birds/vultures/bats {n}, hut {light}, boat, caiman, hospital, building, tower, bolt, fire, heli, searchlight,
   soldier {pose: stand|walk|wave|sit}, soldiers {n}, tree {light: Christmas tree with lights}, lantern, crosses {n},
   tent {light}, bear (polar bear), ship {kind: sail|steam}, ball.
-- Vertical Shorts: captions sit at 70% of the height and the hook at the top, so keep subjects' feet around y 0.6-0.66
+- Vertical Shorts: captions sit at 76% of the height and the hook at the top, so keep subjects' feet around y 0.6-0.66
   and "horizon" about 0.56.
 - optional on any scene: "move": in|out|left|right|up|down, "fx": [rain, flash, dust, fireflies, snow],
   "amb": [rain, thunder, jungle, wind] (sound), "seed": number (another variation of the same scene).

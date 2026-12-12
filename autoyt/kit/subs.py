@@ -74,7 +74,7 @@ def make_ass(timeline, out, W, H, short=False, hook=None, hook_dur=2.8):
             words = p.upper().split()
             wl = [len(w) + 1 for w in words]
             tw = t
-            pos = f"\\pos({W // 2},{int(H * 0.70)})"
+            pos = f"\\pos({W // 2},{int(H * 0.765)})"  # below the subjects (feet at ~0.62-0.66), above the YouTube UI
             for k, w in enumerate(words):
                 wd = d * wl[k] / sum(wl)
                 txt = " ".join((f"{{\\c&H0000D7FF&}}{_esc(x)}{{\\c&H00FFFFFF&}}" if j == k else _esc(x))
