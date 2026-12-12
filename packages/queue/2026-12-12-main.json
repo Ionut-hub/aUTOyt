@@ -1,0 +1,3854 @@
+{
+ "slot": "main",
+ "engine": "kit",
+ "review": true,
+ "topic": "The Christmas Truce of 1914",
+ "why_this_topic": "Seasonal trend (Christmas history peaks in December). Channel stats: our kit-made survival Short 'She Fell 3 km From the Sky' has 1,250 views, 67% average view, 3 of our 4 subscribers; emotional true stories about ordinary people in extreme situations work best.",
+ "title": "The Night Enemies Stopped the War: The Christmas Truce of 1914",
+ "description": "On Christmas Eve 1914, along the frozen trenches of Belgium, German soldiers lifted little Christmas trees glowing with candles onto their parapets, and began to sing. By morning, enemies were shaking hands in no man's land.\n\nThis is the true story of the Christmas Truce: the carols across the wire, the gifts and the graves, the football, and how the generals made sure it would never happen again.\n\nIf you love true stories from history, subscribe for a new documentary every two days.\n\n#christmastruce #ww1 #history #documentary #truestory",
+ "tags": [
+  "christmas truce",
+  "christmas truce 1914",
+  "world war 1",
+  "ww1 documentary",
+  "first world war",
+  "western front",
+  "trench warfare",
+  "silent night 1914",
+  "christmas history",
+  "football in no man's land",
+  "ypres",
+  "ploegsteert",
+  "history documentary",
+  "true story",
+  "christmas documentary",
+  "1914",
+  "ww1 history",
+  "no man's land",
+  "christmas story",
+  "bruce bairnsfather"
+ ],
+ "music_mood": "melancholic",
+ "thumbnail_query": "Christmas truce 1914",
+ "thumbnail_texts": [
+  "SILENT NIGHT, 1914",
+  "ENEMIES SANG",
+  "THE WAR STOPPED"
+ ],
+ "sections": [
+  {
+   "narration": "Imagine a frozen field at midnight, and men who were killing each other that morning are now singing. It is Christmas Eve, 1914. Along a line of muddy trenches in Belgium, the guns have gone quiet. And then, on the German side, small lights begin to appear. One by one. Candles. Dozens of them, flickering on little Christmas trees, lifted up onto the edge of the trenches. The British soldiers on the other side stare into the dark. Is it a trick? A trap? Then a voice drifts across no man's land, deep and slow. It is singing a song they all know, in a language they do not. Silent night. Holy night. What happened over the next few hours would be described in hundreds of letters home, argued about by generals, and nearly erased from official history. Enemies climbed out of their trenches, walked into the open, and shook hands. They traded gifts. They buried their dead together. In some places, they even played football. Tonight, we follow the Christmas Truce of 1914 from the first candle to the last shot. And by the end, you will understand why it could never be allowed to happen again.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": [
+    {
+     "type": "date",
+     "title": "Christmas Eve on the Western Front",
+     "value": "24 December 1914",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "To understand how strange that night was, we have to go back to the summer. In August 1914, Europe went to war with something close to excitement. Crowds cheered in the streets of London, Paris and Berlin. Young men rushed to sign up before it was all over, because almost everyone agreed on one thing. The war would be short. It would be over by Christmas. It was not. Within weeks, the new machine guns and heavy artillery had turned the open battlefield into a slaughterhouse. Armies that tried to charge were cut down in minutes. So the soldiers did the only thing that kept them alive. They dug. By the end of the autumn, a line of trenches ran from the coast of the North Sea all the way to the border of Switzerland, more than four hundred miles long. On one side, the British, French and Belgians. On the other, the Germans. Between them lay a strip of churned earth, barbed wire and shell holes, sometimes only a few dozen yards wide. The soldiers had a name for it. No man's land. Anyone who stepped into it in daylight was very likely to die.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": [
+    {
+     "type": "map",
+     "title": "From the North Sea to Switzerland",
+     "value": "",
+     "suffix": "",
+     "place": "The Western Front",
+     "lat": 50.0,
+     "lon": 3.5,
+     "zoom_span": 12,
+     "events": []
+    },
+    {
+     "type": "stat",
+     "title": "Of trenches, coast to Swiss border",
+     "value": "400",
+     "suffix": "miles",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "Life in the trenches that first winter was miserable beyond anything the recruits had imagined. It rained, and rained again. The trenches filled with water and freezing mud that came up to the knees. Men stood in it for days. Their feet swelled and turned numb, a condition the doctors would soon call trench foot. Rats grew fat in the dark. Lice crawled through every uniform. And always, there were the snipers. A man who lifted his head for a second to look over the top might never lift it again. But here is something that surprised many of them. The enemy was close. So close that they could hear each other talking, coughing, even laughing at night. They could smell each other's cooking. Some of the Germans had worked in England before the war, as waiters, barbers and clerks, and spoke good English. Little by little, in a few quiet places, an unspoken rhythm began. Breakfast time was left alone. Men collecting water were not shot at. Nobody planned it. Nobody ordered it. It simply grew, the way small kindnesses do when people are suffering in the same mud.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": [
+    {
+     "type": "map",
+     "title": "Flanders, the first winter of the war",
+     "value": "",
+     "suffix": "",
+     "place": "Ypres, Belgium",
+     "lat": 50.85,
+     "lon": 2.885,
+     "zoom_span": 2,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "In early December, a voice from far away tried to stop the fighting altogether. Pope Benedict the Fifteenth, newly elected, made a public appeal to the warring nations. He asked for a pause, just for Christmas. He begged that the guns might fall silent, at least on the night the angels sang. The governments refused. The war was too important, the stakes too high, and no one wanted to be the first to blink. So the official answer was no. The fighting would go on. But at home, people were thinking about the men at the front. In Britain, a fund in the name of the young Princess Mary sent a small brass box to the troops, filled with tobacco or sweets, a Christmas card and a picture of the princess. In Germany, families and the army sent parcels by the hundred thousand. And among the gifts sent to the German front, there was something unusual. Small Christmas trees. Thousands of them, packed onto trains and carried right up to the trenches. Nobody in command imagined what those little trees were about to do. Because on both sides of no man's land, the same thought was spreading quietly through the trenches. It was Christmas. They were cold, they were tired, and they were a very long way from home. And the men on the other side, whose faces they had never seen, were feeling exactly the same thing.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": [
+    {
+     "type": "date",
+     "title": "The Pope asks for a Christmas truce",
+     "value": "7 December 1914",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "Christmas Eve arrived cold and clear. After weeks of rain, there was a hard frost. The mud froze solid, and in some places a thin layer of white covered the ground. For once, the night sky was full of stars. In the German trenches near the Belgian town of Ypres, the men unpacked their trees. They fixed small candles to the branches and lit them. And then, somewhere along the line, someone made a decision that should have got him killed. He lifted a glowing tree up onto the top of the trench, where every British rifle could see it. Then another appeared. And another. Soon, the British soldiers were looking at a line of tiny lights stretching away into the darkness, like a village street on Christmas night. Many of them were sure it was a trick. Officers passed the word along. Keep your heads down. Hold your fire. Watch for an attack. But no attack came. Instead, there was singing. First one German voice, then many, rising and falling across the frozen field.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": []
+  },
+  {
+   "narration": "The British did not know quite what to do. So they did something very British. They clapped. Then, after a while, they began to sing back. Carols drifted from one side to the other. The Germans sang, the British answered, and the two enemies took turns through the night like two choirs in the same church. In some places, the singing turned into shouting. Not insults, but greetings. Merry Christmas, Englishmen. Merry Christmas, Fritz. Then came the most dangerous moment of all. Somebody had to go first. A German soldier, or sometimes a British one, climbed out of the trench and walked slowly into no man's land, his hands raised, sometimes holding a lantern or a little tree. Every man watching knew what usually happened to anyone standing up in the open. But this time, no shot was fired. Another man followed him. Then a few more. And in the middle of that frozen strip of land, between the barbed wire and the shell holes, soldiers who had been trying to kill each other that same morning stood face to face, and shook hands. They did not have much language in common. A few words of English, a few words of German, a lot of pointing and smiling. It did not seem to matter. They talked about the weather, about the mud, about when the war might end. Some of them agreed, half joking, that it would be better if the generals came and fought it themselves. Then they went back to their own lines, still alive, still a little stunned, waiting to see what the morning would bring.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": []
+  },
+  {
+   "narration": "On Christmas morning, it spread. Up and down the line, in place after place, men came out of the trenches in their hundreds. Historians still argue about the exact number, but it is often estimated that around one hundred thousand soldiers took part in the truce in some way. It was not everywhere. In some sectors, the fighting never stopped, and men were killed on Christmas Day. But where it happened, it was astonishing. One of the places where it happened was near a wood the British called Plugstreet, in Belgium. A young officer named Bruce Bairnsfather, who would later become a famous cartoonist, walked out to meet the enemy. He described the Germans as ordinary men, tired and homesick, just like his own. They swapped what little they had. British cigarettes and tins of jam went one way. German sausages, cigars and beer came the other. Men traded buttons from their uniforms and badges from their caps as souvenirs. They showed each other photographs of their wives and children. One German soldier, a barber before the war, set up a chair in no man's land and cut hair for anyone who wanted it, British or German.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": [
+    {
+     "type": "stat",
+     "title": "Took part, by most estimates",
+     "value": "100000",
+     "suffix": "soldiers",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    },
+    {
+     "type": "map",
+     "title": "Plugstreet, to the British",
+     "value": "",
+     "suffix": "",
+     "place": "Ploegsteert Wood",
+     "lat": 50.73,
+     "lon": 2.88,
+     "zoom_span": 1.2,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "But the truce was not only about gifts and laughter. There was a sadder, more urgent job to do. For weeks, the bodies of men killed in failed attacks had been lying in no man's land, where no one could reach them without being shot. Now, at last, they could be brought in. Soldiers from both sides worked together, digging graves in the frozen ground. In at least one place, a Scottish chaplain and German soldiers held a joint service for the dead. A psalm was read aloud, first in English, then in German. Men who would go back to fighting each other stood side by side with their heads bowed over the same graves. Think about that for a moment. These were not friends. They had every reason to hate each other. Some of them had lost brothers and comrades to the men standing beside them. And yet, for one morning, grief was something they shared. Many soldiers later wrote that this was the moment that affected them most. Not the singing. Not the gifts. The graves.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": []
+  },
+  {
+   "narration": "And then there is the story everyone remembers. The football. For more than a century, people have argued about whether British and German soldiers really played football in no man's land. Some letters describe a ball appearing from somewhere, and dozens of men kicking it around on the frozen ground, using caps and helmets as goalposts. A German officer named Kurt Zehmisch wrote in his diary that a couple of English soldiers brought a ball out of their trench, and a lively game began. Other accounts mention a match that the Germans won by three goals to two, although historians treat that story with caution. What seems clear is this. There was probably no big organised match with referees and teams. But in more than one place, young men who loved the game found a ball, and for a little while they were not soldiers at all. They were just boys, running, shouting and laughing in a field. Whether it was one game or many, the image has never let go of us. Two armies, and a ball rolling between them.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": []
+  },
+  {
+   "narration": "Back in the headquarters, far behind the lines, the generals were furious. To them, the truce was dangerous. Soldiers who shared cigarettes with the enemy might find it harder to shoot him the next day. Orders went out. Fraternising with the enemy was forbidden. Officers who allowed it could face serious punishment. Little by little, the truce began to end. In many places, it lasted only through Christmas Day. In others, it stretched on to Boxing Day, or even to the New Year, while the men quietly ignored their orders for as long as they dared. One of the most moving endings was recorded by a British captain named Charles Stockwell. On the morning after Christmas, he climbed onto the parapet and fired three shots into the air. Then he raised a flag with the words Merry Christmas written on it. On the other side, a German captain appeared, holding up a sheet that read, Thank you. The two officers looked at each other across no man's land. They bowed. They saluted. And they climbed back down into their trenches. A moment later, a German soldier fired two shots into the air. The war was on again.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": [
+    {
+     "type": "date",
+     "title": "Boxing Day: the guns return",
+     "value": "26 December 1914",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "It would never be the same again. The war that was supposed to be over by Christmas went on for almost four more years. It spread across the world and swallowed a generation. By the time the guns finally fell silent on the eleventh of November, 1918, around nine million soldiers had been killed. Many of the men who had shaken hands in no man's land on that Christmas morning did not live to see the end. And the commanders made sure there would be no second Christmas Truce. In December 1915, orders came down to keep up the shelling over the holiday, so that nothing like it could happen again. A few small groups still tried, and they were punished. As the war went on, with poison gas and ever bigger battles, the bitterness grew too deep. The spirit of that first Christmas did not return. But it did not disappear either. Within weeks of the truce, letters from the soldiers had reached home and been printed in the newspapers. People read them in disbelief. Their sons and husbands had met the enemy, and found that he was human.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": [
+    {
+     "type": "timeline",
+     "title": "The war after the truce",
+     "value": "",
+     "suffix": "",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": [
+      {
+       "year": "1914",
+       "label": "Christmas Truce"
+      },
+      {
+       "year": "1915",
+       "label": "Truces forbidden"
+      },
+      {
+       "year": "1916",
+       "label": "Verdun and the Somme"
+      },
+      {
+       "year": "1918",
+       "label": "Armistice"
+      }
+     ]
+    },
+    {
+     "type": "stat",
+     "title": "Soldiers killed in the war",
+     "value": "9",
+     "suffix": "million",
+     "place": "",
+     "lat": 0,
+     "lon": 0,
+     "zoom_span": 0,
+     "events": []
+    }
+   ]
+  },
+  {
+   "narration": "Why does this story still move us, more than a hundred years later? Perhaps because it shows something we rarely get to see. The war did not stop because a government decided it should. It stopped, for a night and a day, because ordinary men decided it should. Not because they had stopped believing in their countries, but because, standing in the frozen mud under the same stars, they recognised each other. Tired. Cold. Far from home. Missing the same things. Today, near that wood in Belgium, there is a small memorial on the spot where the truce took place. Visitors still leave things there. A wooden cross. A poppy. And, very often, a football. The Christmas Truce did not end the war. It did not save the millions who would die after it. But for a few hours, on one frozen night, it proved that even in the darkest place on earth, people could choose to put down their weapons and sing. And maybe that is the most hopeful thing about it. It did not need a miracle. It only needed someone brave enough to go first.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": []
+  },
+  {
+   "narration": "If this story touched you, please give the video a like, and subscribe to the channel for more true stories from history that deserve to be remembered. And tell us in the comments. If you had been there that night, would you have climbed out of the trench? Thank you for watching, and merry Christmas.",
+   "visual_queries": [
+    "Christmas truce 1914",
+    "Western Front trenches",
+    "Ypres 1914",
+    "World War I soldiers",
+    "Ploegsteert Wood",
+    "no man's land"
+   ],
+   "graphics": []
+  }
+ ],
+ "short": {
+  "title": "The Night Enemies Sang Together #shorts",
+  "hook_text": "Enemies stopped the war",
+  "description": "Christmas Eve 1914: soldiers in the trenches stopped fighting and sang Silent Night. Full documentary on our channel. #shorts #christmastruce #ww1 #history #truestory",
+  "narration": "On Christmas Eve, 1914, enemy soldiers stopped killing each other, and started to sing. Along the trenches in Belgium, German soldiers lifted little Christmas trees, glowing with candles, onto the top of the trench. The British were sure it was a trap. Then they heard it. Silent night, sung in German, drifting across no man's land. So the British sang back. By morning, men who had been shooting at each other walked into the open and shook hands. They traded cigarettes and chocolate. They buried their dead together. Some even played football. Then the generals found out. What happened next is in the full documentary on our channel. Like and subscribe for more true stories.",
+  "visual_queries": [
+   "Christmas truce 1914",
+   "Western Front trenches",
+   "Ypres 1914",
+   "World War I soldiers",
+   "Ploegsteert Wood",
+   "no man's land"
+  ]
+ },
+ "kit": {
+  "scenes": [
+   [
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 1,
+     "moon": false
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 4,
+       "seed": 5
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 5
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 14
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.44,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "wave"
+      },
+      {
+       "t": "soldier",
+       "x": 0.58,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "stand"
+      },
+      {
+       "t": "lantern",
+       "x": 0.51,
+       "y": 0.66,
+       "size": 0.3
+      },
+      {
+       "t": "tree",
+       "x": 0.15,
+       "y": 0.8,
+       "size": 0.18,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 6
+    },
+    {
+     "sky": "storm",
+     "layers": [
+      "hills",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6,
+       "seed": 1
+      },
+      {
+       "t": "fire",
+       "x": 0.2,
+       "y": 0.72,
+       "size": 0.05
+      }
+     ],
+     "fx": [
+      "flash"
+     ],
+     "amb": [
+      "thunder",
+      "wind"
+     ],
+     "move": "left",
+     "seed": 3
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 21,
+     "moon": false
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.44,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "wave"
+      },
+      {
+       "t": "soldier",
+       "x": 0.58,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "stand"
+      },
+      {
+       "t": "lantern",
+       "x": 0.51,
+       "y": 0.66,
+       "size": 0.3
+      },
+      {
+       "t": "tree",
+       "x": 0.15,
+       "y": 0.8,
+       "size": 0.18,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 22
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 5,
+       "seed": 23
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 23
+    }
+   ],
+   [
+    {
+     "sky": "day",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.15,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.25,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.35,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.45000000000000007,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.55,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.65,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.7500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.8500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 7
+    },
+    {
+     "sky": "day",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.25,
+       "size": 0.3,
+       "n": 6
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 24,
+     "snow": false,
+     "fx": [
+      "dust"
+     ]
+    },
+    {
+     "sky": "storm",
+     "layers": [
+      "hills",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6,
+       "seed": 1
+      },
+      {
+       "t": "fire",
+       "x": 0.2,
+       "y": 0.72,
+       "size": 0.05
+      }
+     ],
+     "fx": [
+      "flash"
+     ],
+     "amb": [
+      "thunder",
+      "wind"
+     ],
+     "move": "left",
+     "seed": 25
+    },
+    {
+     "sky": "dusk",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.15,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.25,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.35,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.45000000000000007,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.55,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.65,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.7500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.8500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 26
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6,
+       "seed": 1
+      },
+      {
+       "t": "fire",
+       "x": 0.2,
+       "y": 0.72,
+       "size": 0.05
+      }
+     ],
+     "fx": [
+      "flash"
+     ],
+     "amb": [
+      "thunder",
+      "wind"
+     ],
+     "move": "right",
+     "seed": 27
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "wire",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.7,
+       "y": 0.83,
+       "size": 0.12,
+       "n": 2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 4,
+     "mist": true
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "wire",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.7,
+       "y": 0.83,
+       "size": 0.12,
+       "n": 2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 28,
+     "mist": true
+    }
+   ],
+   [
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.97,
+       "size": 0.38,
+       "pose": "sit"
+      },
+      {
+       "t": "soldier",
+       "x": 0.62,
+       "y": 0.96,
+       "size": 0.4,
+       "pose": "stand"
+      }
+     ],
+     "rain": true,
+     "fx": [
+      "rain"
+     ],
+     "amb": [
+      "rain"
+     ],
+     "move": "in",
+     "seed": 2
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 29
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.97,
+       "size": 0.38,
+       "pose": "sit"
+      },
+      {
+       "t": "soldier",
+       "x": 0.62,
+       "y": 0.96,
+       "size": 0.4,
+       "pose": "stand"
+      }
+     ],
+     "rain": true,
+     "fx": [
+      "rain"
+     ],
+     "amb": [
+      "rain"
+     ],
+     "move": "out",
+     "seed": 30
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "wire",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.7,
+       "y": 0.83,
+       "size": 0.12,
+       "n": 2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 31,
+     "mist": true
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 2,
+       "seed": 32
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 32
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.97,
+       "size": 0.38,
+       "pose": "sit"
+      },
+      {
+       "t": "soldier",
+       "x": 0.62,
+       "y": 0.96,
+       "size": 0.4,
+       "pose": "stand"
+      }
+     ],
+     "rain": true,
+     "fx": [
+      "rain"
+     ],
+     "amb": [
+      "rain"
+     ],
+     "move": "left",
+     "seed": 33
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.15,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.25,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.35,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.45000000000000007,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.55,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.65,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.7500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.8500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 34
+    }
+   ],
+   [
+    {
+     "sky": "dusk",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.25,
+       "size": 0.3,
+       "n": 6
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 35,
+     "snow": false,
+     "fx": [
+      "dust"
+     ]
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.25,
+       "size": 0.3,
+       "n": 6
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 36,
+     "snow": true,
+     "fx": [
+      "snow"
+     ]
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.15,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.25,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.35,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.45000000000000007,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.55,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.65,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.7500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.8500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 37
+    },
+    {
+     "sky": "dusk",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 38,
+     "moon": false
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.97,
+       "size": 0.38,
+       "pose": "sit"
+      },
+      {
+       "t": "soldier",
+       "x": 0.62,
+       "y": 0.96,
+       "size": 0.4,
+       "pose": "stand"
+      }
+     ],
+     "rain": true,
+     "fx": [
+      "rain"
+     ],
+     "amb": [
+      "rain"
+     ],
+     "move": "right",
+     "seed": 39
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 40,
+     "moon": false
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 41
+    }
+   ],
+   [
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 42
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 43,
+     "moon": false
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 44,
+     "moon": false
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.97,
+       "size": 0.38,
+       "pose": "sit"
+      },
+      {
+       "t": "soldier",
+       "x": 0.62,
+       "y": 0.96,
+       "size": 0.4,
+       "pose": "stand"
+      }
+     ],
+     "rain": true,
+     "fx": [
+      "rain"
+     ],
+     "amb": [
+      "rain"
+     ],
+     "move": "in",
+     "seed": 45
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 46,
+     "moon": false
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 3,
+       "seed": 47
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 47
+    }
+   ],
+   [
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 5,
+       "seed": 48
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 48
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 3,
+       "seed": 49
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 49
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "wire",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.7,
+       "y": 0.83,
+       "size": 0.12,
+       "n": 2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 50,
+     "mist": true
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.44,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "wave"
+      },
+      {
+       "t": "soldier",
+       "x": 0.58,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "stand"
+      },
+      {
+       "t": "lantern",
+       "x": 0.51,
+       "y": 0.66,
+       "size": 0.3
+      },
+      {
+       "t": "tree",
+       "x": 0.15,
+       "y": 0.8,
+       "size": 0.18,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 51
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.44,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "wave"
+      },
+      {
+       "t": "soldier",
+       "x": 0.58,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "stand"
+      },
+      {
+       "t": "lantern",
+       "x": 0.51,
+       "y": 0.66,
+       "size": 0.3
+      },
+      {
+       "t": "tree",
+       "x": 0.15,
+       "y": 0.8,
+       "size": 0.18,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 52
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.4,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "stand"
+      },
+      {
+       "t": "soldier",
+       "x": 0.56,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "wave"
+      },
+      {
+       "t": "tree",
+       "x": 0.82,
+       "y": 0.8,
+       "size": 0.22,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 53
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 4,
+       "seed": 54
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 54
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 55
+    }
+   ],
+   [
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.4,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "stand"
+      },
+      {
+       "t": "soldier",
+       "x": 0.56,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "wave"
+      },
+      {
+       "t": "tree",
+       "x": 0.82,
+       "y": 0.8,
+       "size": 0.22,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 56
+    },
+    {
+     "sky": "day",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.55,
+       "y": 0.85,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.75,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "wave"
+      },
+      {
+       "t": "ball",
+       "x": 0.43,
+       "y": 0.88,
+       "size": 0.4
+      }
+     ],
+     "snow": true,
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 57
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.4,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "stand"
+      },
+      {
+       "t": "soldier",
+       "x": 0.56,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "wave"
+      },
+      {
+       "t": "tree",
+       "x": 0.82,
+       "y": 0.8,
+       "size": 0.22,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 58
+    },
+    {
+     "sky": "day",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.44,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "wave"
+      },
+      {
+       "t": "soldier",
+       "x": 0.58,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "stand"
+      },
+      {
+       "t": "lantern",
+       "x": 0.51,
+       "y": 0.66,
+       "size": 0.3
+      },
+      {
+       "t": "tree",
+       "x": 0.15,
+       "y": 0.8,
+       "size": 0.18,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 59
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 5,
+       "seed": 60
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 60
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.4,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "stand"
+      },
+      {
+       "t": "soldier",
+       "x": 0.56,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "wave"
+      },
+      {
+       "t": "tree",
+       "x": 0.82,
+       "y": 0.8,
+       "size": 0.22,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 61
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.15,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.25,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.35,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.45000000000000007,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.55,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.65,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.7500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.8500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 62
+    }
+   ],
+   [
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "wire",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.7,
+       "y": 0.83,
+       "size": 0.12,
+       "n": 2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 63,
+     "mist": true
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6
+      },
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.95,
+       "size": 0.3,
+       "n": 4,
+       "seed": 2
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 9
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6
+      },
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.95,
+       "size": 0.3,
+       "n": 4,
+       "seed": 2
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 64
+    },
+    {
+     "sky": "dawn",
+     "layers": [
+      "hills",
+      "wire",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.7,
+       "y": 0.83,
+       "size": 0.12,
+       "n": 2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 65,
+     "mist": true
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6
+      },
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.95,
+       "size": 0.3,
+       "n": 4,
+       "seed": 2
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 66
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 67
+    }
+   ],
+   [
+    {
+     "sky": "winter",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.55,
+       "y": 0.85,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.75,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "wave"
+      },
+      {
+       "t": "ball",
+       "x": 0.43,
+       "y": 0.88,
+       "size": 0.4
+      }
+     ],
+     "snow": true,
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 10
+    },
+    {
+     "sky": "day",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.55,
+       "y": 0.85,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.75,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "wave"
+      },
+      {
+       "t": "ball",
+       "x": 0.43,
+       "y": 0.88,
+       "size": 0.4
+      }
+     ],
+     "snow": true,
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 68
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.4,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "stand"
+      },
+      {
+       "t": "soldier",
+       "x": 0.56,
+       "y": 0.9,
+       "size": 0.45,
+       "pose": "wave"
+      },
+      {
+       "t": "tree",
+       "x": 0.82,
+       "y": 0.8,
+       "size": 0.22,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 69
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.55,
+       "y": 0.85,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.75,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "wave"
+      },
+      {
+       "t": "ball",
+       "x": 0.43,
+       "y": 0.88,
+       "size": 0.4
+      }
+     ],
+     "snow": true,
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 70
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 5,
+       "seed": 71
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 71
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.55,
+       "y": 0.85,
+       "size": 0.3,
+       "pose": "walk"
+      },
+      {
+       "t": "soldier",
+       "x": 0.75,
+       "y": 0.86,
+       "size": 0.3,
+       "pose": "wave"
+      },
+      {
+       "t": "ball",
+       "x": 0.43,
+       "y": 0.88,
+       "size": 0.4
+      }
+     ],
+     "snow": true,
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 72
+    }
+   ],
+   [
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.25,
+       "size": 0.3,
+       "n": 6
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 73,
+     "snow": false,
+     "fx": [
+      "dust"
+     ]
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.3,
+       "y": 0.97,
+       "size": 0.38,
+       "pose": "sit"
+      },
+      {
+       "t": "soldier",
+       "x": 0.62,
+       "y": 0.96,
+       "size": 0.4,
+       "pose": "stand"
+      }
+     ],
+     "rain": true,
+     "fx": [
+      "rain"
+     ],
+     "amb": [
+      "rain"
+     ],
+     "move": "in",
+     "seed": 74
+    },
+    {
+     "sky": "dawn",
+     "layers": [
+      "hills",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.5,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "wave"
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 11,
+     "rays": true
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.5,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "wave"
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 75,
+     "rays": true
+    },
+    {
+     "sky": "storm",
+     "layers": [
+      "hills",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6,
+       "seed": 1
+      },
+      {
+       "t": "fire",
+       "x": 0.2,
+       "y": 0.72,
+       "size": 0.05
+      }
+     ],
+     "fx": [
+      "flash"
+     ],
+     "amb": [
+      "thunder",
+      "wind"
+     ],
+     "move": "left",
+     "seed": 76
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 77
+    }
+   ],
+   [
+    {
+     "sky": "storm",
+     "layers": [
+      "hills",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6,
+       "seed": 1
+      },
+      {
+       "t": "fire",
+       "x": 0.2,
+       "y": 0.72,
+       "size": 0.05
+      }
+     ],
+     "fx": [
+      "flash"
+     ],
+     "amb": [
+      "thunder",
+      "wind"
+     ],
+     "move": "in",
+     "seed": 78
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "wire",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.7,
+       "y": 0.83,
+       "size": 0.12,
+       "n": 2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 79,
+     "mist": true
+    },
+    {
+     "sky": "overcast",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6
+      },
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.95,
+       "size": 0.3,
+       "n": 4,
+       "seed": 2
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 80
+    },
+    {
+     "sky": "storm",
+     "layers": [
+      "hills",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.8,
+       "size": 0.14,
+       "n": 6,
+       "seed": 1
+      },
+      {
+       "t": "fire",
+       "x": 0.2,
+       "y": 0.72,
+       "size": 0.05
+      }
+     ],
+     "fx": [
+      "flash"
+     ],
+     "amb": [
+      "thunder",
+      "wind"
+     ],
+     "move": "right",
+     "seed": 81
+    },
+    {
+     "sky": "dusk",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.25,
+       "size": 0.3,
+       "n": 6
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 82,
+     "snow": false,
+     "fx": [
+      "dust"
+     ]
+    },
+    {
+     "sky": "day",
+     "layers": [
+      "hills",
+      "city"
+     ],
+     "props": [
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.15,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.25,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.35,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.45000000000000007,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.55,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.65,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.7500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      },
+      {
+       "t": "figure",
+       "pose": "man",
+       "x": 0.8500000000000001,
+       "y": 0.95,
+       "size": 0.2
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 83
+    }
+   ],
+   [
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "up",
+     "seed": 84
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 85,
+     "moon": false
+    },
+    {
+     "sky": "dawn",
+     "layers": [
+      "hills",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.5,
+       "y": 0.82,
+       "size": 0.2,
+       "n": 1
+      },
+      {
+       "t": "ball",
+       "x": 0.56,
+       "y": 0.83,
+       "size": 0.4
+      },
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.3,
+       "n": 4
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 13,
+     "rays": true
+    },
+    {
+     "sky": "day",
+     "layers": [
+      "hills",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.5,
+       "y": 0.82,
+       "size": 0.2,
+       "n": 1
+      },
+      {
+       "t": "ball",
+       "x": 0.56,
+       "y": 0.83,
+       "size": 0.4
+      },
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.3,
+       "n": 4
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 86,
+     "rays": true
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire"
+     ],
+     "props": [
+      {
+       "t": "soldier",
+       "x": 0.44,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "wave"
+      },
+      {
+       "t": "soldier",
+       "x": 0.58,
+       "y": 0.88,
+       "size": 0.42,
+       "pose": "stand"
+      },
+      {
+       "t": "lantern",
+       "x": 0.51,
+       "y": 0.66,
+       "size": 0.3
+      },
+      {
+       "t": "tree",
+       "x": 0.15,
+       "y": 0.8,
+       "size": 0.18,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 87
+    },
+    {
+     "sky": "winter",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "right",
+     "seed": 88,
+     "moon": false
+    }
+   ],
+   [
+    {
+     "sky": "dusk",
+     "layers": [
+      "hills",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.5,
+       "y": 0.82,
+       "size": 0.2,
+       "n": 1
+      },
+      {
+       "t": "ball",
+       "x": 0.56,
+       "y": 0.83,
+       "size": 0.4
+      },
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.3,
+       "n": 4
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 89,
+     "rays": true
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "snow",
+      "wire",
+      "trench"
+     ],
+     "props": [
+      {
+       "t": "tree",
+       "x": 0.18,
+       "y": 0.7,
+       "size": 0.16,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.42,
+       "y": 0.69,
+       "size": 0.14,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.66,
+       "y": 0.7,
+       "size": 0.17,
+       "light": true
+      },
+      {
+       "t": "tree",
+       "x": 0.88,
+       "y": 0.69,
+       "size": 0.13,
+       "light": true
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 90,
+     "moon": false
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow"
+     ],
+     "props": [
+      {
+       "t": "soldiers",
+       "x": 0.5,
+       "y": 0.86,
+       "size": 0.34,
+       "n": 4,
+       "seed": 91
+      },
+      {
+       "t": "lantern",
+       "x": 0.32,
+       "y": 0.72,
+       "size": 0.3
+      }
+     ],
+     "snow": true,
+     "fx": [
+      "snow"
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "in",
+     "seed": 91
+    },
+    {
+     "sky": "night",
+     "layers": [
+      "hills",
+      "snow",
+      "trench"
+     ],
+     "props": [],
+     "snow": false,
+     "amb": [
+      "wind"
+     ],
+     "move": "out",
+     "seed": 92
+    },
+    {
+     "sky": "dawn",
+     "layers": [
+      "hills",
+      "ground"
+     ],
+     "props": [
+      {
+       "t": "crosses",
+       "x": 0.5,
+       "y": 0.82,
+       "size": 0.2,
+       "n": 1
+      },
+      {
+       "t": "ball",
+       "x": 0.56,
+       "y": 0.83,
+       "size": 0.4
+      },
+      {
+       "t": "birds",
+       "x": 0.5,
+       "y": 0.3,
+       "size": 0.3,
+       "n": 4
+      }
+     ],
+     "amb": [
+      "wind"
+     ],
+     "move": "left",
+     "seed": 93,
+     "rays": true
+    }
+   ]
+  ],
+  "short_scenes": [
+   {
+    "sky": "night",
+    "layers": [
+     "snow",
+     "trench"
+    ],
+    "props": [
+     {
+      "t": "tree",
+      "x": 0.3,
+      "y": 0.6,
+      "size": 0.3,
+      "light": true
+     },
+     {
+      "t": "tree",
+      "x": 0.72,
+      "y": 0.6,
+      "size": 0.26,
+      "light": true
+     }
+    ],
+    "horizon": 0.56,
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "amb": [
+     "wind"
+    ],
+    "move": "in"
+   },
+   {
+    "sky": "winter",
+    "layers": [
+     "hills",
+     "wire"
+    ],
+    "props": [
+     {
+      "t": "soldiers",
+      "x": 0.5,
+      "y": 0.64,
+      "size": 0.3,
+      "n": 4,
+      "seed": 0
+     }
+    ],
+    "horizon": 0.56,
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "amb": [
+     "wind"
+    ],
+    "move": "out"
+   },
+   {
+    "sky": "night",
+    "layers": [
+     "snow",
+     "wire",
+     "trench"
+    ],
+    "props": [
+     {
+      "t": "tree",
+      "x": 0.2,
+      "y": 0.6,
+      "size": 0.18,
+      "light": true
+     },
+     {
+      "t": "tree",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.2,
+      "light": true
+     },
+     {
+      "t": "tree",
+      "x": 0.8,
+      "y": 0.6,
+      "size": 0.18,
+      "light": true
+     }
+    ],
+    "horizon": 0.55,
+    "snow": true,
+    "amb": [
+     "wind"
+    ],
+    "move": "left"
+   },
+   {
+    "sky": "night",
+    "layers": [
+     "hills",
+     "trench"
+    ],
+    "props": [
+     {
+      "t": "soldier",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 0.4,
+      "pose": "stand"
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "move": "in",
+    "moon": true
+   },
+   {
+    "sky": "night",
+    "layers": [
+     "hills",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "soldiers",
+      "x": 0.5,
+      "y": 0.64,
+      "size": 0.34,
+      "n": 3,
+      "seed": 0
+     },
+     {
+      "t": "lantern",
+      "x": 0.3,
+      "y": 0.55,
+      "size": 0.3
+     }
+    ],
+    "horizon": 0.56,
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "amb": [
+     "wind"
+    ],
+    "move": "up"
+   },
+   {
+    "sky": "night",
+    "layers": [
+     "hills",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "soldiers",
+      "x": 0.5,
+      "y": 0.64,
+      "size": 0.3,
+      "n": 5,
+      "seed": 2
+     }
+    ],
+    "horizon": 0.56,
+    "snow": true,
+    "amb": [
+     "wind"
+    ],
+    "move": "out"
+   },
+   {
+    "sky": "dawn",
+    "layers": [
+     "snow",
+     "wire"
+    ],
+    "props": [
+     {
+      "t": "soldier",
+      "x": 0.4,
+      "y": 0.65,
+      "size": 0.4,
+      "pose": "wave"
+     },
+     {
+      "t": "soldier",
+      "x": 0.62,
+      "y": 0.65,
+      "size": 0.4,
+      "pose": "stand"
+     },
+     {
+      "t": "lantern",
+      "x": 0.51,
+      "y": 0.5,
+      "size": 0.3
+     }
+    ],
+    "horizon": 0.56,
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "amb": [
+     "wind"
+    ],
+    "move": "in",
+    "rays": true
+   },
+   {
+    "sky": "winter",
+    "layers": [
+     "snow",
+     "wire"
+    ],
+    "props": [
+     {
+      "t": "soldier",
+      "x": 0.38,
+      "y": 0.65,
+      "size": 0.4,
+      "pose": "stand"
+     },
+     {
+      "t": "soldier",
+      "x": 0.62,
+      "y": 0.65,
+      "size": 0.4,
+      "pose": "wave"
+     },
+     {
+      "t": "tree",
+      "x": 0.85,
+      "y": 0.6,
+      "size": 0.2,
+      "light": true
+     }
+    ],
+    "horizon": 0.56,
+    "snow": true,
+    "amb": [
+     "wind"
+    ],
+    "move": "right"
+   },
+   {
+    "sky": "overcast",
+    "layers": [
+     "hills",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "crosses",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.2,
+      "n": 3
+     },
+     {
+      "t": "soldiers",
+      "x": 0.5,
+      "y": 0.68,
+      "size": 0.28,
+      "n": 3,
+      "seed": 0
+     }
+    ],
+    "horizon": 0.56,
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "amb": [
+     "wind"
+    ],
+    "move": "in"
+   },
+   {
+    "sky": "day",
+    "layers": [
+     "hills",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "soldier",
+      "x": 0.3,
+      "y": 0.64,
+      "size": 0.3,
+      "pose": "walk"
+     },
+     {
+      "t": "soldier",
+      "x": 0.7,
+      "y": 0.64,
+      "size": 0.3,
+      "pose": "wave"
+     },
+     {
+      "t": "ball",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 0.5
+     }
+    ],
+    "horizon": 0.56,
+    "snow": true,
+    "amb": [
+     "wind"
+    ],
+    "move": "left"
+   },
+   {
+    "sky": "storm",
+    "layers": [
+     "hills",
+     "wire"
+    ],
+    "props": [
+     {
+      "t": "soldiers",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.14,
+      "n": 6,
+      "seed": 0
+     }
+    ],
+    "horizon": 0.56,
+    "fx": [
+     "flash"
+    ],
+    "amb": [
+     "thunder"
+    ],
+    "move": "in"
+   },
+   {
+    "sky": "dawn",
+    "layers": [
+     "hills",
+     "ground"
+    ],
+    "props": [
+     {
+      "t": "crosses",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.25,
+      "n": 1
+     },
+     {
+      "t": "ball",
+      "x": 0.6,
+      "y": 0.63,
+      "size": 0.5
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "move": "out",
+    "rays": true
+   }
+  ],
+  "thumb_scenes": [
+   {
+    "sky": "night",
+    "layers": [
+     "snow",
+     "wire",
+     "trench"
+    ],
+    "props": [
+     {
+      "t": "tree",
+      "x": 0.68,
+      "y": 0.72,
+      "size": 0.42,
+      "light": true
+     },
+     {
+      "t": "soldier",
+      "x": 0.84,
+      "y": 0.92,
+      "size": 0.45,
+      "pose": "wave"
+     }
+    ],
+    "snow": true,
+    "seed": 301,
+    "sunx": 0.7
+   },
+   {
+    "sky": "night",
+    "layers": [
+     "hills",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "soldier",
+      "x": 0.22,
+      "y": 0.9,
+      "size": 0.5,
+      "pose": "wave"
+     },
+     {
+      "t": "soldier",
+      "x": 0.38,
+      "y": 0.9,
+      "size": 0.5,
+      "pose": "stand"
+     },
+     {
+      "t": "lantern",
+      "x": 0.3,
+      "y": 0.62,
+      "size": 0.4
+     }
+    ],
+    "snow": true,
+    "seed": 302,
+    "sunx": 0.3
+   },
+   {
+    "sky": "winter",
+    "layers": [
+     "snow",
+     "wire"
+    ],
+    "props": [
+     {
+      "t": "tree",
+      "x": 0.35,
+      "y": 0.62,
+      "size": 0.32,
+      "light": true
+     },
+     {
+      "t": "tree",
+      "x": 0.65,
+      "y": 0.62,
+      "size": 0.28,
+      "light": true
+     },
+     {
+      "t": "soldier",
+      "x": 0.5,
+      "y": 0.72,
+      "size": 0.36,
+      "pose": "wave"
+     }
+    ],
+    "snow": true,
+    "seed": 303,
+    "horizon": 0.66
+   }
+  ]
+ }
+}
