@@ -23,7 +23,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +43,12 @@ jobs:
         with:
           path: ~/.cache/kokoro
           key: kokoro-v1.0
+      - name: Cache AI pictures (re-renders reuse them)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/aiimg
+          key: aiimg-${{ github.run_id }}
+          restore-keys: aiimg-
       - name: Render and upload every queued package
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}

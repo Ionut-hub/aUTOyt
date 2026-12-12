@@ -131,39 +131,54 @@ def grade(im):
     return np.clip(f * 255, 0, 255).astype(np.uint8)
 
 
-def render(items, out_dir, style=None):
-    """items: [{id, w, h, spec}] with spec.ai / spec.photo. Writes out_dir/<id>.png."""
+CACHE = os.environ.get("AI_CACHE", os.path.expanduser("~/.cache/aiimg"))
+
+
+def _fetch(it, style):
+    """Get one picture (cached by prompt, so a re-render with the same prompt costs nothing)."""
+    sp, w, h = it["spec"], it["w"], it["h"]
+    seed = int(sp.get("seed", 0)) or int(hashlib.md5(it["id"].encode()).hexdigest()[:6], 16)
+    t0 = time.time()
+    if sp.get("photo"):
+        im = photo_image(sp["photo"], w >= h, set())
+        if im is not None:
+            return im, f"photo: {sp['photo']}", time.time() - t0
+    if sp.get("ai"):
+        key = hashlib.md5(f"{sp['ai']}|{style}|{seed}|{w >= h}".encode()).hexdigest()
+        cp = os.path.join(CACHE, key + ".jpg")
+        if os.path.exists(cp):
+            return cv2.imread(cp), f"ai (cached): {sp['ai'][:70]}", 0.0
+        im = ai_image(sp["ai"], w, h, seed, style)
+        if im is not None:
+            im = im[: int(im.shape[0] * 0.94)]  # cut the provider's corner mark (free tier)
+            os.makedirs(CACHE, exist_ok=True)
+            cv2.imwrite(cp, im, [cv2.IMWRITE_JPEG_QUALITY, 95])
+            return im, f"ai: {sp['ai'][:70]}", time.time() - t0
+    return None, None, time.time() - t0
+
+
+def render(items, out_dir, style=None, workers=int(os.environ.get("AI_WORKERS", "3"))):
+    """items: [{id, w, h, spec}] with spec.ai / spec.photo. Writes out_dir/<id>.png (a few in parallel)."""
+    from concurrent.futures import ThreadPoolExecutor
     os.makedirs(out_dir, exist_ok=True)
     logf = os.path.join(out_dir, "media_log.json")
     mlog = json.load(open(logf)) if os.path.exists(logf) else {}
-    used = set()
+    todo = [it for it in items if not os.path.exists(os.path.join(out_dir, it["id"] + ".png"))]
+    with ThreadPoolExecutor(max(1, workers)) as ex:
+        got = dict(zip([it["id"] for it in todo], ex.map(lambda it: _fetch(it, style), todo)))
     prev = None
     for it in items:
         path = os.path.join(out_dir, it["id"] + ".png")
-        if os.path.exists(path):
+        if it["id"] not in got:
             prev = path
             continue
-        sp, w, h = it["spec"], it["w"], it["h"]
-        seed = int(sp.get("seed", 0)) or int(hashlib.md5(it["id"].encode()).hexdigest()[:6], 16)
-        im, src = None, None
-        if sp.get("photo"):
-            im = photo_image(sp["photo"], w >= h, used)
-            src = f"photo: {sp['photo']}" if im is not None else None
-        if im is None and sp.get("ai"):
-            im = ai_image(sp["ai"], w, h, seed, style)
-            if im is not None:
-                # the free tier stamps a small "pollinations.ai" mark in the bottom-right corner: cut it away
-                hh = im.shape[0]
-                im = im[: int(hh * 0.94)]
-            src = f"ai: {sp['ai'][:80]}" if im is not None else None
+        im, src, secs = got[it["id"]]
         if im is None and prev:
-            im = cv2.imread(prev)
-            src = "FALLBACK: previous picture reused"
+            im, src = cv2.imread(prev), "FALLBACK: previous picture reused"
         if im is None:
-            raise RuntimeError(f"No picture for scene {it['id']}: {sp}")
-        cv2.imwrite(path, grade(fit(im, w, h)))
-        mlog[it["id"]] = src
-        log.info("%s <- %s", it["id"], src)
+            raise RuntimeError(f"No picture for scene {it['id']}: {it['spec']}")
+        cv2.imwrite(path, grade(fit(im, it["w"], it["h"])))
+        mlog[it["id"]] = f"{src} [{secs:.0f}s]"
         prev = path
-        json.dump(mlog, open(logf, "w"), indent=1)
-        time.sleep(1.5)
+    json.dump(mlog, open(logf, "w"), indent=1)
+    log.info("Pictures: %d new, %d fallbacks", len(todo), sum("FALLBACK" in str(v) for v in mlog.values()))
