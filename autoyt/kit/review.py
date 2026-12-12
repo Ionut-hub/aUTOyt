@@ -79,6 +79,10 @@ def save_review(pkg, work, long_mp4, short_mp4, long_id, short_id, thumbs, packa
         if os.path.exists(src):
             lines = [l.split(",", 9)[-1].strip() for l in open(src, encoding="utf-8") if l.startswith("Dialogue:")]
             open(os.path.join(d, os.path.basename(f).replace(".ass", "_subtitles.txt")), "w").write("\n".join(lines))
+    for src, dst in (("scenes/media_log.json", "media_log_long.json"), ("short/scenes/media_log.json", "media_log_short.json"),
+                     ("thumb_scenes/media_log.json", "media_log_thumbs.json")):
+        if os.path.exists(os.path.join(work, src)):
+            shutil.copy(os.path.join(work, src), os.path.join(d, dst))
     qa = os.path.join(work, "qa_report.json")
     if os.path.exists(qa):
         shutil.copy(qa, os.path.join(d, "qa_report.json"))
