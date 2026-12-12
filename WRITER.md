@@ -288,8 +288,8 @@ below -40 dB, peaks under 1.0); Short is vertical and under 60 s; thumbnail text
 - Something ruins it -> fix it yourself: edit the package (other scenes/seeds, wording), save it as
   `packages/queue/<same date>-main-fix.json` with `"review": true`, push, and write
   `{"decision": "hold", "notes": "<why>"}` for the broken one. Then review the new render the same way.
-- If nobody writes a verdict within 3 hours, the hourly publish workflow publishes anyway (only when the
-  automatic check passed), so the channel never stalls.
+- Nothing is ever published without a verdict (no automatic fallback). `{"decision": "publish", "at": "<ISO time>"}`
+  schedules it for that hour instead of now.
 
 ## Report to ion (always include)
 - From data/last_upload.json: title, long + Short links, publish time.

@@ -14,7 +14,8 @@ import os
 from .youtube import YouTube
 
 log = logging.getLogger("autoyt.publish")
-FALLBACK_HOURS = float(os.environ.get("REVIEW_FALLBACK_HOURS", "3"))
+# ion (2026-12-12): nothing goes public without a review, so there is no automatic fallback any more
+FALLBACK_HOURS = float(os.environ.get("REVIEW_FALLBACK_HOURS", "100000"))
 
 
 def main():
