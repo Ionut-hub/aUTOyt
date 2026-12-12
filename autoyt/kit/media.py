@@ -151,6 +151,10 @@ def render(items, out_dir, style=None):
             src = f"photo: {sp['photo']}" if im is not None else None
         if im is None and sp.get("ai"):
             im = ai_image(sp["ai"], w, h, seed, style)
+            if im is not None:
+                # the free tier stamps a small "pollinations.ai" mark in the bottom-right corner: cut it away
+                hh = im.shape[0]
+                im = im[: int(hh * 0.94)]
             src = f"ai: {sp['ai'][:80]}" if im is not None else None
         if im is None and prev:
             im = cv2.imread(prev)

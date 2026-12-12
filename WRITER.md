@@ -253,7 +253,9 @@ A scene: `{"say": "<3-6 words copied exactly from the narration>", "ai": "<promp
 "move": in|out|left|right|up|down, "fx": [rain|snow|dust|flash], "amb": [rain|thunder|jungle|wind]}`
 - "say" (every scene except the first of a list): the picture appears when those words are spoken and stays until the
   next scene's words, so it always matches the voice and changes only when the story moves on (never on a timer).
-- "ai": a concrete shot description, 15-40 words: subject, action, place, period, time of day, light, camera
+- "ai": START with the exact thing the words name ("A propeller airliner breaking apart in a lightning storm, ..."),
+  one clear main subject the AI can draw; avoid impossible combinations it ignores (tiny objects far away, several
+  separate actions). A concrete shot description, 15-40 words: subject, action, place, period, time of day, light, camera
   (wide / close-up / aerial / from behind). Photo-realistic documentary style is added automatically. Real people:
   never their face as if it were a real photo: show them from behind, in silhouette, at a distance, or their hands /
   objects. Period-correct clothes, vehicles, weapons. No text in the picture. No gore.
