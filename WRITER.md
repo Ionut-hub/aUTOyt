@@ -237,46 +237,34 @@ Avoid graphic violence, present-day politics, and anything defamatory about livi
 }
 ```
 
-## Cloud video kit (`"engine": "kit"`)
-Pictures are illustrated scenes drawn by `autoyt/kit/svgkit.js` (flat layered silhouettes with atmospheric light,
-Ken Burns motion, rain/lightning/dust effects, ambience sounds). `visual_queries` and `thumbnail_query` are still
-required by the schema but not used. Give:
+## Pictures (`"engine": "kit"`): real photos and realistic AI images, NEVER drawings
+Rule from ion (2026-12-12): no animated / drawn scenes. Every scene is a real photo or a photo-realistic AI image
+that shows exactly what the voice says at that moment. `visual_queries` and `thumbnail_query` are still required by
+the schema but not used. Give:
 ```
+"style": "optional extra style words for every AI picture of this video (e.g. 'black and white WW1 photograph look')",
 "kit": {
-  "scenes": [[scene, ...], ...],   // one list per section, 5-12 scenes each: ONE PICTURE PER IDEA of the narration
+  "scenes": [[scene, ...], ...],   // one list per section, 5-14 scenes: ONE PICTURE PER IDEA of the narration
   "short_scenes": [scene x 6-14],  // vertical, one picture per idea of the Short's narration
-  "thumb_scenes": [scene x 3]      // A: subject on the RIGHT (text goes left), B: subject LEFT, C: subject top/middle
+  "thumb_scenes": [scene x 3]      // A: subject on the RIGHT (text goes left), B: subject LEFT, C: subject centre
 }
 ```
-EVERY scene (except the first of a list) has `"say": "<3-6 words copied exactly from the narration>"`: the picture
-appears the moment those words are spoken and stays until the next scene's words. So the picture always shows what
-the voice is saying, and it changes only when the story moves to something new (never on a timer). Draw exactly
-that moment: "her plane was torn apart" -> storm + broken burning plane; "she woke up on the jungle floor" -> seats +
-girl lying under the canopy. Graphics can also carry "say" (else they appear when their value is spoken).
-check_package.py rejects a "say" that is not in the narration or out of order.
-A scene is either a landscape or a special:
-- landscape: `{"sky": day|dawn|dusk|night|storm|overcast|green, "layers": [back...front], "props": [...],
-  "floor": true (big foreground leaves), "rays": true (sun rays), "horizon": 0.62, "sunx": 0.68, "moon": false,
-  "lightning": false, "rain": true, "snow": true, "clouds": false}`
-  layers: mountains, hills, jungle, junglenear, river, stream, city (houses with varied roofs, lit at dusk/night/winter),
-  ground, snow (snowfield), ice (frozen sea with floes), trench (WWI parapet with sandbags), wire (barbed wire)
-  (2-3 layers, back to front).
-- special: `{"special": cabin (plane interior, falling luggage) | window (plane window, two people) | book (memoir on
-  a desk) | fall (seen from above: a row of seats over the canopy, "angle") | portrait (two silhouettes, mother and
-  child) | canopytop (forest seen from above), "sky": ...}`
-- props (x, y = 0-1 position, y is where it stands; size = fraction of the short side):
-  plane {angle, broken, fire}, figure {pose: walk|wade|sit|lie|stand|man|woman, rim: false}, seats {angle, girl},
-  birds/vultures/bats {n}, hut {light}, boat, caiman, hospital, building, tower, bolt, fire, heli, searchlight,
-  soldier {pose: stand|walk|wave|sit}, soldiers {n}, tree {light: Christmas tree with lights}, lantern, crosses {n},
-  tent {light}, bear (polar bear), ship {kind: sail|steam}, ball.
-- Vertical Shorts: captions sit at 76% of the height and the hook at the top, so keep subjects' feet around y 0.6-0.66
-  and "horizon" about 0.56.
-- optional on any scene: "move": in|out|left|right|up|down, "fx": [rain, flash, dust, fireflies, snow],
-  "amb": [rain, thunder, jungle, wind] (sound), "seed": number (another variation of the same scene).
-Pick scenes that show what the narration says at that moment; vary sky/time of day, move and composition; avoid
-the same composition twice in a row. If the story is not in a jungle, use mountains/hills/city/ground/river layers
-and props that fit; never fake a real photo or a real person's face. A worked example is the Juliane Koepcke
-package in `packages/done/2026-12-09-evening-kit.json`.
+A scene: `{"say": "<3-6 words copied exactly from the narration>", "ai": "<prompt>", "photo": "<optional Commons search>",
+"move": in|out|left|right|up|down, "fx": [rain|snow|dust|flash], "amb": [rain|thunder|jungle|wind]}`
+- "say" (every scene except the first of a list): the picture appears when those words are spoken and stays until the
+  next scene's words, so it always matches the voice and changes only when the story moves on (never on a timer).
+- "ai": a concrete shot description, 15-40 words: subject, action, place, period, time of day, light, camera
+  (wide / close-up / aerial / from behind). Photo-realistic documentary style is added automatically. Real people:
+  never their face as if it were a real photo: show them from behind, in silhouette, at a distance, or their hands /
+  objects. Period-correct clothes, vehicles, weapons. No text in the picture. No gore.
+- "photo": for well-documented historical subjects, a 2-4 word Wikimedia Commons search for a real public-domain photo
+  or painting (e.g. "Christmas truce 1914"); the "ai" prompt is the fallback when nothing fits.
+- Vertical Shorts: captions sit at 76% of the height and the hook at the top: describe the subject in the middle
+  of the frame.
+- Graphics can also carry "say" (else they appear when their value is spoken).
+check_package.py rejects scenes without "ai"/"photo" and a "say" that is not in the narration or out of order.
+The review folder has `media_log.json` (which source each picture came from): a "FALLBACK" entry means the picture
+could not be made and the previous one was reused: fix the prompt and re-render.
 
 ## Stand-alone Short (a Short for a video already on the channel)
 `{"short_only": true, "slot": "main", "engine": "kit", "review": true, "long_link": "https://youtu.be/<id>",
