@@ -79,6 +79,33 @@ def _plan(sections_scenes, section_graphics, timeline, scene_dir, work, W, H):
     return shots, items
 
 
+VARIANTS = [("in", [0.5, 0.5]), ("left", [0.5, 0.45]), ("out", [0.4, 0.5]), ("right", [0.5, 0.55]),
+            ("up", [0.6, 0.5]), ("down", [0.45, 0.4])]
+
+
+def _split(shots, maxdur, sub_xf, punch=False):
+    """Long holds on one picture lose viewers. Cut each long picture shot into several camera set-ups (another
+    framing and camera move of the same picture) so something changes every few seconds.
+    maxdur: number, or function(start) -> number (faster cutting in the opening hook)."""
+    out = []
+    for s in shots:
+        md = maxdur(s["start"]) if callable(maxdur) else maxdur
+        if s["kind"] != "img" or s["dur"] <= md * 1.25:
+            out.append(s)
+            continue
+        n = int(-(-s["dur"] // md))
+        d = s["dur"] / n
+        base = next((k for k, v in enumerate(VARIANTS) if v[0] == s.get("move")), 0)
+        for k in range(n):
+            mv, fc = VARIANTS[(base + 2 * k) % len(VARIANTS)]
+            sub = dict(s, start=s["start"] + k * d, dur=d)
+            if k:
+                sub.update(move=mv, focus=[(a + b) / 2 for a, b in zip(fc, s.get("focus", [0.5, 0.5]))], xf=sub_xf,
+                           sfx=None, punch=punch)
+            out.append(sub)
+    return out
+
+
 def _graphics(shots, W, H):
     for s in shots:
         if s["kind"] == "clip" and not os.path.exists(s["path"]):
@@ -104,14 +131,20 @@ def make_long(pkg, work):
                          os.path.join(work, "scenes"), work, W, H)
     _render_scenes(items, os.path.join(work, "scenes"))
     _graphics(shots, W, H)
+    sec_starts = {round(x["start"], 2) for x in tl["sections"]}
+    for sh in shots:
+        if sh["kind"] == "clip" or round(sh["start"], 2) in sec_starts:
+            sh["sfx"] = "whoosh"
+    # cold open: a new framing every ~4 s for the first 40 s, then every ~7 s
+    vshots = _split(shots, lambda t0: 4.2 if t0 < 40 else 7.0, 0.5)
     ass = subs.make_ass(tl, os.path.join(work, "long.ass"), W, H)
     card = subs.like_subscribe_card(os.path.join(work, "card.png"), 1.0)
     end_s = next((s for s in reversed(tl["sentences"]) if "subscribe" in s["text"].lower()), tl["sentences"][-1])
-    video = compose.render(shots, total, W, H, os.path.join(work, "long_video.mp4"), work, ass=ass,
+    video = compose.render(vshots, total, W, H, os.path.join(work, "long_video.mp4"), work, ass=ass,
                            chunks=int(os.environ.get("KIT_CHUNKS", "4")), overlay=card,
                            overlay_t=(end_s["start"] - 1.0, total - 0.5))
     a = audio.mix(voice, shots, total, pkg.get("music_mood", "melancholic"), work, os.path.join(work, "long_audio.m4a"))
-    return _mux(video, a, os.path.join(work, "long_final.mp4")), shots
+    return _mux(video, a, os.path.join(work, "long_final.mp4")), vshots
 
 
 def make_short(pkg, work, with_shots=False):
@@ -120,7 +153,7 @@ def make_short(pkg, work, with_shots=False):
     os.makedirs(sw, exist_ok=True)
     voice, tlf = os.path.join(sw, "short_voice.wav"), os.path.join(sw, "short_timeline.json")
     if not os.path.exists(tlf):
-        tts.narrate([pkg["short"]["narration"]], voice, tlf, lead_in=0.4, gap=0.25, speed=1.0, tail=1.5)
+        tts.narrate([pkg["short"]["narration"]], voice, tlf, lead_in=0.15, gap=0.22, speed=1.03, tail=1.2)
     tl = json.load(open(tlf))
     total = min(59.0, tl["total"])
     scenes = pkg["kit"]["short_scenes"]
@@ -136,14 +169,19 @@ def make_short(pkg, work, with_shots=False):
                       "move": sc.get("move", ["in", "out"][k % 2]),
                       "fx": sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
                       "amb": sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"]),
-                      "focus": sc.get("focus", [0.5, 0.5]), "seed": 100 + k})
+                      "focus": sc.get("focus", [0.5, 0.5]), "seed": 100 + k, "xf": 0.25, "punch": True,
+                      "sfx": "impact" if k == 0 else "whoosh"})
     _render_scenes(items, os.path.join(sw, "scenes"))
-    ass = subs.make_ass(tl, os.path.join(sw, "short.ass"), W, H, short=True)
+    # fast Short pacing: a new picture or framing every ~2.5 s, hard-ish cuts with a small punch-in
+    ashots = shots  # ambience follows the pictures, not the framings
+    shots = _split(shots, 2.6, 0.12, punch=True)
+    hook = pkg["short"].get("hook_text") or ""
+    ass = subs.make_ass(tl, os.path.join(sw, "short.ass"), W, H, short=True, hook=hook)
     card = subs.like_subscribe_card(os.path.join(sw, "card.png"), 1.15)
     end_s = next((s for s in reversed(tl["sentences"]) if "subscribe" in s["text"].lower()), tl["sentences"][-1])
     video = compose.render(shots, total, W, H, os.path.join(sw, "short_video.mp4"), sw, ass=ass, chunks=2,
                            overlay=card, overlay_t=(end_s["start"], total), short=True)
-    a = audio.mix(voice, shots, total, pkg.get("music_mood", "melancholic"), sw, os.path.join(sw, "short_audio.m4a"), music_db=-18)
+    a = audio.mix(voice, ashots, total, pkg.get("music_mood", "melancholic"), sw, os.path.join(sw, "short_audio.m4a"), music_db=-18)
     out = _mux(video, a, os.path.join(sw, "short_final.mp4"))
     return (out, shots, os.path.join(sw, "short.ass")) if with_shots else out
 
@@ -201,11 +239,11 @@ def _apply_fixes(probs, work, out_files):
             os.remove(f)
 
 
-def make_checked(pkg, work, attempts=3):
+def make_checked(pkg, work, attempts=3, kinds=("short", "long")):
     """Render thumbnails, Short and long video; check each and repair automatically before publishing."""
     from . import qa
     report = {}
-    thumbs_out = make_thumbnails(pkg, work)
+    thumbs_out = make_thumbnails(pkg, work) if "long" in kinds else []
     bad = [t for t in thumbs_out if qa.check_image(t, 1280, 720)]
     if bad:
         log.warning("Thumbnail problem in %s, re-rendering with new pictures", bad)
@@ -213,7 +251,7 @@ def make_checked(pkg, work, attempts=3):
         for k, sc in enumerate(pkg["kit"]["thumb_scenes"]):
             sc["seed"] = sc.get("seed", 50 + k) + 97
         thumbs_out = make_thumbnails(pkg, work)
-    for kind in ("short", "long"):
+    for kind in kinds:
         for attempt in range(attempts):
             if kind == "short":
                 out, shots, ass = make_short(pkg, work, with_shots=True)
@@ -233,4 +271,4 @@ def make_checked(pkg, work, attempts=3):
             _apply_fixes(probs, work, [out, os.path.join(d, f"{kind}_video.mp4")])
         report[kind]["file"] = out
     json.dump(report, open(os.path.join(work, "qa_report.json"), "w"), indent=1)
-    return report["long"]["file"], report["short"]["file"], thumbs_out, report
+    return report.get("long", {}).get("file"), report["short"]["file"], thumbs_out, report

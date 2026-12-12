@@ -1,0 +1,412 @@
+{
+ "short_only": true,
+ "slot": "main",
+ "engine": "kit",
+ "publish_now": true,
+ "review": false,
+ "long_link": "https://youtu.be/YqjkaDC0Ma8",
+ "topic": "Ada Blackjack, Wrangel Island (Short pointing to our best-performing long video)",
+ "why_this_topic": "Ada Blackjack is the channel's best recent long video (the only one with a like and the longest average view, 72 s); women's survival stories are our strongest theme.",
+ "title": "She Couldn't Shoot. She Outlived Them All. #shorts",
+ "music_mood": "melancholic",
+ "tags": [
+  "ada blackjack",
+  "wrangel island",
+  "arctic survival",
+  "true story",
+  "survival story",
+  "history",
+  "documentary",
+  "shorts"
+ ],
+ "short": {
+  "title": "She Couldn't Shoot. She Outlived Them All. #shorts",
+  "hook_text": "Alone with polar bears",
+  "description": "1921: a young mother joins four explorers on a remote Arctic island. Two years later, she is the only one who comes home. #shorts #truestory #survival #arctic #history",
+  "narration": "She couldn't shoot a rifle, and she was terrified of polar bears. Yet she was the only one who came home. In 1921, Ada Blackjack, a young Inupiat mother, sailed to Wrangel Island, deep in the Arctic Ocean, with four young explorers. She went for one reason. Money, to save her sick little boy. Then the supply ship never came. Three of the men walked out across the frozen sea to find help. They were never seen again. The fourth fell ill, and died in the tent beside her. Ada was alone. A cat, a rifle, and the polar bears. What she did next is one of the greatest survival stories of the Arctic. The full documentary is on our channel. Like and subscribe for more true stories.",
+  "visual_queries": [
+   "Wrangel Island"
+  ]
+ },
+ "kit": {
+  "short_scenes": [
+   {
+    "sky": "arctic",
+    "layers": [
+     "mountains",
+     "ice",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "woman",
+      "x": 0.38,
+      "y": 0.62,
+      "size": 0.36
+     },
+     {
+      "t": "bear",
+      "x": 0.72,
+      "y": 0.6,
+      "size": 0.32
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "move": "in"
+   },
+   {
+    "sky": "night",
+    "layers": [
+     "hills",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "tent",
+      "x": 0.35,
+      "y": 0.62,
+      "size": 0.45,
+      "light": true
+     },
+     {
+      "t": "bear",
+      "x": 0.75,
+      "y": 0.6,
+      "size": 0.3
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "move": "out"
+   },
+   {
+    "sky": "dawn",
+    "layers": [
+     "mountains",
+     "ice"
+    ],
+    "props": [
+     {
+      "t": "ship",
+      "kind": "steam",
+      "x": 0.5,
+      "y": 0.6,
+      "size": 0.45
+     },
+     {
+      "t": "birds",
+      "x": 0.5,
+      "y": 0.25,
+      "size": 0.4,
+      "n": 5
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "move": "left"
+   },
+   {
+    "sky": "arctic",
+    "layers": [
+     "mountains",
+     "ice"
+    ],
+    "props": [
+     {
+      "t": "ship",
+      "x": 0.45,
+      "y": 0.62,
+      "size": 0.5
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "move": "right",
+    "clouds": true
+   },
+   {
+    "sky": "overcast",
+    "layers": [
+     "hills",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "woman",
+      "x": 0.25,
+      "y": 0.63,
+      "size": 0.33
+     },
+     {
+      "t": "figure",
+      "pose": "man",
+      "x": 0.45,
+      "y": 0.62,
+      "size": 0.36
+     },
+     {
+      "t": "figure",
+      "pose": "man",
+      "x": 0.6,
+      "y": 0.61,
+      "size": 0.35
+     },
+     {
+      "t": "figure",
+      "pose": "man",
+      "x": 0.75,
+      "y": 0.62,
+      "size": 0.37
+     },
+     {
+      "t": "figure",
+      "pose": "man",
+      "x": 0.88,
+      "y": 0.6,
+      "size": 0.34
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "snow": true,
+    "move": "in"
+   },
+   {
+    "sky": "winter",
+    "layers": [
+     "hills",
+     "city"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "woman",
+      "x": 0.42,
+      "y": 0.66,
+      "size": 0.36
+     },
+     {
+      "t": "figure",
+      "pose": "stand",
+      "x": 0.55,
+      "y": 0.66,
+      "size": 0.2
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "move": "up"
+   },
+   {
+    "sky": "overcast",
+    "layers": [
+     "ice"
+    ],
+    "props": [
+     {
+      "t": "birds",
+      "x": 0.5,
+      "y": 0.3,
+      "size": 0.4,
+      "n": 4
+     }
+    ],
+    "horizon": 0.5,
+    "amb": [
+     "wind"
+    ],
+    "move": "out",
+    "fx": [
+     "snow"
+    ]
+   },
+   {
+    "sky": "winter",
+    "layers": [
+     "mountains",
+     "ice"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "man",
+      "x": 0.42,
+      "y": 0.58,
+      "size": 0.12
+     },
+     {
+      "t": "figure",
+      "pose": "man",
+      "x": 0.5,
+      "y": 0.58,
+      "size": 0.12
+     },
+     {
+      "t": "figure",
+      "pose": "man",
+      "x": 0.58,
+      "y": 0.58,
+      "size": 0.12
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "move": "in"
+   },
+   {
+    "sky": "night",
+    "layers": [
+     "hills",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "tent",
+      "x": 0.4,
+      "y": 0.62,
+      "size": 0.45
+     },
+     {
+      "t": "crosses",
+      "x": 0.75,
+      "y": 0.62,
+      "size": 0.18,
+      "n": 1
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "move": "down",
+    "moon": true
+   },
+   {
+    "sky": "arctic",
+    "layers": [
+     "mountains",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "woman",
+      "x": 0.3,
+      "y": 0.63,
+      "size": 0.4
+     },
+     {
+      "t": "tent",
+      "x": 0.7,
+      "y": 0.6,
+      "size": 0.3
+     },
+     {
+      "t": "bear",
+      "x": 0.9,
+      "y": 0.57,
+      "size": 0.15
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "snow": true,
+    "move": "left"
+   },
+   {
+    "sky": "dawn",
+    "layers": [
+     "mountains",
+     "ice",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "woman",
+      "x": 0.3,
+      "y": 0.64,
+      "size": 0.33
+     },
+     {
+      "t": "ship",
+      "kind": "steam",
+      "x": 0.68,
+      "y": 0.55,
+      "size": 0.3
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "move": "in",
+    "rays": true
+   },
+   {
+    "sky": "dusk",
+    "layers": [
+     "mountains",
+     "snow"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "walk",
+      "x": 0.5,
+      "y": 0.63,
+      "size": 0.38
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "wind"
+    ],
+    "snow": true,
+    "fx": [
+     "snow"
+    ],
+    "move": "out"
+   }
+  ]
+ }
+}

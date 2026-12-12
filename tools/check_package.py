@@ -13,19 +13,28 @@ except ImportError:  # the anthropic package is not needed just to check a packa
 
 p = json.load(open(sys.argv[1]))
 errs = []
-for k in SCHEMA["required"] + ["slot"]:
+if p.get("short_only"):
+    # stand-alone Short: needs short, kit.short_scenes, long_link, tags
+    for k in ("short", "kit", "long_link", "tags", "music_mood"):
+        if k not in p:
+            errs.append(f"missing {k}")
+    p.setdefault("sections", [])
+    p.setdefault("slot", "main")
+for k in ([] if p.get("short_only") else SCHEMA["required"]) + ["slot"]:
     if k not in p:
         errs.append(f"missing {k}")
 if p.get("slot") not in ("morning", "evening", "main"):
     errs.append("slot must be main (or morning/evening)")
 if p.get("engine") == "kit":
-    SKY = {"day", "dawn", "dusk", "night", "storm", "overcast", "green"}
-    LAYERS = {"mountains", "hills", "jungle", "junglenear", "river", "stream", "city", "ground"}
+    SKY = {"day", "dawn", "dusk", "night", "storm", "overcast", "green", "arctic", "winter"}
+    LAYERS = {"mountains", "hills", "jungle", "junglenear", "river", "stream", "city", "ground", "snow", "ice", "trench",
+              "wire"}
     SPECIAL = {"cabin", "window", "book", "fall", "portrait", "canopytop"}
     PROPS = {"plane", "figure", "seats", "birds", "vultures", "hut", "boat", "caiman", "bats", "hospital", "building",
-             "tower", "bolt", "fire", "heli", "searchlight"}
-    POSES = {"walk", "wade", "sit", "lie", "stand", "man", "woman"}
-    FX = {"rain", "flash", "dust", "fireflies"}
+             "tower", "bolt", "fire", "heli", "searchlight", "soldier", "soldiers", "tree", "lantern", "crosses", "tent",
+             "bear", "ship", "ball"}
+    POSES = {"walk", "wade", "sit", "lie", "stand", "man", "woman", "wave"}
+    FX = {"rain", "flash", "dust", "fireflies", "snow"}
     AMB = {"rain", "thunder", "jungle", "wind"}
     MOVES = {"in", "out", "left", "right", "up", "down"}
     kit = p.get("kit") or {}
@@ -52,22 +61,31 @@ if p.get("engine") == "kit":
         if sc.get("move", "in") not in MOVES:
             errs.append(f"{where}: move {sc.get('move')}")
     sc_all = kit.get("scenes", [])
-    if len(sc_all) != len(p.get("sections", [])):
+    if not p.get("short_only") and len(sc_all) != len(p.get("sections", [])):
         errs.append("kit.scenes needs one list of scenes per section")
     for i, lst in enumerate(sc_all):
-        if not 4 <= len(lst) <= 8:
-            errs.append(f"kit.scenes[{i}]: need 4-8 scenes (about one every 9-12 s)")
+        if not 5 <= len(lst) <= 12:
+            errs.append(f"kit.scenes[{i}]: need 5-12 scenes (a new picture about every 8-12 s)")
         for j, sc in enumerate(lst):
             chk(sc, f"kit.scenes[{i}][{j}]")
-    if not 6 <= len(kit.get("short_scenes", [])) <= 12:
-        errs.append("kit.short_scenes: need 6-12")
+    if not 8 <= len(kit.get("short_scenes", [])) <= 16:
+        errs.append("kit.short_scenes: need 8-16 (a new picture every 3-5 s)")
+    hook = (p.get("short") or {}).get("hook_text", "")
+    if not hook or len(hook.split()) > 6:
+        errs.append("short.hook_text: need a 2-6 word on-screen hook for the first 3 seconds")
     for j, sc in enumerate(kit.get("short_scenes", [])):
         chk(sc, f"kit.short_scenes[{j}]")
-    if len(kit.get("thumb_scenes", [])) != 3:
+    if not p.get("short_only") and len(kit.get("thumb_scenes", [])) != 3:
         errs.append("kit.thumb_scenes: need exactly 3")
     for j, sc in enumerate(kit.get("thumb_scenes", [])):
         chk(sc, f"kit.thumb_scenes[{j}]")
 words = sum(len(s.get("narration", "").split()) for s in p.get("sections", []))
+if p.get("short_only"):
+    sw = len(p.get("short", {}).get("narration", "").split())
+    if not 70 <= sw <= 145:
+        errs.append(f"short narration has {sw} words, need 80-140")
+    print("\n".join(errs) or f"OK: Short only, {sw} words")
+    sys.exit(1 if errs else 0)
 if not config.LONG_MIN_WORDS <= words <= config.LONG_MAX_WORDS + 200:
     errs.append(f"long narration has {words} words, need {config.LONG_MIN_WORDS}-{config.LONG_MAX_WORDS}")
 sw = len(p.get("short", {}).get("narration", "").split())

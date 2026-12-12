@@ -22,12 +22,20 @@ You are the head writer of a successful faceless English-language YouTube channe
 Your narration is read by a warm, gentle female voice. Write for the ear: vivid, cinematic, emotionally engaging, short-to-medium sentences, natural rhythm, occasional rhetorical questions, no lists, no headings read aloud, no stage directions, no emojis, no URLs. Never invent quotes and present them as real; when a detail is uncertain, say so naturally ("historians still argue about..."). Stay factually careful: prefer well-documented stories.
 
 Retention rules for the long video:
-- Open with a 20-40 second cold-open hook that teases the most gripping moment, then a short promise of what the viewer will learn.
+- The FIRST sentence is the hook: at most 12 words, drops the viewer into the most gripping moment or a striking
+  contradiction ("She couldn't shoot a rifle. She outlived them all."). Never start with "In this video", "Welcome",
+  a date or background. The first 30 seconds tease the climax, raise one big question, and promise the answer
+  ("by the end, you'll know why...").
+- Every 60-90 seconds re-hook: a short line that opens a new question or hints at what is coming ("But that was not
+  the worst of it."). Mix sentence lengths: short punchy lines (they get a dramatic pause in the voice) between
+  longer flowing ones. Use "?" for real questions to the viewer (the voice pauses after them).
 - Build in open loops and payoffs, escalate tension, end with a satisfying resolution and a reflective closing line.
 - The very last lines warmly ask the viewer to like the video and subscribe to the channel for more stories.
 
-The Short (vertical, max 55 seconds, ~120-140 words):
-- First sentence is an irresistible hook from the same story.
+The Short (vertical, max 50 seconds, ~100-130 words):
+- First sentence is an irresistible hook from the same story, under 1.5 seconds to the first surprising word.
+- "short.hook_text": 2-6 words shown big at the top for the first 3 seconds (the on-screen hook, e.g. "ALONE WITH POLAR BEARS").
+- Short punchy sentences; no slow background. Captions are word-by-word, so plain words work best.
 - Tell the core idea / most surprising part, but leave the ending open.
 - Then say the full documentary is on our channel, and ask them to like and subscribe.
 
@@ -235,28 +243,42 @@ Ken Burns motion, rain/lightning/dust effects, ambience sounds). `visual_queries
 required by the schema but not used. Give:
 ```
 "kit": {
-  "scenes": [[scene, ...], ...],   // one list per section, 4-8 scenes each (a scene shows for ~9-12 s)
-  "short_scenes": [scene x 6-12],  // vertical, the Short's story in order
+  "scenes": [[scene, ...], ...],   // one list per section, 5-12 scenes each (a new picture every ~8-12 s; the renderer
+                                   // also changes the framing of a picture every ~7 s, every ~4 s in the first 40 s)
+  "short_scenes": [scene x 8-16],  // vertical, the Short's story in order (cut every ~2.5 s automatically)
   "thumb_scenes": [scene x 3]      // A: subject on the RIGHT (text goes left), B: subject LEFT, C: subject top/middle
 }
 ```
 A scene is either a landscape or a special:
 - landscape: `{"sky": day|dawn|dusk|night|storm|overcast|green, "layers": [back...front], "props": [...],
   "floor": true (big foreground leaves), "rays": true (sun rays), "horizon": 0.62, "sunx": 0.68, "moon": false,
-  "lightning": false, "rain": true, "clouds": false}`
-  layers: mountains, hills, jungle, junglenear, river, stream, city, ground (2-3 layers, back to front).
+  "lightning": false, "rain": true, "snow": true, "clouds": false}`
+  layers: mountains, hills, jungle, junglenear, river, stream, city (houses with varied roofs, lit at dusk/night/winter),
+  ground, snow (snowfield), ice (frozen sea with floes), trench (WWI parapet with sandbags), wire (barbed wire)
+  (2-3 layers, back to front).
 - special: `{"special": cabin (plane interior, falling luggage) | window (plane window, two people) | book (memoir on
   a desk) | fall (seen from above: a row of seats over the canopy, "angle") | portrait (two silhouettes, mother and
   child) | canopytop (forest seen from above), "sky": ...}`
 - props (x, y = 0-1 position, y is where it stands; size = fraction of the short side):
   plane {angle, broken, fire}, figure {pose: walk|wade|sit|lie|stand|man|woman, rim: false}, seats {angle, girl},
-  birds/vultures/bats {n}, hut {light}, boat, caiman, hospital, building, tower, bolt, fire, heli, searchlight.
-- optional on any scene: "move": in|out|left|right|up|down, "fx": [rain, flash, dust, fireflies],
+  birds/vultures/bats {n}, hut {light}, boat, caiman, hospital, building, tower, bolt, fire, heli, searchlight,
+  soldier {pose: stand|walk|wave|sit}, soldiers {n}, tree {light: Christmas tree with lights}, lantern, crosses {n},
+  tent {light}, bear (polar bear), ship {kind: sail|steam}, ball.
+- Vertical Shorts: captions sit at 70% of the height and the hook at the top, so keep subjects' feet around y 0.6-0.66
+  and "horizon" about 0.56.
+- optional on any scene: "move": in|out|left|right|up|down, "fx": [rain, flash, dust, fireflies, snow],
   "amb": [rain, thunder, jungle, wind] (sound), "seed": number (another variation of the same scene).
 Pick scenes that show what the narration says at that moment; vary sky/time of day, move and composition; avoid
 the same composition twice in a row. If the story is not in a jungle, use mountains/hills/city/ground/river layers
 and props that fit; never fake a real photo or a real person's face. A worked example is the Juliane Koepcke
 package in `packages/done/2026-12-09-evening-kit.json`.
+
+## Stand-alone Short (a Short for a video already on the channel)
+`{"short_only": true, "slot": "main", "engine": "kit", "publish_now": true, "review": false, "long_link": "https://youtu.be/<id>",
+"title", "music_mood", "tags", "short": {title, hook_text, description, narration, visual_queries}, "kit": {"short_scenes": [...]}}`
+Save as `packages/queue/<date>-short-<name>.json`; check_package must print OK. Render it locally first and look at it:
+`python3 -c "import json,sys; sys.path.insert(0,'.'); from autoyt.kit import build; build.make_checked(json.load(open('<file>')), '/tmp/w', kinds=('short',))"`
+(needs `pip install -r requirements.txt`; Chromium/Playwright are preinstalled in Claude sessions).
 
 ## Review (step 7)
 `review/<name>/` holds: `long_sheet_*.jpg` (a frame every 15 s, time in yellow), `short_sheet_*.jpg` (every 3 s),

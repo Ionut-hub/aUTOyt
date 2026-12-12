@@ -97,6 +97,22 @@ def ambience(shots, total, out_wav, seed=1):
         fade[:k] = np.linspace(0, 1, k)
         fade[-k:] = np.linspace(1, 0, k)
         bed[a:b] += x * fade
+    # transition SFX: soft whoosh into new scenes, a low impact under the first words of a Short
+    cache = {}
+    for s in shots:
+        kind = s.get("sfx")
+        if kind not in ("whoosh", "impact"):
+            continue
+        if kind not in cache:
+            f = os.path.join(os.path.dirname(out_wav), f"sfx_{kind}.wav")
+            (sound.whoosh(f, 0.9, seed=7) if kind == "whoosh" else sound.impact(f))
+            x, _ = sf.read(f)
+            cache[kind] = (x.mean(1) if x.ndim > 1 else x) * (0.55 if kind == "whoosh" else 0.9)
+        x = cache[kind]
+        i = max(0, int((s["start"] - (0.45 if kind == "whoosh" else 0.0)) * SR))
+        m = min(len(x), n - i)
+        if m > 0:
+            bed[i:i + m] += x[:m]
     bed /= max(1.0, np.abs(bed).max())
     sf.write(out_wav, np.stack([bed, bed], 1).astype(np.float32), SR)
     return out_wav

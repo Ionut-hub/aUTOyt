@@ -81,6 +81,15 @@ def _bg_frame(bg, w, h, t):
     return bg.crop((dx, (bg.height - h) // 2, dx + w, (bg.height - h) // 2 + h)).copy()
 
 
+def fit(path, size, text, maxw):
+    """Largest font (up to size) in which text fits maxw pixels, so long dates/numbers never run off screen."""
+    f = font(path, size)
+    while size > 12 and f.getlength(text) > maxw:
+        size = int(size * 0.92)
+        f = font(path, size)
+    return f
+
+
 def _shadow_text(d, xy, text, f, fill, anchor="mm", alpha_fill=None):
     x, y = xy
     d.text((x + 3, y + 4), text, font=f, fill=(0, 0, 0), anchor=anchor)
@@ -94,9 +103,9 @@ def _mix(c, a):  # fade a colour in from black-ish background
 # ------------------------------------------------------------------ date / stat
 def render_date(spec, frames, w, h, out, bg_path=None):
     bg = _background(bg_path, w, h)
-    big = font(SERIF, int(h * 0.22))
-    cap = font(SANS_M, int(h * 0.045))
     year, title = spec.get("value", ""), spec.get("title", "")
+    big = fit(SERIF, int(h * 0.22), year, w * 0.86)
+    cap = fit(SANS_M, int(h * 0.045), title, w * 0.86)
 
     def frame(t, i):
         im = _bg_frame(bg, w, h, t)
@@ -115,10 +124,10 @@ def render_date(spec, frames, w, h, out, bg_path=None):
 
 def render_stat(spec, frames, w, h, out, bg_path=None):
     bg = _background(bg_path, w, h)
-    big = font(SERIF, int(h * 0.2))
-    suf = font(SANS_B, int(h * 0.07))
-    cap = font(SANS_M, int(h * 0.045))
     raw = str(spec.get("value", "0")).replace(",", "")
+    big = fit(SERIF, int(h * 0.2), raw + "," * (len(raw) // 3), w * 0.86)
+    suf = fit(SANS_B, int(h * 0.07), spec.get("suffix", ""), w * 0.86)
+    cap = fit(SANS_M, int(h * 0.045), spec.get("title", ""), w * 0.86)
     try:
         target = float(raw)
     except ValueError:

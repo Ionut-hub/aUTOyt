@@ -12,44 +12,76 @@ def _ts(v):
     return f"{int(v // 3600)}:{int(v % 3600 // 60):02d}:{v % 60:05.2f}"
 
 
+WEAK = {"a", "an", "the", "of", "to", "in", "on", "at", "by", "for", "and", "or", "but", "is", "was", "were", "are",
+        "her", "his", "their", "its", "my", "your", "our", "with", "from", "into", "that", "this", "as", "be", "had",
+        "has", "have", "not", "no", "than", "then", "so", "if", "who", "which", "would", "could", "will", "can"}
+
+
 def _chunks(text, max_words):
+    """Split a sentence into caption lines; never end a line on a weak word ("the", "of", "is"...)."""
     words = text.split()
     out, cur = [], []
-    for w in words:
+    weak = lambda w: re.sub(r"[^a-z']", "", w.lower()) in WEAK
+    for i, w in enumerate(words):
         cur.append(w)
-        if len(cur) >= max_words or (len(cur) >= max(3, max_words - 3) and re.search(r"[,;:]$", w)):
+        brk = len(cur) >= max_words or (len(cur) >= max(3, max_words - 3) and re.search(r"[,;:]$", w))
+        # a line may grow by up to 2 words rather than end on a weak word
+        if brk and i < len(words) - 1 and weak(w) and len(cur) < max_words + 2:
+            continue
+        if brk and i < len(words) - 1:
             out.append(cur)
             cur = []
     if cur:
-        if out and len(cur) <= 2:
+        if out and len(cur) <= 2 and len(out[-1]) + len(cur) <= max_words + 2:
             out[-1] += cur
         else:
             out.append(cur)
     return [" ".join(c) for c in out]
 
 
-def make_ass(timeline, out, W, H, short=False):
+def _esc(t):
+    return t.replace("{", "(").replace("}", ")").replace("\\", "/")
+
+
+def make_ass(timeline, out, W, H, short=False, hook=None, hook_dur=2.8):
+    """Long: calm 2-line max captions at the bottom. Short: big centred word-by-word captions (the spoken word lights
+    up in gold) + a hook title at the top for the first seconds."""
     if short:
-        style = (f"Style: S,Inter Display Black,{int(H * 0.042)},&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,"
-                 f"0,0,0,0,100,100,0,0,1,{int(H * 0.0045)},2,5,60,60,0,1")
-        max_words = 4
+        style = (f"Style: S,Inter Display Black,{int(H * 0.043)},&H00FFFFFF,&H0000D7FF,&H00000000,&H64000000,"
+                 f"0,0,0,0,100,100,0,0,1,{int(H * 0.0048)},2,5,70,70,0,1\n"
+                 f"Style: H,Inter Display Black,{int(H * 0.05)},&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,"
+                 f"0,0,0,0,100,100,0,0,3,{int(H * 0.012)},0,8,80,80,{int(H * 0.13)},1")
+        max_words = 3
     else:
-        style = (f"Style: S,Inter Display,{int(H * 0.046)},&H00F2F2F2,&H000000FF,&H00101010,&H80000000,"
-                 f"-1,0,0,0,100,100,0.5,0,1,{H * 0.0028:.1f},1.5,2,160,160,{int(H * 0.065)},1")
-        max_words = 8
+        style = (f"Style: S,Inter Display,{int(H * 0.045)},&H00F2F2F2,&H000000FF,&H00101010,&H80000000,"
+                 f"-1,0,0,0,100,100,0.5,0,1,{H * 0.0028:.1f},1.5,2,200,200,{int(H * 0.06)},1")
+        max_words = 9
     ev = []
+    if short and hook:
+        ev.append(f"Dialogue: 1,{_ts(0)},{_ts(hook_dur)},H,,0,0,0,,{{\\fad(0,250)\\fscx60\\fscy60"
+                  f"\\t(0,160,\\fscx108\\fscy108)\\t(160,260,\\fscx100\\fscy100)}}{_esc(hook.upper())}")
     for s in timeline["sentences"]:
         parts = _chunks(s["text"], max_words)
-        total_chars = sum(len(p) for p in parts) or 1
+        total_chars = sum(len(p) + 1 for p in parts) or 1
         t = s["start"]
         dur = s["end"] - s["start"]
         for p in parts:
-            d = dur * len(p) / total_chars
-            text = p.upper() if short else p
-            if short:
-                pos = f"{{\\pos({W // 2},{int(H * 0.72)})\\fscx80\\fscy80\\t(0,90,\\fscx100\\fscy100)}}"
-                text = pos + text
-            ev.append(f"Dialogue: 0,{_ts(t)},{_ts(t + d - 0.02)},S,,0,0,0,,{text}")
+            d = dur * (len(p) + 1) / total_chars
+            if not short:
+                ev.append(f"Dialogue: 0,{_ts(t)},{_ts(t + d - 0.02)},S,,0,0,0,,{_esc(p)}")
+                t += d
+                continue
+            words = p.upper().split()
+            wl = [len(w) + 1 for w in words]
+            tw = t
+            pos = f"\\pos({W // 2},{int(H * 0.70)})"
+            for k, w in enumerate(words):
+                wd = d * wl[k] / sum(wl)
+                txt = " ".join((f"{{\\c&H0000D7FF&}}{_esc(x)}{{\\c&H00FFFFFF&}}" if j == k else _esc(x))
+                               for j, x in enumerate(words))
+                pop = "\\fscx82\\fscy82\\t(0,90,\\fscx100\\fscy100)" if k == 0 else ""
+                ev.append(f"Dialogue: 0,{_ts(tw)},{_ts(tw + wd - 0.01)},S,,0,0,0,,{{{pos}{pop}}}{txt}")
+                tw += wd
             t += d
     hdr = f"""[Script Info]
 ScriptType: v4.00+

@@ -190,6 +190,25 @@ def main():
             when = None  # slot already passed while rendering: publish right away
         log.info("Publish time from package: %s", when or "now")
 
+    if pkg.get("short_only"):
+        # a stand-alone Short that sends viewers to a long video already on the channel ("long_link")
+        from .kit import build as kit
+        _, short_mp4, _, qa_report = kit.make_checked(pkg, work, kinds=("short",))
+        if args.no_upload:
+            log.info("Rendered: %s (no upload)", short_mp4)
+            return
+        s = pkg["short"]
+        short_desc = f"Watch the full documentary: {pkg['long_link']}\n\n{s['description']}"
+        short_title = s["title"] if "#shorts" in s["title"].lower() else (s["title"][:90] + " #shorts")
+        short_id = yt.upload(short_mp4, short_title, short_desc, pkg.get("tags", []), when,
+                             private=bool(pkg.get("review")))
+        os.makedirs("data", exist_ok=True)
+        json.dump({"title": short_title, "short": f"https://youtube.com/shorts/{short_id}", "long": pkg["long_link"],
+                   "qa": qa_report, "publish_at": when.isoformat() if when else "now",
+                   "uploaded_at": dt.datetime.now(tz).isoformat()}, open("data/last_short.json", "w"), indent=1)
+        log.info("Done. Short: https://youtube.com/shorts/%s", short_id)
+        return
+
     if pkg.get("engine") == "kit":
         # cloud video kit: Kokoro voice, illustrated scenes, subtitles (see autoyt/kit/)
         from .kit import build as kit

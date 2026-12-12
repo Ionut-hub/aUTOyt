@@ -55,6 +55,8 @@ class Shot:
         z0, z1 = {"in": (1.0, 1.18), "out": (1.18, 1.0), "left": (1.12, 1.12), "right": (1.12, 1.12),
                   "up": (1.1, 1.14), "down": (1.14, 1.1)}.get(move, (1.0, 1.15))
         z = z0 + (z1 - z0) * p
+        if self.d.get("punch"):
+            z *= 1 + 0.06 * (1 - ease(t / 0.35))  # small snap-in at the cut
         cw, ch = W * base / z, H * base / z
         fx, fy = self.d.get("focus", [0.5, 0.5])
         mx, my = iw - cw, ih - ch
@@ -101,6 +103,17 @@ def _fx(frame, fx, t, W, H, seed):
         for i in range(n):
             cv2.line(layer, (int(x[i]), int(y[i])), (int(x[i] + 0.25 * L[i]), int(y[i] + L[i])), (200, 205, 210), 1, cv2.LINE_AA)
         frame = cv2.add(frame, (layer * 0.45).astype(np.uint8))
+    if "snow" in fx:
+        n = 220
+        bx, ph = rng.uniform(0, 1, n) * W, rng.uniform(0, 1, n) * H
+        sp = rng.uniform(0.05, 0.16, n) * H
+        sz = rng.uniform(1.2, 3.6, n) * (min(W, H) / 1080)
+        layer = np.zeros_like(frame)
+        y = (ph + sp * t) % H
+        x = (bx + np.sin(t * 0.8 + ph) * 25 + t * 12) % W
+        for i in range(n):
+            cv2.circle(layer, (int(x[i]), int(y[i])), max(1, int(sz[i])), (235, 235, 240), -1, cv2.LINE_AA)
+        frame = cv2.add(frame, (layer * 0.7).astype(np.uint8))
     if "dust" in fx or "fireflies" in fx:
         ff = "fireflies" in fx
         n = 40 if ff else 30
@@ -148,7 +161,13 @@ def _render_chunk(args):
                           "-r", str(FPS), "-i", "-", *vf, "-c:v", "libx264", "-preset", preset, "-crf", str(crf),
                           "-threads", "2", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
     k = 0
-    active = {}
+    # long video: soft dark gradient behind the captions so they stay readable on bright pictures
+    shade = None
+    if ass and not short:
+        g = np.ones((H, 1, 1), np.float32)
+        y0 = int(H * 0.74)
+        g[y0:, 0, 0] = 1 - 0.45 * ((np.arange(H - y0) / (H - y0)) ** 1.3)
+        shade = g
     for f in range(f0, f1):
         t = f / FPS
         while k < len(shots) and shots[k].start <= t:
@@ -160,12 +179,15 @@ def _render_chunk(args):
         if k >= 2:
             prev = shots[k - 2]
             dt = t - cur.start
-            if dt < XF:
+            xf = cur.d.get("xf", XF)
+            if dt < xf:
                 pf = prev.frame(t - prev.start)
                 pf = _fx(pf, prev.d.get("fx"), t - prev.start, W, H, prev.d.get("seed", 0))
-                fr = cv2.addWeighted(pf, 1 - ease(dt / XF), fr, ease(dt / XF), 0)
+                fr = cv2.addWeighted(pf, 1 - ease(dt / xf), fr, ease(dt / xf), 0)
             elif prev.img is not None or prev.cap is not None:
                 prev.close()
+        if shade is not None:
+            fr = (fr * shade).astype(np.uint8)
         fr = np.clip(fr.astype(np.int16) + grain[f % 6], 0, 255).astype(np.uint8)
         if ov is not None:
             fr = _overlay(fr, ov, t, ov_t[0], ov_t[1], W, H, short)

@@ -45,7 +45,21 @@ def say(text, speed=0.94):
     return samples.astype(np.float32)
 
 
-def narrate(sections, out_wav, timeline_json, lead_in=1.2, gap=0.55, section_gap=1.4, speed=0.9, tail=4.0):
+def pause_after(sent, gap):
+    """Natural storytelling rhythm: a beat after questions and short dramatic lines, less after plain ones."""
+    words = len(sent.split())
+    if sent.endswith("?"):
+        return gap * 1.45
+    if sent.endswith("!") or words <= 5:
+        return gap * 1.5
+    if sent.endswith(("...", "\u2026")):
+        return gap * 1.7
+    if words >= 22:
+        return gap * 1.1
+    return gap * 0.85
+
+
+def narrate(sections, out_wav, timeline_json, lead_in=0.6, gap=0.55, section_gap=1.3, speed=0.93, tail=4.0):
     """sections: list of narration strings. Returns timeline dict."""
     audio = [np.zeros(int(lead_in * SR), np.float32)]
     t = lead_in
@@ -53,11 +67,13 @@ def narrate(sections, out_wav, timeline_json, lead_in=1.2, gap=0.55, section_gap
     for si, text in enumerate(sections):
         s0 = t
         for k, sent in enumerate(sentences(text)):
-            clip = say(sent, speed)
+            # short dramatic lines a touch slower, so they land
+            clip = say(sent, speed * (0.95 if len(sent.split()) <= 6 else 1.0))
             d = len(clip) / SR
             tl["sentences"].append({"section": si, "text": sent, "start": round(t, 3), "end": round(t + d, 3)})
-            audio += [clip, np.zeros(int(gap * SR), np.float32)]
-            t += d + gap
+            g = pause_after(sent, gap)
+            audio += [clip, np.zeros(int(g * SR), np.float32)]
+            t += d + g
             print(f"  [{si}.{k}] {d:5.1f}s {sent[:60]}", flush=True)
         if si < len(sections) - 1:
             audio.append(np.zeros(int(section_gap * SR), np.float32))
