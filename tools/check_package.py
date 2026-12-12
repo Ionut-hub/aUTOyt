@@ -42,6 +42,21 @@ if p.get("engine") == "kit":
     kit = p.get("kit") or {}
 
     def chk(sc, where):
+        # ion (2026-12-12): no drawn/animated scenes any more, only real photos or realistic AI images
+        if not (sc.get("ai") or sc.get("photo")):
+            errs.append(f"{where}: needs \"ai\" (realistic AI picture prompt) or \"photo\" (Commons search)")
+            return
+        if sc.get("ai") and len(sc["ai"].split()) < 8:
+            errs.append(f"{where}: ai prompt too short, describe the shot (subject, place, time, light, camera)")
+        for x in sc.get("fx", []):
+            if x not in FX:
+                errs.append(f"{where}: fx {x}")
+        for x in sc.get("amb", []):
+            if x not in AMB:
+                errs.append(f"{where}: amb {x}")
+        if sc.get("move", "in") not in MOVES:
+            errs.append(f"{where}: move {sc.get('move')}")
+        return
         if sc.get("sky", "day") not in SKY:
             errs.append(f"{where}: sky {sc.get('sky')}")
         if sc.get("special") and sc["special"] not in SPECIAL:

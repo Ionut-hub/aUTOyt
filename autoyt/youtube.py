@@ -236,6 +236,27 @@ class YouTube:
         log.info("Published https://youtu.be/%s", vid)
         return "public"
 
+    def make_private(self, vid: str = None, title: str = None) -> str:
+        """Take a video down to private (nothing is deleted). By id, or by exact title among our latest uploads."""
+        self._fresh()
+        if not vid and title:
+            r = self.yt.playlistItems().list(part="snippet", playlistId=self.uploads_playlist, maxResults=50).execute()
+            vid = next((i["snippet"]["resourceId"]["videoId"] for i in r.get("items", [])
+                        if i["snippet"]["title"].strip() == title.strip()), None)
+        if not vid:
+            log.warning("make_private: %s not found", title)
+            return "not found"
+        cur = self.yt.videos().list(part="status", id=vid).execute()["items"]
+        if not cur:
+            return "not found"
+        st = dict(cur[0]["status"])
+        body = {"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                                      "containsSyntheticMedia": True, "embeddable": True,
+                                      "publicStatsViewable": True, "license": "youtube"}}
+        self.yt.videos().update(part="status", body=body).execute()
+        log.info("Made private: https://youtu.be/%s (was %s)", vid, st.get("privacyStatus"))
+        return vid
+
     def unschedule(self, vid: str):
         """Take a scheduled (not yet public) video out of the schedule: it stays private, nothing is deleted."""
         self._fresh()

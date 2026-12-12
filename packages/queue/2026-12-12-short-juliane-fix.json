@@ -1,0 +1,117 @@
+{
+ "short_only": true,
+ "slot": "main",
+ "engine": "kit",
+ "review": true,
+ "take_down_titles": [
+  "11 Days Alone in the Amazon at 17 #shorts"
+ ],
+ "long_link": "https://youtu.be/u4E5xGllEpc",
+ "topic": "Juliane Koepcke: the 11-day walk (second Short for our best story)",
+ "why_this_topic": "Our Short 'She Fell 3 km From the Sky and Lived' is the channel's best video by far (1,250 views, 67% average view, 3 of 4 subscribers); its long video has only 4 views, so a second Short with a new angle sends viewers there.",
+ "title": "11 Days Alone in the Amazon at 17 #shorts",
+ "music_mood": "tense",
+ "tags": [
+  "juliane koepcke",
+  "amazon survival",
+  "plane crash survivor",
+  "lansa 508",
+  "true story",
+  "survival story",
+  "documentary",
+  "shorts"
+ ],
+ "short": {
+  "title": "11 Days Alone in the Amazon at 17 #shorts",
+  "hook_text": "11 days alone",
+  "description": "Christmas Eve 1971: her plane broke apart over the Amazon. She was 17, alone, and had one sandal. #shorts #truestory #survival #amazon #history",
+  "narration": "For eleven days, a seventeen-year-old girl walked through the Amazon, alone. On Christmas Eve, 1971, her plane was torn apart by lightning. Juliane Koepcke fell three kilometres, still strapped to her seat. She woke up on the jungle floor. Broken collarbone. One sandal. No glasses. Above her, search planes flew over the canopy, but no one could see her. So she did what her father had taught her. Find water, and follow it downstream. Day after day, she waded through rivers full of caimans and stingrays. On the tenth day, she found a boat, and a small hut. And then, she heard voices. How she survived is in the full documentary on our channel. Like and subscribe for more true stories.",
+  "visual_queries": [
+   "Amazon rainforest"
+  ]
+ },
+ "kit": {
+  "short_scenes": [
+   {
+    "ai": "A teenage girl in a torn short summer dress seen from behind, walking alone through dense Amazon rainforest, shafts of sunlight through the canopy, 1970s",
+    "amb": [
+     "jungle"
+    ]
+   },
+   {
+    "ai": "A 1960s four-engine propeller airliner flying into a violent thunderstorm over the Amazon rainforest, lightning striking near the wing, dark towering storm clouds",
+    "amb": [
+     "rain",
+     "thunder"
+    ],
+    "say": "her plane was torn apart",
+    "fx": [
+     "rain"
+    ]
+   },
+   {
+    "ai": "Looking straight down from very high above the endless Amazon rainforest canopy through grey storm clouds, a row of three airplane seats falling toward the trees, dizzying height",
+    "amb": [
+     "wind"
+    ],
+    "say": "fell three kilometres"
+   },
+   {
+    "ai": "A row of three broken airplane seats lying on the muddy rainforest floor among giant leaves and tree roots, morning mist, raindrops, no people",
+    "amb": [
+     "jungle"
+    ],
+    "say": "woke up on the jungle floor"
+   },
+   {
+    "ai": "Close-up of a single worn leather sandal lying in the mud of the rainforest floor among fallen leaves, raindrops, dim green light",
+    "amb": [
+     "jungle"
+    ],
+    "say": "one sandal"
+   },
+   {
+    "ai": "A small search airplane flying low over a vast unbroken green rainforest canopy, seen from below through a gap in the leaves, overcast sky",
+    "amb": [
+     "jungle"
+    ],
+    "say": "search planes flew over"
+   },
+   {
+    "ai": "A narrow clear jungle stream winding through dense Amazon rainforest over stones and roots, soft morning light, no people",
+    "amb": [
+     "jungle"
+    ],
+    "say": "find water"
+   },
+   {
+    "ai": "A teenage girl in a dress seen from behind, wading waist-deep through a brown Amazon river, jungle on both banks, the eyes of a caiman at the water surface nearby",
+    "amb": [
+     "jungle"
+    ],
+    "say": "waded through rivers"
+   },
+   {
+    "ai": "A small wooden boat with an outboard motor tied at the muddy bank of an Amazon river beside a simple wooden hut on stilts, late afternoon light",
+    "amb": [
+     "jungle"
+    ],
+    "say": "found a boat"
+   },
+   {
+    "ai": "Three Peruvian forest workers in 1970s work clothes walking along a jungle riverbank at dusk, warm lantern light, seen from a distance",
+    "amb": [
+     "jungle"
+    ],
+    "say": "she heard voices"
+   },
+   {
+    "ai": "Aerial view of the Amazon river winding through endless rainforest at sunrise, mist rising from the trees, golden light",
+    "amb": [
+     "jungle"
+    ],
+    "say": "full documentary"
+   }
+  ]
+ }
+}

@@ -200,6 +200,8 @@ def main():
         s = pkg["short"]
         short_desc = f"Watch the full documentary: {pkg['long_link']}\n\n{s['description']}"
         short_title = s["title"] if "#shorts" in s["title"].lower() else (s["title"][:90] + " #shorts")
+        for t in pkg.get("take_down_titles") or []:  # a published version with errors goes back to private
+            yt.make_private(title=t)
         review = pkg.get("review", True)  # always private first: a Claude session watches it, then it goes public
         short_id = yt.upload(short_mp4, short_title, short_desc, pkg.get("tags", []), None if review else when,
                              private=review)

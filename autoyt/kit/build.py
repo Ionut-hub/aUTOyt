@@ -22,8 +22,18 @@ GDUR = {"date": 5.5, "stat": 6.0, "map": 8.0, "timeline": 9.0}
 MOVES = ["in", "left", "out", "right", "in", "up", "out", "down"]
 
 
+STYLE = {}
+
+
 def _render_scenes(items, out_dir):
     os.makedirs(out_dir, exist_ok=True)
+    med = [it for it in items if it["spec"].get("ai") or it["spec"].get("photo")]
+    if med:
+        from . import media
+        media.render(med, out_dir, STYLE.get("style"))
+    items = [it for it in items if it not in med]
+    if not items:
+        return
     spec_file = os.path.join(out_dir, "specs.json")
     json.dump(items, open(spec_file, "w"))
     env = dict(os.environ)
@@ -102,9 +112,10 @@ def _cued(items, timeline, t0, t1, si=None, min_dur=1.2):
 
 
 def _img_shot(sc, sid, path, start, dur, n):
+    real = bool(sc.get("ai") or sc.get("photo"))
     return {"kind": "img", "path": path, "start": start, "dur": dur, "move": sc.get("move", MOVES[n % len(MOVES)]),
-            "fx": sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
-            "amb": sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"] if "jungle" in (sc.get("layers") or []) or sc.get("floor") else ["wind"]),
+            "fx": sc.get("fx") if real else sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
+            "amb": sc.get("amb") if real else sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"] if "jungle" in (sc.get("layers") or []) or sc.get("floor") else ["wind"]),
             "focus": sc.get("focus", [0.5, 0.5]), "seed": n, "say": sc.get("say", "")}
 
 
@@ -212,6 +223,7 @@ def _mux(video, audio_m4a, out):
 
 
 def make_long(pkg, work):
+    STYLE["style"] = pkg.get("style")
     W, H = 1920, 1080
     voice, tlf = os.path.join(work, "voice.wav"), os.path.join(work, "timeline.json")
     if not os.path.exists(tlf):
@@ -239,6 +251,7 @@ def make_long(pkg, work):
 
 
 def make_short(pkg, work, with_shots=False):
+    STYLE["style"] = pkg.get("style")
     W, H = 1080, 1920
     sw = os.path.join(work, "short")
     os.makedirs(sw, exist_ok=True)
@@ -258,8 +271,8 @@ def make_short(pkg, work, with_shots=False):
         items.append({"id": sid, "w": int(W * 1.2), "h": int(H * 1.2), "spec": spec})
         shots.append({"kind": "img", "path": os.path.join(sw, "scenes", sid + ".png"), "start": st[k], "dur": st[k + 1] - st[k],
                       "move": sc.get("move", ["in", "out"][k % 2]),
-                      "fx": sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
-                      "amb": sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"]),
+                      "fx": sc.get("fx") if (sc.get("ai") or sc.get("photo")) else sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
+                      "amb": sc.get("amb") if (sc.get("ai") or sc.get("photo")) else sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"]),
                       "focus": sc.get("focus", [0.5, 0.5]), "seed": 100 + k, "xf": 0.3,
                       "sfx": "impact" if k == 0 else None, "say": sc.get("say", "")})
     _render_scenes(items, os.path.join(sw, "scenes"))
@@ -276,6 +289,7 @@ def make_short(pkg, work, with_shots=False):
 
 
 def make_thumbnails(pkg, work):
+    STYLE["style"] = pkg.get("style")
     td = os.path.join(work, "thumb_scenes")
     items = [{"id": f"t{k}", "w": 1920, "h": 1080, "spec": dict(sc, seed=sc.get("seed", 50 + k))}
              for k, sc in enumerate(pkg["kit"]["thumb_scenes"])]
