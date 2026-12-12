@@ -46,18 +46,22 @@ def ai_image(prompt, w, h, seed, style=None):
     urls = [f"https://image.pollinations.ai/prompt/{q}?width={gw}&height={gh}&seed={seed}&model=flux&nologo=true&private=true",
             f"https://gen.pollinations.ai/image/{q}?width={gw}&height={gh}&seed={seed}&model=flux&nologo=true"]
     headers = {"Authorization": f"Bearer {token}"} if token else {}
-    for attempt in range(7):
+    r_status = 0
+    for attempt in range(8):
         url = urls[attempt % 2] if attempt >= 2 else urls[0]
         try:
             r = _s.get(url, timeout=150, headers=headers)
+            r_status = r.status_code
             if r.status_code == 200:
                 im = _ok_image(r.content)
                 if im is not None:
                     return im
             log.warning("AI image attempt %d: HTTP %s (%d bytes)", attempt + 1, r.status_code, len(r.content))
         except requests.RequestException as e:
+            r_status = 0
             log.warning("AI image attempt %d failed: %s", attempt + 1, e)
-        time.sleep(min(60, 8 * (attempt + 1)))
+        # 401/402/429 = the free tier wants us to slow down: wait longer
+        time.sleep(min(90, (25 if r_status in (401, 402, 429) else 8) * (attempt + 1)))
     return None
 
 
@@ -157,7 +161,7 @@ def _fetch(it, style):
     return None, None, time.time() - t0
 
 
-def render(items, out_dir, style=None, workers=int(os.environ.get("AI_WORKERS", "3"))):
+def render(items, out_dir, style=None, workers=int(os.environ.get("AI_WORKERS", "1"))):
     """items: [{id, w, h, spec}] with spec.ai / spec.photo. Writes out_dir/<id>.png (a few in parallel)."""
     from concurrent.futures import ThreadPoolExecutor
     os.makedirs(out_dir, exist_ok=True)
@@ -166,6 +170,14 @@ def render(items, out_dir, style=None, workers=int(os.environ.get("AI_WORKERS", 
     todo = [it for it in items if not os.path.exists(os.path.join(out_dir, it["id"] + ".png"))]
     with ThreadPoolExecutor(max(1, workers)) as ex:
         got = dict(zip([it["id"] for it in todo], ex.map(lambda it: _fetch(it, style), todo)))
+    # second chance for pictures the provider refused (rate limits pass after a pause)
+    for it in todo:
+        if got[it["id"]][0] is None:
+            time.sleep(45)
+            im, src, secs = _fetch(it, style)
+            if im is not None:
+                got[it["id"]] = (im, src + " (retry)", secs)
+    ok = [got[i][0] for i in got if got[i][0] is not None]
     prev = None
     for it in items:
         path = os.path.join(out_dir, it["id"] + ".png")
@@ -175,6 +187,8 @@ def render(items, out_dir, style=None, workers=int(os.environ.get("AI_WORKERS", 
         im, src, secs = got[it["id"]]
         if im is None and prev:
             im, src = cv2.imread(prev), "FALLBACK: previous picture reused"
+        if im is None and ok:  # nothing before it (e.g. first thumbnail): use the next good picture
+            im, src = ok[0], "FALLBACK: first good picture reused"
         if im is None:
             raise RuntimeError(f"No picture for scene {it['id']}: {it['spec']}")
         cv2.imwrite(path, grade(fit(im, it["w"], it["h"])))
