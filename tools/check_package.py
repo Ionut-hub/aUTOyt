@@ -64,8 +64,8 @@ if p.get("engine") == "kit":
     if not p.get("short_only") and len(sc_all) != len(p.get("sections", [])):
         errs.append("kit.scenes needs one list of scenes per section")
     for i, lst in enumerate(sc_all):
-        if not 5 <= len(lst) <= 12:
-            errs.append(f"kit.scenes[{i}]: need 5-12 scenes (a new picture about every 8-12 s)")
+        if not (2 if i == len(sc_all) - 1 else 5) <= len(lst) <= 14:
+            errs.append(f"kit.scenes[{i}]: need 5-14 scenes, one per idea (the last, short outro section: 2+)")
         for j, sc in enumerate(lst):
             chk(sc, f"kit.scenes[{i}][{j}]")
     if not 6 <= len(kit.get("short_scenes", [])) <= 14:

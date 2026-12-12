@@ -156,6 +156,14 @@ def _plan(sections_scenes, section_graphics, timeline, scene_dir, work, W, H):
             n += 1
         # trim overlaps (a picture never runs under a later shot)
     shots.sort(key=lambda x: x["start"])
+    # no flicker: a picture shorter than 1.5 s is dropped and the shot before it simply runs longer
+    keep = []
+    for k, sh in enumerate(shots):
+        nxt = shots[k + 1]["start"] if k + 1 < len(shots) else timeline["total"]
+        if keep and sh["kind"] == "img" and nxt - sh["start"] < 1.5:
+            continue
+        keep.append(sh)
+    shots = keep
     for a, b in zip(shots, shots[1:]):
         a["dur"] = max(0.5, b["start"] - a["start"])
     if shots:
