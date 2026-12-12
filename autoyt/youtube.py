@@ -181,7 +181,7 @@ class YouTube:
             # No age restriction and no paid promotion are YouTube's defaults:
             # we simply never set contentRating.ytRating or paid product placement.
         }
-        self.__init__()  # fresh connection + token: the old one may be stale after a long render
+        self._fresh()  # fresh connection + token: the old one may be stale after a long render
         media = MediaFileUpload(path, chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
         req = self.yt.videos().insert(part="snippet,status", body=body, media_body=media,
                                       notifySubscribers=True)
@@ -211,7 +211,19 @@ class YouTube:
             self.thumbnail_status = self.set_thumbnail(vid, thumbnail)
         return vid
 
+    def _fresh(self):
+        """New connection + token: after a long render the old keep-alive socket is dead (BrokenPipe)."""
+        for k in range(4):
+            try:
+                self.__init__()
+                return
+            except (OSError, httplib2.HttpLib2Error) as e:
+                log.warning("Reconnect failed (%s), retry %d", e, k + 1)
+                time.sleep(2 ** k)
+        self.__init__()
+
     def make_public(self, vid: str) -> str:
+        self._fresh()
         cur = self.yt.videos().list(part="status", id=vid).execute()["items"]
         if not cur:
             return "not found"
@@ -226,6 +238,7 @@ class YouTube:
 
     def unschedule(self, vid: str):
         """Take a scheduled (not yet public) video out of the schedule: it stays private, nothing is deleted."""
+        self._fresh()
         try:
             cur = self.yt.videos().list(part="status", id=vid).execute()["items"]
             if not cur:
