@@ -32,7 +32,12 @@ def main():
             info["status"] = "held"
         elif verdict and verdict.get("decision") == "publish" or (not verdict and age_h >= FALLBACK_HOURS):
             yt = yt or YouTube()
-            res = [yt.make_public(v) for v in (info.get("long_id"), info["short_id"]) if v]
+            at = dt.datetime.fromisoformat(verdict["at"]) if verdict and verdict.get("at") else None
+            if at and at > now + dt.timedelta(minutes=20):
+                # reviewed and fine: goes public by itself at the best hour for the audience
+                res = [yt.schedule(v, at) for v in (info.get("long_id"), info["short_id"]) if v]
+            else:
+                res = [yt.make_public(v) for v in (info.get("long_id"), info["short_id"]) if v]
             info["status"] = "published" if verdict else "published_without_review"
             info["published_at"] = now.isoformat()
             info["publish_result"] = res

@@ -257,6 +257,17 @@ class YouTube:
         log.info("Made private: https://youtu.be/%s (was %s)", vid, st.get("privacyStatus"))
         return vid
 
+    def schedule(self, vid: str, when) -> str:
+        """Private now, public automatically at `when` (YouTube publishAt)."""
+        self._fresh()
+        body = {"id": vid, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                                      "containsSyntheticMedia": True, "embeddable": True,
+                                      "publicStatsViewable": True, "license": "youtube",
+                                      "publishAt": when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")}}
+        self.yt.videos().update(part="status", body=body).execute()
+        log.info("Scheduled https://youtu.be/%s for %s", vid, when.isoformat())
+        return "scheduled " + when.isoformat()
+
     def unschedule(self, vid: str):
         """Take a scheduled (not yet public) video out of the schedule: it stays private, nothing is deleted."""
         self._fresh()
