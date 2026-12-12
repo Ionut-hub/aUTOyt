@@ -92,7 +92,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
           python -m autoyt.context data/context.json || true
-          git add data packages thumbnails review || true
+          for d in data packages thumbnails review; do [ -e "$d" ] && git add "$d"; done || true
           git commit -qm "context update" || true
           git pull --rebase -q || true
           git push -q || true

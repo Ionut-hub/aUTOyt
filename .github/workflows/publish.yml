@@ -36,7 +36,7 @@ jobs:
           python -m autoyt.publish
           git config user.name "aUTOyt bot"
           git config user.email "actions@users.noreply.github.com"
-          git add review data || true
+          for d in review data; do [ -e "$d" ] && git add "$d"; done || true
           git commit -qm "publish after review" || exit 0
           git pull --rebase -q || true
           git push -q
