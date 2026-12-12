@@ -243,12 +243,17 @@ Ken Burns motion, rain/lightning/dust effects, ambience sounds). `visual_queries
 required by the schema but not used. Give:
 ```
 "kit": {
-  "scenes": [[scene, ...], ...],   // one list per section, 5-12 scenes each (a new picture every ~8-12 s; the renderer
-                                   // also changes the framing of a picture every ~7 s, every ~4 s in the first 40 s)
-  "short_scenes": [scene x 8-16],  // vertical, the Short's story in order (cut every ~2.5 s automatically)
+  "scenes": [[scene, ...], ...],   // one list per section, 5-12 scenes each: ONE PICTURE PER IDEA of the narration
+  "short_scenes": [scene x 6-14],  // vertical, one picture per idea of the Short's narration
   "thumb_scenes": [scene x 3]      // A: subject on the RIGHT (text goes left), B: subject LEFT, C: subject top/middle
 }
 ```
+EVERY scene (except the first of a list) has `"say": "<3-6 words copied exactly from the narration>"`: the picture
+appears the moment those words are spoken and stays until the next scene's words. So the picture always shows what
+the voice is saying, and it changes only when the story moves to something new (never on a timer). Draw exactly
+that moment: "her plane was torn apart" -> storm + broken burning plane; "she woke up on the jungle floor" -> seats +
+girl lying under the canopy. Graphics can also carry "say" (else they appear when their value is spoken).
+check_package.py rejects a "say" that is not in the narration or out of order.
 A scene is either a landscape or a special:
 - landscape: `{"sky": day|dawn|dusk|night|storm|overcast|green, "layers": [back...front], "props": [...],
   "floor": true (big foreground leaves), "rays": true (sun rays), "horizon": 0.62, "sunx": 0.68, "moon": false,

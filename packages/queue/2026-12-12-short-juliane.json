@@ -1,0 +1,312 @@
+{
+ "short_only": true,
+ "slot": "main",
+ "engine": "kit",
+ "publish_now": true,
+ "review": false,
+ "long_link": "https://youtu.be/u4E5xGllEpc",
+ "topic": "Juliane Koepcke: the 11-day walk (second Short for our best story)",
+ "why_this_topic": "Our Short 'She Fell 3 km From the Sky and Lived' is the channel's best video by far (1,250 views, 67% average view, 3 of 4 subscribers); its long video has only 4 views, so a second Short with a new angle sends viewers there.",
+ "title": "11 Days Alone in the Amazon at 17 #shorts",
+ "music_mood": "tense",
+ "tags": [
+  "juliane koepcke",
+  "amazon survival",
+  "plane crash survivor",
+  "lansa 508",
+  "true story",
+  "survival story",
+  "documentary",
+  "shorts"
+ ],
+ "short": {
+  "title": "11 Days Alone in the Amazon at 17 #shorts",
+  "hook_text": "11 days alone",
+  "description": "Christmas Eve 1971: her plane broke apart over the Amazon. She was 17, alone, and had one sandal. #shorts #truestory #survival #amazon #history",
+  "narration": "For eleven days, a seventeen-year-old girl walked through the Amazon, alone. On Christmas Eve, 1971, her plane was torn apart by lightning. Juliane Koepcke fell three kilometres, still strapped to her seat. She woke up on the jungle floor. Broken collarbone. One sandal. No glasses. Above her, search planes flew over the canopy, but no one could see her. So she did what her father had taught her. Find water, and follow it downstream. Day after day, she waded through rivers full of caimans and stingrays. On the tenth day, she found a boat, and a small hut. And then, she heard voices. How she survived is in the full documentary on our channel. Like and subscribe for more true stories.",
+  "visual_queries": [
+   "Amazon rainforest"
+  ]
+ },
+ "kit": {
+  "short_scenes": [
+   {
+    "say": "",
+    "sky": "green",
+    "layers": [
+     "jungle",
+     "junglenear"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "walk",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 0.42
+     }
+    ],
+    "horizon": 0.56,
+    "floor": true,
+    "rays": true,
+    "fx": [
+     "dust"
+    ],
+    "amb": [
+     "jungle"
+    ],
+    "move": "in"
+   },
+   {
+    "say": "her plane was torn apart",
+    "sky": "storm",
+    "layers": [
+     "mountains",
+     "jungle"
+    ],
+    "props": [
+     {
+      "t": "plane",
+      "x": 0.5,
+      "y": 0.32,
+      "size": 0.9,
+      "angle": 14,
+      "fire": true,
+      "broken": true
+     }
+    ],
+    "horizon": 0.56,
+    "fx": [
+     "rain",
+     "flash"
+    ],
+    "amb": [
+     "rain",
+     "thunder"
+    ],
+    "move": "out"
+   },
+   {
+    "say": "fell three kilometres",
+    "special": "fall",
+    "sky": "day",
+    "angle": -18,
+    "amb": [
+     "wind"
+    ],
+    "move": "in"
+   },
+   {
+    "say": "woke up on the jungle floor",
+    "sky": "green",
+    "layers": [
+     "jungle",
+     "junglenear"
+    ],
+    "props": [
+     {
+      "t": "seats",
+      "x": 0.4,
+      "y": 0.66,
+      "size": 0.3,
+      "angle": -8
+     },
+     {
+      "t": "figure",
+      "pose": "lie",
+      "x": 0.66,
+      "y": 0.66,
+      "size": 0.3
+     }
+    ],
+    "horizon": 0.56,
+    "floor": true,
+    "rays": true,
+    "amb": [
+     "jungle"
+    ],
+    "move": "down"
+   },
+   {
+    "say": "broken collarbone",
+    "sky": "overcast",
+    "layers": [
+     "junglenear"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "sit",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 0.5
+     }
+    ],
+    "horizon": 0.56,
+    "floor": true,
+    "fx": [
+     "dust"
+    ],
+    "amb": [
+     "jungle"
+    ],
+    "move": "in"
+   },
+   {
+    "say": "search planes flew over",
+    "special": "canopytop",
+    "sky": "day",
+    "amb": [
+     "jungle"
+    ],
+    "move": "out"
+   },
+   {
+    "say": "find water",
+    "sky": "green",
+    "layers": [
+     "jungle",
+     "stream"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "stand",
+      "x": 0.5,
+      "y": 0.64,
+      "size": 0.36
+     }
+    ],
+    "horizon": 0.56,
+    "rays": true,
+    "amb": [
+     "jungle"
+    ],
+    "move": "in"
+   },
+   {
+    "say": "waded through rivers",
+    "sky": "dawn",
+    "layers": [
+     "jungle",
+     "river"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "wade",
+      "x": 0.45,
+      "y": 0.7,
+      "size": 0.38
+     },
+     {
+      "t": "caiman",
+      "x": 0.75,
+      "y": 0.74,
+      "size": 0.25
+     }
+    ],
+    "horizon": 0.56,
+    "fx": [
+     "dust"
+    ],
+    "amb": [
+     "jungle"
+    ],
+    "move": "left"
+   },
+   {
+    "say": "found a boat",
+    "sky": "dusk",
+    "layers": [
+     "jungle",
+     "river"
+    ],
+    "props": [
+     {
+      "t": "hut",
+      "x": 0.4,
+      "y": 0.62,
+      "size": 0.45,
+      "light": true
+     },
+     {
+      "t": "boat",
+      "x": 0.7,
+      "y": 0.7,
+      "size": 0.3
+     }
+    ],
+    "horizon": 0.56,
+    "amb": [
+     "jungle"
+    ],
+    "move": "in"
+   },
+   {
+    "say": "she heard voices",
+    "sky": "night",
+    "layers": [
+     "jungle",
+     "river"
+    ],
+    "props": [
+     {
+      "t": "hut",
+      "x": 0.5,
+      "y": 0.62,
+      "size": 0.5,
+      "light": true
+     },
+     {
+      "t": "figure",
+      "pose": "sit",
+      "x": 0.5,
+      "y": 0.66,
+      "size": 0.25
+     }
+    ],
+    "horizon": 0.56,
+    "fx": [
+     "fireflies"
+    ],
+    "amb": [
+     "jungle"
+    ],
+    "move": "in",
+    "moon": true
+   },
+   {
+    "say": "full documentary",
+    "sky": "dawn",
+    "layers": [
+     "mountains",
+     "jungle",
+     "river"
+    ],
+    "props": [
+     {
+      "t": "figure",
+      "pose": "walk",
+      "x": 0.5,
+      "y": 0.68,
+      "size": 0.34
+     },
+     {
+      "t": "birds",
+      "x": 0.5,
+      "y": 0.25,
+      "size": 0.3,
+      "n": 5
+     }
+    ],
+    "horizon": 0.56,
+    "rays": true,
+    "amb": [
+     "jungle"
+    ],
+    "move": "out"
+   }
+  ]
+ }
+}

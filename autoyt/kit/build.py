@@ -7,6 +7,7 @@ amb [rain, thunder, jungle, wind], focus [x, y].
 """
 import json
 import logging
+import re
 import os
 import shutil
 import subprocess
@@ -38,44 +39,127 @@ def _reseed(work):
     return json.load(open(p)) if os.path.exists(p) else {}
 
 
+def _norm(t):
+    return re.sub(r"[^a-z0-9 ]+", "", re.sub(r"[-\u2014\u2013]", " ", t.lower())).split()
+
+
+def cue_time(timeline, phrase, after=0.0, si=None):
+    """Time when `phrase` is spoken (first match at or after `after`), from the sentence timeline.
+    Inside a sentence the moment is estimated from the word position. None if the phrase is not found."""
+    want = _norm(phrase)
+    if not want:
+        return None
+    for s in timeline["sentences"]:
+        if s["end"] < after or (si is not None and s.get("section") != si):
+            continue
+        words = _norm(s["text"])
+        for k in range(len(words) - len(want) + 1):
+            if words[k:k + len(want)] == want:
+                chars = [len(w) + 1 for w in words]
+                t = s["start"] + (s["end"] - s["start"]) * sum(chars[:k]) / max(1, sum(chars))
+                if k <= 1:
+                    t = s["start"]  # phrase opens the sentence: cut exactly on the sentence
+                t = max(t - 0.12, after)
+                if t >= after:
+                    return t
+    return None
+
+
+def _cued(items, timeline, t0, t1, si=None, min_dur=1.2):
+    """Start times for scenes (or graphics) that carry "say": the narration phrase they illustrate.
+    Pictures change only when the narration moves to something new. Scenes without a cue are
+    spread over the sentences between their neighbours and snapped to sentence starts."""
+    n = len(items)
+    times = [None] * n
+    last = t0
+    for k, it in enumerate(items):
+        if k == 0:
+            times[0] = t0
+            continue
+        c = cue_time(timeline, it.get("say", ""), last + min_dur, si) if it.get("say") else None
+        if c is not None and c < t1 - min_dur:
+            times[k] = c
+            last = c
+    # fill gaps: snap uncued scenes to sentence starts between the known neighbours
+    starts = [x["start"] for x in timeline["sentences"] if t0 <= x["start"] < t1 and (si is None or x.get("section") == si)]
+    k = 0
+    while k < n:
+        if times[k] is None:
+            j = k
+            while j < n and times[j] is None:
+                j += 1
+            lo = times[k - 1]
+            hi = times[j] if j < n else t1
+            cand = [x for x in starts if lo + min_dur <= x <= hi - min_dur]
+            m = j - k
+            for q in range(m):
+                ideal = lo + (hi - lo) * (q + 1) / (m + 1)
+                pick = min(cand, key=lambda x: abs(x - ideal)) if cand else ideal
+                times[k + q] = max(pick, (times[k + q - 1] or lo) + min_dur * 0.5)
+            k = j
+        k += 1
+    return times
+
+
+def _img_shot(sc, sid, path, start, dur, n):
+    return {"kind": "img", "path": path, "start": start, "dur": dur, "move": sc.get("move", MOVES[n % len(MOVES)]),
+            "fx": sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
+            "amb": sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"] if "jungle" in (sc.get("layers") or []) or sc.get("floor") else ["wind"]),
+            "focus": sc.get("focus", [0.5, 0.5]), "seed": n, "say": sc.get("say", "")}
+
+
 def _plan(sections_scenes, section_graphics, timeline, scene_dir, work, W, H):
+    """One picture per idea, shown from the moment the narration reaches it ("say" cue) until the next idea.
+    Animated graphics appear on their own cue and the picture underneath continues after them."""
     shots, items = [], []
     reseed = _reseed(work)
     n = 0
     for si, (scenes, sec) in enumerate(zip(sections_scenes, timeline["sections"])):
         s0, s1 = sec["start"], sec["end"]
         gfx = (section_graphics[si] if si < len(section_graphics) else None) or []
-        gdur = sum(GDUR.get(g.get("type"), 6) for g in gfx[:2])
-        free = (s1 - s0) - gdur
-        per = free / max(1, len(scenes))
-        seq = []
-        slots = {0: gfx[0]} if gfx else {}
-        if len(gfx) > 1:
-            slots[min(2, len(scenes) - 1)] = gfx[1]
+        st = _cued(scenes, timeline, s0, s1, si, min_dur=3.0)
+        ev = []  # (time, kind, payload)
         for k, sc in enumerate(scenes):
-            seq.append(("img", sc, per))
-            if k in slots:
-                seq.append(("gfx", slots[k], GDUR.get(slots[k].get("type"), 6)))
+            ev.append((st[k], 0, sc))
+        gt = s0 + 0.0
+        for g in gfx[:2]:
+            c = cue_time(timeline, g.get("say", "") or g.get("value", ""), gt, si) if (g.get("say") or g.get("value")) else None
+            if c is None:
+                c = st[min(1, len(st) - 1)] if gt == s0 else gt + 8
+            c = min(max(c, s0 + 1.5), s1 - GDUR.get(g.get("type"), 6) - 0.5)
+            ev.append((c, 1, g))
+            gt = c + GDUR.get(g.get("type"), 6)
+        ev.sort(key=lambda e: (e[0], e[1]))
+        cur = None  # (sc, sid, path)
         t = s0
-        last_img = None
-        for kind, sc, d in seq:
-            sid = f"s{n:03d}"
-            if kind == "img":
-                spec = {k: v for k, v in sc.items() if k not in ("move", "fx", "amb", "focus")}
+        gfx_until = -1
+        for i, (et, kind, pay) in enumerate(ev):
+            nxt = ev[i + 1][0] if i + 1 < len(ev) else s1
+            if kind == 0:
+                sid = f"s{n:03d}"
+                spec = {k: v for k, v in pay.items() if k not in ("move", "fx", "amb", "focus", "say")}
                 spec["seed"] = spec.get("seed", n * 7 + 3) + 1000 * reseed.get(sid, 0)
                 items.append({"id": sid, "w": int(W * 1.2), "h": int(H * 1.2), "spec": spec})
-                path = os.path.join(scene_dir, sid + ".png")
-                last_img = path
-                shots.append({"kind": "img", "path": path, "start": t, "dur": d, "move": sc.get("move", MOVES[n % len(MOVES)]),
-                              "fx": sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
-                              "amb": sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"] if "jungle" in (sc.get("layers") or []) or sc.get("floor") else ["wind"]),
-                              "focus": sc.get("focus", [0.5, 0.5]), "seed": n})
+                cur = (pay, sid, os.path.join(scene_dir, sid + ".png"), n)
+                start = max(et, gfx_until)
+                if nxt > start + 0.3:
+                    shots.append(_img_shot(pay, sid, cur[2], start, nxt - start, n))
             else:
-                path = os.path.join(work, f"gfx_{sid}.mp4")
-                shots.append({"kind": "clip", "path": path, "start": t, "dur": d, "gfx": sc, "bg": last_img,
-                              "fx": [], "amb": shots[-1]["amb"] if shots else [], "seed": n})
-            t += d
+                d = GDUR.get(pay.get("type"), 6)
+                sid = f"g{n:03d}"
+                shots.append({"kind": "clip", "path": os.path.join(work, f"gfx_{sid}.mp4"), "start": et, "dur": d, "gfx": pay,
+                              "bg": cur[2] if cur else None, "fx": [], "amb": shots[-1]["amb"] if shots else [], "seed": n, "sfx": "whoosh"})
+                gfx_until = et + d
+                # the picture continues after the graphic until the next idea
+                if cur and nxt > gfx_until + 0.8:
+                    shots.append(dict(_img_shot(cur[0], cur[1], cur[2], gfx_until, nxt - gfx_until, cur[3]), move="out"))
             n += 1
+        # trim overlaps (a picture never runs under a later shot)
+    shots.sort(key=lambda x: x["start"])
+    for a, b in zip(shots, shots[1:]):
+        a["dur"] = max(0.5, b["start"] - a["start"])
+    if shots:
+        shots[-1]["dur"] = max(0.5, timeline["total"] - shots[-1]["start"])
     return shots, items
 
 
@@ -133,10 +217,9 @@ def make_long(pkg, work):
     _graphics(shots, W, H)
     sec_starts = {round(x["start"], 2) for x in tl["sections"]}
     for sh in shots:
-        if sh["kind"] == "clip" or round(sh["start"], 2) in sec_starts:
+        if round(sh["start"], 2) in sec_starts:
             sh["sfx"] = "whoosh"
-    # cold open: a new framing every ~4 s for the first 40 s, then every ~7 s
-    vshots = _split(shots, lambda t0: 4.2 if t0 < 40 else 7.0, 0.5)
+    vshots = shots  # no automatic re-framing: a picture changes only when the story moves on
     ass = subs.make_ass(tl, os.path.join(work, "long.ass"), W, H)
     card = subs.like_subscribe_card(os.path.join(work, "card.png"), 1.0)
     end_s = next((s for s in reversed(tl["sentences"]) if "subscribe" in s["text"].lower()), tl["sentences"][-1])
@@ -158,23 +241,21 @@ def make_short(pkg, work, with_shots=False):
     total = min(59.0, tl["total"])
     scenes = pkg["kit"]["short_scenes"]
     reseed = _reseed(work)
-    per = total / len(scenes)
+    st = _cued(scenes, tl, 0.0, total, None, min_dur=1.6) + [total]
     shots, items = [], []
     for k, sc in enumerate(scenes):
         sid = f"v{k:02d}"
-        spec = {x: v for x, v in sc.items() if x not in ("move", "fx", "amb", "focus")}
+        spec = {x: v for x, v in sc.items() if x not in ("move", "fx", "amb", "focus", "say")}
         spec["seed"] = spec.get("seed", k * 11 + 5) + 1000 * reseed.get(sid, 0)
         items.append({"id": sid, "w": int(W * 1.2), "h": int(H * 1.2), "spec": spec})
-        shots.append({"kind": "img", "path": os.path.join(sw, "scenes", sid + ".png"), "start": k * per, "dur": per,
+        shots.append({"kind": "img", "path": os.path.join(sw, "scenes", sid + ".png"), "start": st[k], "dur": st[k + 1] - st[k],
                       "move": sc.get("move", ["in", "out"][k % 2]),
                       "fx": sc.get("fx") or (["rain", "flash"] if sc.get("sky") == "storm" else ["dust"]),
                       "amb": sc.get("amb") or (["rain", "thunder"] if sc.get("sky") == "storm" else ["jungle"]),
-                      "focus": sc.get("focus", [0.5, 0.5]), "seed": 100 + k, "xf": 0.25, "punch": True,
-                      "sfx": "impact" if k == 0 else "whoosh"})
+                      "focus": sc.get("focus", [0.5, 0.5]), "seed": 100 + k, "xf": 0.3,
+                      "sfx": "impact" if k == 0 else None, "say": sc.get("say", "")})
     _render_scenes(items, os.path.join(sw, "scenes"))
-    # fast Short pacing: a new picture or framing every ~2.5 s, hard-ish cuts with a small punch-in
-    ashots = shots  # ambience follows the pictures, not the framings
-    shots = _split(shots, 2.6, 0.12, punch=True)
+    ashots = shots
     hook = pkg["short"].get("hook_text") or ""
     ass = subs.make_ass(tl, os.path.join(sw, "short.ass"), W, H, short=True, hook=hook)
     card = subs.like_subscribe_card(os.path.join(sw, "card.png"), 1.15)

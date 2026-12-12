@@ -68,8 +68,8 @@ if p.get("engine") == "kit":
             errs.append(f"kit.scenes[{i}]: need 5-12 scenes (a new picture about every 8-12 s)")
         for j, sc in enumerate(lst):
             chk(sc, f"kit.scenes[{i}][{j}]")
-    if not 8 <= len(kit.get("short_scenes", [])) <= 16:
-        errs.append("kit.short_scenes: need 8-16 (a new picture every 3-5 s)")
+    if not 6 <= len(kit.get("short_scenes", [])) <= 14:
+        errs.append("kit.short_scenes: need 6-14 (one per idea of the narration)")
     hook = (p.get("short") or {}).get("hook_text", "")
     if not hook or len(hook.split()) > 6:
         errs.append("short.hook_text: need a 2-6 word on-screen hook for the first 3 seconds")
@@ -84,6 +84,18 @@ if p.get("short_only"):
     sw = len(p.get("short", {}).get("narration", "").split())
     if not 70 <= sw <= 145:
         errs.append(f"short narration has {sw} words, need 80-140")
+    import re as _re
+    _n = lambda t: " ".join(_re.sub(r"[^a-z0-9 ]+", "", _re.sub(r"[-\u2014\u2013]", " ", t.lower())).split())
+    body, pos = _n(p["short"].get("narration", "")), 0
+    for j, sc in enumerate(p["kit"].get("short_scenes", [])):
+        say = _n(sc.get("say", ""))
+        if not say and j:
+            errs.append(f"kit.short_scenes[{j}]: add \"say\" (the narration words this picture shows)")
+        elif say:
+            k = body.find(say, pos)
+            if k < 0:
+                errs.append(f"kit.short_scenes[{j}]: say '{sc.get('say')}' not found in the narration (or out of order)")
+            pos = max(pos, k + 1)
     print("\n".join(errs) or f"OK: Short only, {sw} words")
     sys.exit(1 if errs else 0)
 if not config.LONG_MIN_WORDS <= words <= config.LONG_MAX_WORDS + 200:
@@ -117,5 +129,25 @@ if len(p.get("title", "")) > 70:
     errs.append("title over 70 chars")
 if p.get("music_mood") not in SCHEMA["properties"]["music_mood"]["enum"]:
     errs.append("bad music_mood")
+# every picture must say which words it illustrates ("say": a phrase copied from the narration), in order
+import re as _re
+_n = lambda t: " ".join(_re.sub(r"[^a-z0-9 ]+", "", _re.sub(r"[-\u2014\u2013]", " ", t.lower())).split())
+def _cues(lst, text, where, first_free=True):
+    pos, body = 0, _n(text)
+    for j, sc in enumerate(lst):
+        say = _n(sc.get("say", ""))
+        if not say:
+            if not (first_free and j == 0):
+                errs.append(f"{where}[{j}]: add \"say\" (the narration words this picture shows)")
+            continue
+        k = body.find(say, pos)
+        if k < 0:
+            errs.append(f"{where}[{j}]: say '{sc.get('say')}' not found in the narration (or out of order)")
+        else:
+            pos = k + 1
+for i, lst in enumerate((p.get("kit") or {}).get("scenes", [])):
+    if i < len(p.get("sections", [])):
+        _cues(lst, p["sections"][i]["narration"], f"kit.scenes[{i}]")
+_cues((p.get("kit") or {}).get("short_scenes", []), p.get("short", {}).get("narration", ""), "kit.short_scenes")
 print("\n".join(errs) or f"OK: {words} words long, {sw} words short")
 sys.exit(1 if errs else 0)
